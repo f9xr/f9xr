@@ -1,0 +1,75 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import { SITE } from '@/config/site';
+---
+<BaseLayout
+  title="Sponsored Content Policy — labelling and link policy"
+  description="How F9XR Team labels paid and guest content, which link attributes it uses, and what it will not claim about rankings or traffic."
+>
+  <Breadcrumbs
+    items={[
+      { name: 'Home', path: '/' },
+      { name: 'Sponsored Content Policy', path: '/sponsored-content-policy/' },
+    ]}
+  />
+
+  <header class="page-intro">
+    <div class="container page-intro__inner">
+      <p class="label">Legal</p>
+      <h1 class="display-hero">Sponsored Content Policy.</h1>
+      <p class="muted">Last updated 2 December 2026.</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>Labels are visible</h2>
+      <p>
+        Paid and exchange posts are labelled as sponsored or guest on the page and in the article
+        metadata, unless the editor and the contributor agree in writing that the piece is
+        independent editorial. We do not publish unlabelled paid content.
+      </p>
+
+      <h2>Links</h2>
+      <ul>
+        <li>Each article includes one link to the contributor's preferred target URL.</li>
+        <li>
+          Paid and exchange links may carry <code>rel="sponsored"</code>; we also keep
+          <code>rel="noopener"</code> on external links.
+        </li>
+        <li>
+          Truly editorial, unpaid contributions may be dofollow at the editor's discretion. We never
+          promise a specific link attribute in advance.
+        </li>
+        <li>We do not insert links into existing articles.</li>
+      </ul>
+
+      <h2>No guarantees</h2>
+      <p>
+        We do not guarantee rankings, traffic, indexing dates or authority transfer. We submit posts
+        for indexing through the site's sitemap and search console, and we cannot control when a
+        search engine crawls or indexes a page.
+      </p>
+
+      <h2>Editorial control</h2>
+      <p>
+        We may edit for clarity, accuracy and house style. We reject content that is plagiarised,
+        thin, deceptive, adult, gambling-related, illegal or medically risky. Claims must be sourced
+        and dated.
+      </p>
+
+      <h2>Disclosure</h2>
+      <p>
+        Contributors confirm that the work is original and grant us the right to publish and edit it.
+        Audience and traffic statements are only published when they can be evidenced.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        Questions about a placement: <a href={`mailto:${SITE.email}`}>{SITE.email}</a> or the
+        <a href="/write-for-us/submit/">submission form</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

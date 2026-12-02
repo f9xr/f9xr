@@ -1,0 +1,36 @@
+{
+  "title": "SEO & AI Visibility",
+  "summary": "Technical SEO, on-page work and AI search readiness, measured against evidence rather than assumptions.",
+  "problem": "Search visibility breaks quietly: a template drops a canonical, structured data contradicts the page, or an assistant cannot parse the content it should quote.",
+  "includes": [
+    "Technical audit of crawlability, indexing, canonicals and sitemaps",
+    "On-page review of titles, descriptions, headings and internal links",
+    "Structured data review and implementation",
+    "AI visibility work including llms.txt and machine-readable summaries",
+    "Content and internal-link plan tied to real queries",
+    "Measurement setup in Search Console and analytics"
+  ],
+  "process": [
+    "Audit the current state with crawl, index and analytics evidence.",
+    "Prioritise fixes by impact and effort, with the owner of each fix named.",
+    "Implement or hand over the fixes with a verification checklist.",
+    "Measure again after a full crawl cycle and compare.",
+    "Keep a monthly check on indexation, errors and query movement."
+  ],
+  "faqs": [
+    {
+      "q": "Do you guarantee rankings?",
+      "a": "No. Nobody controls rankings. We can guarantee that the technical work is done correctly, that the content matches real questions, and that results are measured honestly."
+    },
+    {
+      "q": "What is AI visibility work?",
+      "a": "It is the practical side of being quoted by AI assistants: clear entity data, clean page structure, an llms.txt summary, and content written so a passage can be extracted without losing its meaning."
+    },
+    {
+      "q": "How long before results appear?",
+      "a": "Technical fixes can be indexed in days. Content and authority work usually needs a full quarter before the trend is readable. We report leading indicators monthly rather than promising a date."
+    }
+  ],
+  "relatedProjects": ["seo-codebase-auditor", "f9xr-articles", "backlink-generator"],
+  "order": 2
+}

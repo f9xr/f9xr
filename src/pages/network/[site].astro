@@ -1,0 +1,199 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import { Image } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import NetworkCard from '@/components/NetworkCard.astro';
+import { getNetwork, getNetworkSite, screenshot } from '@/lib/content';
+import { absoluteUrl } from '@/config/site';
+
+export const getStaticPaths = (async () => {
+  const sites = await getNetwork();
+  return sites.map((site, index) => ({
+    params: { site: site.id },
+    props: { site, index, total: sites.length },
+  }));
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { site, index, total } = Astro.props;
+
+const all = await getNetwork();
+const parent = site.data.parent ? await getNetworkSite(site.data.parent) : undefined;
+const children = all.filter((entry) => entry.data.parent === site.id);
+const prev = all[(index - 1 + total) % total];
+const next = all[(index + 1) % total];
+const shot = screenshot(site.data.screenshotDesktop);
+const path = `/network/${site.id}/`;
+
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Network', path: '/network/' }];
+if (parent) crumbs.push({ name: parent.data.name, path: `/network/${parent.id}/` });
+crumbs.push({ name: site.data.name, path });
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: site.data.name,
+    url: site.data.url,
+    description: site.data.description,
+    inLanguage: 'en',
+    publisher: { '@id': `${absoluteUrl('/')}#organization` },
+  },
+];
+---
+<BaseLayout
+  title={`${site.data.name} — F9XR publishing network`}
+  description={site.data.description}
+  image={`/og/network-${site.id}.png`}
+  jsonLd={jsonLd}
+>
+  <Breadcrumbs items={crumbs} />
+
+  <header class="detail-hero">
+    <div class="container detail-hero__inner">
+      <p class="label">{site.data.topic}</p>
+      <h1 class="display-hero">{site.data.name}</h1>
+      <p class="hero__lede">{site.data.description}</p>
+      <div class="hero__actions">
+        <a class="btn btn-primary" href={site.data.url} rel="noopener">Visit site<span aria-hidden="true">↗</span></a>
+        {
+          site.data.acceptsGuestPosts ? (
+            <a class="btn btn-secondary" href={`/write-for-us/${site.id}/`}>Guest posts here</a>
+          ) : null
+        }
+      </div>
+    </div>
+  </header>
+
+  {
+    shot ? (
+      <div class="container detail-media mt-10">
+        <Image
+          src={shot}
+          alt={site.data.alt}
+          width={1440}
+          height={900}
+          widths={[720, 1080, 1440]}
+          sizes="(max-width: 1200px) 100vw, 75rem"
+          loading="eager"
+          fetchpriority="high"
+          format="webp"
+        />
+      </div>
+    ) : null
+  }
+
+  <div class="container detail-grid">
+    <div class="stack">
+      <section>
+        <p class="label">Who it is for</p>
+        <p class="prose">{site.data.audience}</p>
+      </section>
+
+      {
+        site.data.sections.length ? (
+          <section>
+            <p class="label">Sections</p>
+            <ul role="list" class="tag-list">
+              {site.data.sections.map((section) => <li class="tag">{section}</li>)}
+            </ul>
+          </section>
+        ) : null
+      }
+
+      {
+        site.data.sampleTitles.length ? (
+          <section>
+            <p class="label">Sample accepted titles</p>
+            <ul role="list" class="list-rows">
+              {site.data.sampleTitles.map((title) => (
+                <li class="list-row list-row--single">
+                  <span class="list-row__title">{title}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null
+      }
+
+      {
+        site.data.acceptsGuestPosts ? (
+          <section>
+            <p class="label">What fits here</p>
+            <ul role="list" class="checklist">
+              <li>Original, practical articles aimed at {site.data.audience.toLowerCase()}</li>
+              <li>A single link to your target URL, subject to the link policy</li>
+              <li>A clear title, meta description, headings and an author bio</li>
+              <li>1,000 words minimum, with no AI-generic filler</li>
+            </ul>
+            <p class="form-note">
+              Read the <a href="/write-for-us/guidelines/">guidelines</a> or
+              <a href={`/write-for-us/${site.id}/`}> pitch this site</a>.
+            </p>
+          </section>
+        ) : (
+          <p class="notice">This site is not accepting guest posts right now.</p>
+        )
+      }
+
+      {
+        children.length ? (
+          <section>
+            <p class="label">Part of this brand</p>
+            <div class="grid grid--2">
+              {children.map((child) => <NetworkCard site={child} showTopic={false} />)}
+            </div>
+          </section>
+        ) : null
+      }
+    </div>
+
+    <aside class="detail-aside">
+      <div class="detail-aside__row">
+        <p class="label">Site facts</p>
+        <dl>
+          <div>
+            <dt>Topic</dt>
+            <dd>{site.data.topic}</dd>
+          </div>
+          <div>
+            <dt>Guest posts</dt>
+            <dd>{site.data.acceptsGuestPosts ? 'Open' : 'Closed'}</dd>
+          </div>
+          {
+            parent ? (
+              <div>
+                <dt>Parent brand</dt>
+                <dd><a href={`/network/${parent.id}/`}>{parent.data.name}</a></dd>
+              </div>
+            ) : null
+          }
+          <div>
+            <dt>Live site</dt>
+            <dd><a href={site.data.url} rel="noopener">Open<span aria-hidden="true"> ↗</span></a></dd>
+          </div>
+        </dl>
+      </div>
+      <div class="detail-actions">
+        {
+          site.data.acceptsGuestPosts ? (
+            <a class="btn btn-primary" href={`/write-for-us/${site.id}/`}>Pitch this site</a>
+          ) : null
+        }
+        <a class="btn btn-secondary" href="/network/">Back to network</a>
+      </div>
+    </aside>
+  </div>
+
+  <nav class="container sibling-nav" aria-label="More network sites">
+    <a href={`/network/${prev.id}/`}>
+      <span class="label">Previous</span>
+      <span>{prev.data.name}</span>
+    </a>
+    <a class="sibling-nav--next" href={`/network/${next.id}/`}>
+      <span class="label">Next</span>
+      <span>{next.data.name}</span>
+    </a>
+  </nav>
+</BaseLayout>

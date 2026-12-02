@@ -1,0 +1,62 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import { SITE } from '@/config/site';
+---
+<BaseLayout
+  title="Cookie Policy — analytics consent at F9XR Team"
+  description="Which cookies this site uses, what they do, how consent works and how to change your choice."
+>
+  <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Cookie Policy', path: '/cookie-policy/' }]} />
+
+  <header class="page-intro">
+    <div class="container page-intro__inner">
+      <p class="label">Legal</p>
+      <h1 class="display-hero">Cookie Policy.</h1>
+      <p class="muted">Last updated 2 December 2026.</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>What we store</h2>
+      <ul>
+        <li>
+          <strong>Consent preference.</strong> A local storage value named
+          <code>{SITE.analytics.consentCookie}</code> records whether you accepted or declined
+          analytics. It contains no personal data and stays on your device.
+        </li>
+        <li>
+          <strong>Analytics cookies.</strong> Only after you accept, Google Analytics 4 may set its
+          own cookies to measure pages and events. These are not set before consent.
+        </li>
+      </ul>
+
+      <h2>Consent Mode</h2>
+      <p>
+        The site uses Google Consent Mode v2. Analytics storage defaults to denied. Choosing Accept
+        grants analytics storage; choosing Decline keeps it denied. We do not load advertising or
+        personalisation storage.
+      </p>
+
+      <h2>How to change your choice</h2>
+      <p>
+        Clear this site's local storage in your browser settings, then reload the page. The cookie
+        notice will appear again and you can choose fresh. You can also block cookies at the browser
+        level; the site will continue to work.
+      </p>
+
+      <h2>Third parties</h2>
+      <p>
+        Google Analytics is provided by Google. See Google's own privacy and cookie documentation for
+        how it stores and processes data. Form processing is covered in the
+        <a href="/privacy/">Privacy Policy</a>.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        Questions: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

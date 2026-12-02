@@ -1,0 +1,16 @@
+{
+  "name": "Free Backlink Generator",
+  "url": "https://backlink.is-an.ai",
+  "topic": "Link-building checklist tool",
+  "audience": "Marketers and site owners who need a concrete submission list instead of another article.",
+  "description": "A browser tool that turns a target URL into an ordered list of submission and directory links. No account and no server-side processing.",
+  "acceptsGuestPosts": false,
+  "sampleTitles": [],
+  "sections": ["Generator"],
+  "type": "tool",
+  "order": 9,
+  "capturedOn": "2026-11-26",
+  "alt": "Free Backlink Generator with a URL field and generated link list.",
+  "screenshotDesktop": "backlink-generator-desktop.png",
+  "screenshotMobile": "backlink-generator-mobile.png"
+}

@@ -1,0 +1,178 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import { getProjects, screenshot, typeLabel, statusLabel } from '@/lib/content';
+import { getServiceBySlug } from '@/lib/content';
+import { projectJsonLd } from '@/lib/seo';
+
+export const getStaticPaths = (async () => {
+  const projects = await getProjects();
+  return projects.map((project, index) => ({
+    params: { slug: project.id },
+    props: { project, index, total: projects.length },
+  }));
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { project, index, total } = Astro.props;
+const { Content } = await render(project);
+
+const projects = await getProjects();
+const prev = projects[(index - 1 + total) % total];
+const next = projects[(index + 1) % total];
+const service = project.data.services[0] ? await getServiceBySlug(project.data.services[0]) : undefined;
+const desktop = screenshot(project.data.screenshotDesktop);
+const mobile = screenshot(project.data.screenshotMobile);
+const path = `/projects/${project.id}/`;
+
+const jsonLd = [
+  projectJsonLd({
+    name: project.data.title,
+    description: project.data.summary,
+    path,
+    image: `/og/projects-${project.id}.png`,
+    url: project.data.url,
+    techStack: project.data.techStack,
+  }),
+];
+---
+<BaseLayout
+  title={`${project.data.title} — ${typeLabel(project.data.type)} case study — F9XR Team`}
+  description={project.data.summary}
+  image={`/og/projects-${project.id}.png`}
+  jsonLd={jsonLd}
+>
+  <Breadcrumbs
+    items={[
+      { name: 'Home', path: '/' },
+      { name: 'Projects', path: '/projects/' },
+      { name: project.data.title, path },
+    ]}
+  />
+
+  <header class="detail-hero">
+    <div class="container detail-hero__inner">
+      <div class="meta-row">
+        <span class="tag tag--ink">{statusLabel(project.data.status)}</span>
+        <span class="tag">{typeLabel(project.data.type)}</span>
+        <span class="label">Captured {project.data.capturedOn}</span>
+      </div>
+      <h1 class="display-hero" transition:name={`project-${project.id}-title`}>{project.data.title}</h1>
+      <p class="hero__lede">{project.data.summary}</p>
+      <div class="hero__actions">
+        <a class="btn btn-primary" href={project.data.url} rel="noopener">Visit live site<span aria-hidden="true">↗</span></a>
+        {
+          project.data.repoUrl ? (
+            <a class="btn btn-secondary" href={project.data.repoUrl} rel="noopener">Repository<span aria-hidden="true">↗</span></a>
+          ) : null
+        }
+      </div>
+    </div>
+  </header>
+
+  {
+    desktop ? (
+      <div class="container detail-media mt-10">
+        <Image
+          src={desktop}
+          alt={project.data.alt}
+          width={1440}
+          height={900}
+          widths={[720, 1080, 1440]}
+          sizes="(max-width: 1200px) 100vw, 75rem"
+          loading="eager"
+          fetchpriority="high"
+          format="webp"
+          transition:name={`project-${project.id}-image`}
+        />
+      </div>
+    ) : null
+  }
+
+  <div class="container detail-grid">
+    <div class="stack">
+      <div class="prose">
+        <Content />
+      </div>
+    </div>
+
+    <aside class="detail-aside">
+      <div class="detail-aside__row">
+        <p class="label">Project facts</p>
+        <dl>
+          <div>
+            <dt>Status</dt>
+            <dd>{statusLabel(project.data.status)}</dd>
+          </div>
+          <div>
+            <dt>Type</dt>
+            <dd>{typeLabel(project.data.type)}</dd>
+          </div>
+          <div>
+            <dt>Stack</dt>
+            <dd>{project.data.techStack.join(', ')}</dd>
+          </div>
+          <div>
+            <dt>Captured</dt>
+            <dd>{project.data.capturedOn}</dd>
+          </div>
+        </dl>
+      </div>
+      {
+        service ? (
+          <div class="detail-aside__row">
+            <p class="label">Related service</p>
+            <a href={`/services/${service.id}/`}>{service.data.title}<span aria-hidden="true"> →</span></a>
+          </div>
+        ) : null
+      }
+      <div class="detail-actions">
+        <a class="btn btn-primary" href="/contact/">Discuss a build</a>
+        <a class="btn btn-secondary" href="/projects/">Back to projects</a>
+      </div>
+    </aside>
+  </div>
+
+  {
+    mobile ? (
+      <section class="section">
+        <div class="container split">
+          <div class="stack">
+            <p class="label">Mobile view</p>
+            <h2 class="display-section">Built down to 320px.</h2>
+            <p class="muted">
+              Screenshots are captured at two viewports. This is the {project.data.title} mobile
+              layout, captured on {project.data.capturedOn}.
+            </p>
+          </div>
+          <div class="screenshot-mobile">
+            <Image
+              src={mobile}
+              alt={`Mobile view of ${project.data.title}`}
+              width={390}
+              height={844}
+              widths={[390, 780]}
+              sizes="18rem"
+              loading="lazy"
+              format="webp"
+            />
+          </div>
+        </div>
+      </section>
+    ) : null
+  }
+
+  <nav class="container sibling-nav" aria-label="More projects">
+    <a href={`/projects/${prev.id}/`}>
+      <span class="label">Previous</span>
+      <span>{prev.data.title}</span>
+    </a>
+    <a class="sibling-nav--next" href={`/projects/${next.id}/`}>
+      <span class="label">Next</span>
+      <span>{next.data.title}</span>
+    </a>
+  </nav>
+</BaseLayout>

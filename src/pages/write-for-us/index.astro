@@ -1,0 +1,128 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import { getNetwork } from '@/lib/content';
+
+const sites = await getNetwork();
+---
+<BaseLayout
+  title="Write for us — guest posts on niche-matched sites"
+  description="Guest posts on F9XR network sites, with an editorial gate, one clearly labelled link per article and quote-only pricing."
+>
+  <Breadcrumbs
+    items={[{ name: 'Home', path: '/' }, { name: 'Write for Us', path: '/write-for-us/' }]}
+  />
+
+  <header class="page-intro">
+    <div class="container page-intro__inner">
+      <p class="label">Write for us</p>
+      <h1 class="display-hero">Not every backlink is right for your brand.</h1>
+      <p class="muted">
+        The right placement connects your product with relevant content, the right industry and an
+        audience that matters. Pick a site that matches your business, read its rules and send a
+        pitch.
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn-primary" href="/write-for-us/submit/">Submit a pitch<span aria-hidden="true">→</span></a>
+        <a class="btn btn-secondary" href="/write-for-us/guidelines/">Read the guidelines</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container split">
+      <div class="stack">
+        <p class="label">What you get</p>
+        <ul role="list" class="checklist">
+          <li>One link to your target URL inside an original article that fits the site's niche.</li>
+          <li>An editorial review for originality, relevance, readability and link safety.</li>
+          <li>A visible guest or sponsored label, as the policy requires.</li>
+          <li>Submission for indexing through the site's sitemap and search console.</li>
+          <li>A clear quote before any writing starts. No hidden extras.</li>
+        </ul>
+      </div>
+      <div class="stack">
+        <p class="label">What we do not do</p>
+        <ul role="list" class="checklist">
+          <li>We do not sell any site.</li>
+          <li>We do not insert links into existing articles.</li>
+          <li>We do not accept spam, PBN placements or thin AI-generated filler.</li>
+          <li>We do not promise rankings, traffic or authority transfer.</li>
+          <li>We do not publish unlabelled paid content.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__text">
+          <p class="label">How it works</p>
+          <h2 class="display-section">Four steps, no back-and-forth.</h2>
+        </div>
+      </div>
+      <ol class="process-list">
+        <li><strong>Pick a site.</strong> Compare the network by niche and read the site's page.</li>
+        <li><strong>Submit a pitch.</strong> Send a title, outline, target URL and the type of contribution.</li>
+        <li><strong>Editorial review.</strong> We reply with fit, terms and any changes needed.</li>
+        <li><strong>Publish and report.</strong> The post goes live with its label, link and index submission.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__text">
+          <p class="label">The sites</p>
+          <h2 class="display-section">One niche per pitch.</h2>
+          <p class="muted">
+            All sites publish in English. Guest posts are open on the sites marked below; each links
+            to its own submission page.
+          </p>
+        </div>
+        <a class="btn-link" href="/network/">The full network<span aria-hidden="true">→</span></a>
+      </div>
+      <div class="list-rows">
+        {
+          sites.map((site) => (
+            <div class="list-row">
+              <span class="list-row__num">{String(site.data.order).padStart(2, '0')}</span>
+              <div>
+                <p class="list-row__title">
+                  {site.data.acceptsGuestPosts ? (
+                    <a href={`/write-for-us/${site.id}/`}>{site.data.name}</a>
+                  ) : (
+                    <span>{site.data.name}</span>
+                  )}
+                </p>
+                <p class="body-small muted">{site.data.topic} · English</p>
+              </div>
+              <span class="list-row__meta">
+                {site.data.acceptsGuestPosts ? 'Open' : 'Closed'}
+              </span>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container band__inner">
+      <div class="band__text">
+        <p class="label">Next</p>
+        <h2 class="display-section">Read the rules, then send the pitch.</h2>
+        <p class="muted">
+          The guidelines cover length, originality, formatting and the link policy. Pricing is
+          quote-only.
+        </p>
+      </div>
+      <div class="cluster">
+        <a class="btn btn-primary" href="/write-for-us/submit/">Submit a pitch</a>
+        <a class="btn btn-secondary" href="/write-for-us/pricing/">Pricing</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

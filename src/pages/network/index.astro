@@ -1,0 +1,100 @@
+﻿---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import NetworkCard from '@/components/NetworkCard.astro';
+import { getNetworkTree } from '@/lib/content';
+
+const tree = await getNetworkTree();
+const niches = [
+  { value: 'all', label: 'Every niche' },
+  { value: 'marketing', label: 'Marketing and SEO' },
+  { value: 'developer', label: 'Development' },
+  { value: 'ai', label: 'AI and prompts' },
+  { value: 'games', label: 'Browser games' },
+  { value: 'tools', label: 'Online tools' },
+  { value: 'crypto', label: 'Crypto' },
+];
+---
+<BaseLayout
+  title="The F9XR publishing network â€” owned sites by niche"
+  description="Eleven owned sites across marketing, development, AI, games, tools and crypto. Find the audience that fits your topic."
+>
+  <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Network', path: '/network/' }]} />
+
+  <header class="page-intro">
+    <div class="container page-intro__inner">
+      <p class="label">The network</p>
+      <h1 class="display-hero">We publish for people, not crawlers.</h1>
+      <p class="muted">
+        Every site below is owned and edited by F9XR Team. Each has a distinct audience and its own
+        standard for what gets published. Browse by niche, then read the site's page before you
+        pitch.
+      </p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <div class="niche-select">
+        <label class="label" for="niche">Find your niche</label>
+        <select id="niche" data-niche-select>
+          {niches.map((niche) => <option value={niche.value}>{niche.label}</option>)}
+        </select>
+        <p class="form-note" data-niche-result role="status" aria-live="polite">
+          Showing all network sites.
+        </p>
+      </div>
+
+      <p class="statement">We don't sell any site.</p>
+      <p class="muted mt-4 measure">
+        We accept guest posts on the sites that fit. A placement is one article, one link and an
+        editorial review. The site stays ours, and the audience stays real.
+      </p>
+
+      <div class="network-tree mt-12">
+        {
+          tree.map((group) => (
+            <div class="network-group">
+              <div class="network-group__head">
+                <p class="label">{group.parent.data.topic}</p>
+                <a class="btn-link" href={`/network/${group.parent.id}/`}>
+                  {group.parent.data.name}<span aria-hidden="true">â†’</span>
+                </a>
+              </div>
+              <div class="grid grid--3">
+                <NetworkCard site={group.parent} />
+              </div>
+              {group.children.length ? (
+                <div class="network-group__children">
+                  <p class="label">Part of {group.parent.data.name}</p>
+                  <div class="grid grid--2">
+                    {group.children.map((child) => <NetworkCard site={child} />)}
+                  </div>
+                </div>
+              ) : null}
+            </div>
+          ))
+        }
+      </div>
+      <p class="notice" data-niche-empty hidden>
+        No site matches that niche yet. Browse all sites above, or read the
+        <a href="/write-for-us/">guest-post overview</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container band__inner">
+      <div class="band__text">
+        <p class="label">Guest posts</p>
+        <h2 class="display-section">Pick a site, then read its rules.</h2>
+        <p class="muted">
+          Each niche page lists the audience, sample titles and a prefilled pitch form. One link per
+          article, labelled as a guest or sponsored post.
+        </p>
+      </div>
+      <a class="btn btn-primary" href="/write-for-us/">Write for us<span aria-hidden="true">â†’</span></a>
+    </div>
+  </section>
+</BaseLayout>
+

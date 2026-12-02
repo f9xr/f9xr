@@ -1,0 +1,36 @@
+{
+  "title": "Email Setup",
+  "summary": "Professional business email on your own domain, with the DNS records that keep messages out of spam.",
+  "problem": "A free mailbox on a personal domain looks improvised, and missing authentication records send legitimate mail to spam or get it rejected.",
+  "includes": [
+    "Domain and mailbox configuration",
+    "SPF, DKIM and DMARC records",
+    "MX and routing checks",
+    "Device and client setup notes",
+    "A short deliverability test with a real external mailbox",
+    "Handover documentation for your team"
+  ],
+  "process": [
+    "Confirm the mail provider, domain registrar and DNS access.",
+    "Add and verify the domain, then create mailboxes and aliases.",
+    "Publish SPF, DKIM and DMARC with a safe starting policy.",
+    "Test send and receive, including a reply path.",
+    "Document the setup and schedule a DMARC review."
+  ],
+  "faqs": [
+    {
+      "q": "Which provider do you recommend?",
+      "a": "It depends on your existing tools and budget. We support common business providers and will state the trade-offs rather than lock you into one."
+    },
+    {
+      "q": "Can you fix an existing mailbox?",
+      "a": "Yes, as a focused deliverability review. We check authentication, reputation signals and the DNS records before changing anything."
+    },
+    {
+      "q": "Do you handle migrations?",
+      "a": "Small migrations are included in scope when agreed up front. Large mailboxes need a separate plan so no mail is lost during the switch."
+    }
+  ],
+  "relatedProjects": [],
+  "order": 4
+}

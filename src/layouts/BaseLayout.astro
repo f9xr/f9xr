@@ -1,0 +1,57 @@
+---
+import '@fontsource-variable/geist';
+import '@fontsource-variable/geist-mono';
+import '@/styles/global.css';
+import { ClientRouter } from 'astro:transitions';
+import Seo from '@/components/Seo.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import CookieNotice from '@/components/CookieNotice.astro';
+import Analytics from '@/components/Analytics.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  noindex?: boolean;
+  type?: 'website' | 'article';
+  jsonLd?: unknown[];
+  bodyClass?: string;
+}
+
+const props = Astro.props;
+---
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <ClientRouter />
+    <Seo
+      title={props.title}
+      description={props.description}
+      image={props.image}
+      noindex={props.noindex}
+      type={props.type}
+      jsonLd={props.jsonLd}
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="alternate" type="application/rss+xml" title="F9XR Team — projects and updates" href="/rss.xml" />
+    <Analytics />
+  </head>
+  <body class={props.bodyClass}>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main" class="site-main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <CookieNotice />
+    <script>
+      import '../scripts/site';
+    </script>
+  </body>
+</html>

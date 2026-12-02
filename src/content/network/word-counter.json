@@ -1,0 +1,16 @@
+{
+  "name": "Live Word Counter Tool",
+  "url": "https://livewordcountertool.blogspot.com",
+  "topic": "Writing utility",
+  "audience": "Writers and editors who need a fast word or character count without uploading a draft.",
+  "description": "A single-purpose counter with reading time and paragraph stats. Text stays in the browser.",
+  "acceptsGuestPosts": false,
+  "sampleTitles": [],
+  "sections": ["Counter"],
+  "type": "tool",
+  "order": 10,
+  "capturedOn": "2026-11-26",
+  "alt": "Live Word Counter with a text area and live word and character totals.",
+  "screenshotDesktop": "word-counter-desktop.png",
+  "screenshotMobile": "word-counter-mobile.png"
+}

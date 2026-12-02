@@ -1,0 +1,30 @@
+---
+title: 'SEO CodeBase Auditor SKILL'
+summary: 'An AI-agent skill that audits a codebase for technical SEO problems and returns a prioritised, evidence-backed report.'
+type: 'skill'
+status: 'live'
+url: 'https://f9xr.org/seo-audit-report-skill'
+repoUrl: 'https://github.com/f9xr/seo-audit-report-skill'
+techStack: ['Markdown', 'AI agent skills', 'Node.js', 'JSON-LD']
+services: ['seo-ai-visibility']
+featured: true
+order: 1
+capturedOn: '2026-11-26'
+alt: 'The SEO CodeBase Auditor skill documentation page with a dark header and a list of audit categories.'
+screenshotDesktop: 'seo-codebase-auditor-desktop.png'
+screenshotMobile: 'seo-codebase-auditor-mobile.png'
+---
+
+## The problem
+
+Technical SEO reviews usually start with a browser extension and a spreadsheet. On a static codebase that misses the causes: templates, shared components, build output and structured data drift away from each other long before a crawler sees them.
+
+## What we built
+
+A portable skill that an AI coding agent can load inside a repository. It reads the source and the built HTML, checks metadata, heading structure, canonicals, sitemaps, structured data, internal links and image delivery, then writes a report with severity, evidence and a concrete fix for each finding.
+
+The skill ships with an audit checklist, a report template and a scoring rubric so two runs on the same codebase produce comparable output.
+
+## Outcome
+
+The skill is used on our own properties before launch and on client codebases during reviews. It turns a loosely defined "SEO pass" into a repeatable gate that a developer can run without a separate tool subscription.

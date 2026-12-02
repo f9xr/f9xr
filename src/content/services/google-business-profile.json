@@ -1,0 +1,36 @@
+{
+  "title": "Google Business Profile",
+  "summary": "Setup, optimisation and ongoing management for the listing customers see before they visit your site.",
+  "problem": "An incomplete or inconsistent profile loses local calls and directions to competitors with a better-maintained listing.",
+  "includes": [
+    "Profile setup or claim review",
+    "Category, service and attribute review",
+    "NAP consistency check against your site and citations",
+    "Photo, post and description guidance",
+    "Review response templates and a simple process",
+    "Monthly performance summary from the profile itself"
+  ],
+  "process": [
+    "Audit the current listing and verify access.",
+    "Fix categories, services, hours and contact data.",
+    "Align the listing with the website copy and structured data.",
+    "Set a posting and review-response rhythm.",
+    "Review calls, direction requests and searches monthly."
+  ],
+  "faqs": [
+    {
+      "q": "Can you manage reviews?",
+      "a": "We help you build a response process and templates. We do not write fake reviews or dispute honest negative feedback."
+    },
+    {
+      "q": "Do you need owner access?",
+      "a": "Yes. You keep ownership. We work through a manager invitation so access can be removed at any time."
+    },
+    {
+      "q": "Is this useful if I serve clients remotely?",
+      "a": "It is useful if you have a real service area or premises. If you have neither, we will say so and point the budget at work that fits your model."
+    }
+  ],
+  "relatedProjects": ["f9xr-articles"],
+  "order": 3
+}

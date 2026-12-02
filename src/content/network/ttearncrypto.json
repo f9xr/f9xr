@@ -1,0 +1,20 @@
+{
+  "name": "TTEarnCrypto",
+  "url": "https://ttearncrypto.f9xr.org/",
+  "topic": "Crypto earning guides and news",
+  "audience": "Readers comparing crypto earning programmes who want context before they commit time or money.",
+  "description": "The parent publication for our crypto coverage. It hosts the news desk in The Desi Sikka and the data dashboards in iCryptos.",
+  "acceptsGuestPosts": true,
+  "sampleTitles": [
+    "How to compare crypto earning rates without hype",
+    "Reading a payout schedule correctly",
+    "Risk questions to ask before joining a programme"
+  ],
+  "sections": ["Guides", "News", "Dashboards"],
+  "type": "website",
+  "order": 6,
+  "capturedOn": "2026-11-26",
+  "alt": "TTEarnCrypto home page with a lead guide and links to its news and dashboard sections.",
+  "screenshotDesktop": "ttearncrypto-desktop.png",
+  "screenshotMobile": "ttearncrypto-mobile.png"
+}

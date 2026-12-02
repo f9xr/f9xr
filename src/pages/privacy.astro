@@ -1,0 +1,86 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import { SITE } from '@/config/site';
+---
+<BaseLayout
+  title="Privacy Policy — what F9XR Team collects and why"
+  description="What data F9XR Team collects through forms and analytics, why we collect it, how long we keep it and how to request deletion."
+>
+  <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Privacy Policy', path: '/privacy/' }]} />
+
+  <header class="page-intro">
+    <div class="container page-intro__inner">
+      <p class="label">Legal</p>
+      <h1 class="display-hero">Privacy Policy.</h1>
+      <p class="muted">Last updated 2 December 2026. This policy covers f9xr.is-cool.dev.</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>Who we are</h2>
+      <p>
+        F9XR Team ("we", "us") operates this website at {SITE.url}. You can reach us at
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+      </p>
+
+      <h2>What we collect</h2>
+      <ul>
+        <li>
+          <strong>Form submissions.</strong> When you send a pitch, a contact message or an
+          improvement idea, we receive the fields you enter: name, email, company or site, target URL,
+          selected network site, proposed title and outline, and any notes.
+        </li>
+        <li>
+          <strong>Analytics.</strong> If you accept cookies, Google Analytics 4 records anonymous
+          usage data such as pages viewed and events. It does not run before consent.
+        </li>
+        <li>
+          <strong>Technical data.</strong> Our host may log requests (IP address, user agent, time)
+          to serve the site and protect it from abuse.
+        </li>
+      </ul>
+
+      <h2>Why we collect it</h2>
+      <ul>
+        <li>To reply to your message and assess fit.</li>
+        <li>To improve the site, its content and its services.</li>
+        <li>To protect the forms from spam and abuse.</li>
+      </ul>
+
+      <h2>Who processes it</h2>
+      <p>
+        Forms are delivered by <strong>Web3Forms</strong> to our mailbox. Spam challenges may be
+        provided by <strong>Cloudflare Turnstile</strong>. Analytics is provided by
+        <strong>Google Analytics 4</strong>. These providers process data under their own terms and
+        privacy policies.
+      </p>
+
+      <h2>How long we keep it</h2>
+      <p>
+        Form submissions are kept for as long as needed to handle your request and any follow-up,
+        then deleted. Analytics retention is configured in Google Analytics.
+      </p>
+
+      <h2>Your rights</h2>
+      <p>
+        You can ask us for a copy of the data we hold about you, ask us to correct it, or ask us to
+        delete it. Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> and we will respond within
+        a reasonable period.
+      </p>
+
+      <h2>Cookies</h2>
+      <p>
+        We use a local storage value to remember your consent and Google Analytics cookies once you
+        accept. See the <a href="/cookie-policy/">Cookie Policy</a> for details.
+      </p>
+
+      <h2>Changes</h2>
+      <p>
+        If this policy changes, the date at the top changes with it. Material changes will be noted
+        on this page.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

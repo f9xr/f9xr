@@ -1,0 +1,20 @@
+{
+  "name": "Troolify",
+  "url": "https://f9xr.org/troolify",
+  "topic": "Online tools for everyone",
+  "audience": "Anyone who needs a quick text, image or conversion utility without an account.",
+  "description": "Everyday tools that run in the browser and explain what happens to your data. One job per page, no sign-up.",
+  "acceptsGuestPosts": true,
+  "sampleTitles": [
+    "What makes a browser tool trustworthy",
+    "Text utilities that should not need an upload",
+    "Writing help text for a single-purpose tool"
+  ],
+  "sections": ["Text tools", "Converters", "Image tools"],
+  "type": "website",
+  "order": 5,
+  "capturedOn": "2026-11-26",
+  "alt": "Troolify directory of browser tools with utility cards.",
+  "screenshotDesktop": "troolify-desktop.png",
+  "screenshotMobile": "troolify-mobile.png"
+}

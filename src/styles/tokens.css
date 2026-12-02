@@ -1,0 +1,106 @@
+/* F9XR Team design tokens. Source: DESIGN.md v1.1. Do not hard-code values elsewhere. */
+
+:root,
+[data-theme='dark'] {
+  --color-canvas: #000000;
+  --color-ink: #ffffff;
+  --color-ink-muted: #999999;
+  --color-action: #0055ff;
+  --color-action-hover: #0047d6;
+  --color-action-link: #4d8dff;
+  --color-surface: #111111;
+  --color-border: #333333;
+  --color-focus: #ffffff;
+
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --color-canvas: #ffffff;
+  --color-ink: #000000;
+  --color-ink-muted: #595959;
+  --color-action: #0055ff;
+  --color-action-hover: #0047d6;
+  --color-action-link: #0044cc;
+  --color-surface: #f5f5f5;
+  --color-border: #cccccc;
+  --color-focus: #000000;
+
+  color-scheme: light;
+}
+
+:root {
+  --font-sans: 'Geist Variable', Geist, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --text-display-hero: clamp(2rem, 1.35rem + 2.8vw, 3rem);
+  --text-display-section: clamp(1.75rem, 1.35rem + 1.7vw, 2.5rem);
+  --text-heading-card: clamp(1.25rem, 1.14rem + 0.45vw, 1.5rem);
+  --text-body: clamp(1rem, 0.98rem + 0.1vw, 1.0625rem);
+  --text-body-small: 0.875rem;
+  --text-label: 0.75rem;
+  --text-button: 0.8125rem;
+  --text-nav: 0.875rem;
+  --text-code: 0.875rem;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+
+  --leading-hero: 1.1;
+  --leading-section: 1.15;
+  --leading-card: 1.25;
+  --leading-body: 1.6;
+  --leading-small: 1.5;
+  --leading-label: 1.2;
+
+  --tracking-hero: -0.02em;
+  --tracking-section: -0.01em;
+  --tracking-card: -0.01em;
+  --tracking-label: 0.05em;
+  --tracking-nav: 0.02em;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-7: 1.75rem;
+  --space-8: 2rem;
+  --space-9: 2.25rem;
+  --space-10: 2.5rem;
+  --space-11: 2.75rem;
+  --space-12: 3rem;
+  --space-13: 3.25rem;
+  --space-14: 3.5rem;
+  --space-15: 3.75rem;
+  --space-16: 4rem;
+  --space-18: 4.5rem;
+  --space-20: 5rem;
+  --space-22: 5.5rem;
+  --space-24: 6rem;
+
+  --container-max: 75rem;
+  --measure: 45rem;
+  --gutter: 1.5rem;
+  --section-y: var(--space-16);
+
+  --header-h: 4rem;
+  --footer-h: 0px;
+
+  --border: 1px solid var(--color-border);
+
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 300ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  --radius: 0px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 2rem;
+    --section-y: var(--space-24);
+  }
+}

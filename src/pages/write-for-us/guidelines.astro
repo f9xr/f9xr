@@ -1,0 +1,93 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+---
+<BaseLayout
+  title="Guest post guidelines — length, originality and links"
+  description="Originality, a 1,000-word minimum, formatting, labelling and the one-link policy for F9XR guest contributions."
+>
+  <Breadcrumbs
+    items={[
+      { name: 'Home', path: '/' },
+      { name: 'Write for Us', path: '/write-for-us/' },
+      { name: 'Guidelines', path: '/write-for-us/guidelines/' },
+    ]}
+  />
+
+  <header class="page-intro">
+    <div class="container page-intro__inner">
+      <p class="label">Guidelines</p>
+      <h1 class="display-hero">The rules are short. The standard is high.</h1>
+      <p class="muted">
+        These apply to every site in the network. A site page may add topic rules, but it does not
+        lower this floor.
+      </p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>Originality</h2>
+      <p>
+        The article must be written for the site it is pitched to. It cannot be published elsewhere,
+        reused from a content mill or generated as generic filler. We run an originality scan and a
+        readability pass before anything goes live. Plagiarised or spun copy is rejected without a
+        reply.
+      </p>
+
+      <h2>Length</h2>
+      <p>
+        The minimum is <strong>1,000 words</strong>. Longer is fine when the topic carries it. Padding
+        to hit a count is not. If the piece can support the topic in 1,000 useful words, stop there.
+      </p>
+
+      <h2>Structure and formatting</h2>
+      <ul>
+        <li>A clear title and a meta description written for a reader, not a keyword list.</li>
+        <li>One H1 (the title), then descriptive H2 and H3 headings.</li>
+        <li>Short paragraphs, plain verbs and no hype.</li>
+        <li>One or two images with descriptive alt text and a credit for each.</li>
+        <li>An author bio of two or three sentences, with one link if you want it.</li>
+      </ul>
+
+      <h2>Links</h2>
+      <p>
+        Each article includes <strong>one link</strong> to the contributor's preferred target URL.
+        The link is placed where it is useful to the reader, not forced into the first paragraph.
+        Paid and exchange placements are labelled and may carry <code>rel="sponsored"</code>; truly
+        editorial, unpaid contributions may be dofollow at the editor's discretion. We never promise
+        a specific link attribute in advance.
+      </p>
+
+      <h2>Labelling</h2>
+      <p>
+        Posts are labelled as guest or sponsored unless the editor and contributor agree in writing
+        that the piece is independent editorial. The label is visible on the page and in the
+        article's metadata.
+      </p>
+
+      <h2>What we reject</h2>
+      <ul>
+        <li>Adult, gambling, illegal or medically risky claims.</li>
+        <li>Thin listicles, spun copy and AI-generic filler.</li>
+        <li>Link inserts into existing articles.</li>
+        <li>Unverifiable statistics without a source and date.</li>
+        <li>Guarantees of rankings, traffic or authority.</li>
+      </ul>
+
+      <h2>Review and publication</h2>
+      <p>
+        We reply to a pitch with fit and terms. If accepted, we edit for clarity, fact-check claims
+        and schedule the post. We submit the post for indexing through the site's sitemap and search
+        console. We do not control when a search engine crawls or indexes a page, and we do not
+        promise a date.
+      </p>
+
+      <div class="hero__actions">
+        <a class="btn btn-primary" href="/write-for-us/submit/">Submit a pitch</a>
+        <a class="btn btn-secondary" href="/write-for-us/pricing/">See pricing</a>
+        <a class="btn-link" href="/sponsored-content-policy/">Sponsored content policy<span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

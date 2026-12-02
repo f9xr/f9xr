@@ -1,0 +1,128 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import LeadForm from '@/components/LeadForm.astro';
+import { getNetwork } from '@/lib/content';
+
+export const getStaticPaths = (async () => {
+  const sites = await getNetwork();
+  return sites.map((site) => ({
+    params: { site: site.id },
+    props: { site },
+  }));
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { site } = Astro.props;
+const path = `/write-for-us/${site.id}/`;
+
+const all = await getNetwork();
+const open = all.filter((entry) => entry.data.acceptsGuestPosts);
+const position = open.findIndex((entry) => entry.id === site.id);
+const prev = position >= 0 ? open[(position - 1 + open.length) % open.length] : undefined;
+const next = position >= 0 ? open[(position + 1) % open.length] : undefined;
+---
+<BaseLayout
+  title={`Write for ${site.data.name} — guest post pitch`}
+  description={
+    site.data.acceptsGuestPosts
+      ? `Pitch a guest post to ${site.data.name}: ${site.data.topic}. Audience: ${site.data.audience}`
+      : `${site.data.name} is not accepting guest posts right now. Browse the other F9XR network sites.`
+  }
+  image={`/og/write-for-us-${site.id}.png`}
+  noindex={!site.data.acceptsGuestPosts}
+>
+  <Breadcrumbs
+    items={[
+      { name: 'Home', path: '/' },
+      { name: 'Write for Us', path: '/write-for-us/' },
+      { name: site.data.name, path },
+    ]}
+  />
+
+  <header class="page-intro">
+    <div class="container page-intro__inner">
+      <p class="label">Guest posts · {site.data.topic}</p>
+      <h1 class="display-hero">Write for {site.data.name}.</h1>
+      <p class="muted">{site.data.description}</p>
+      <div class="hero__actions">
+        <a class="btn btn-secondary" href={`/network/${site.id}/`}>About this site</a>
+        <a class="btn btn-secondary" href="/write-for-us/">Back to write for us</a>
+        <a class="btn-link" href={site.data.url} rel="noopener">Visit live site<span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container split">
+      <div class="stack">
+        <p class="label">Who reads this site</p>
+        <p class="prose">{site.data.audience}</p>
+
+        {
+          site.data.sampleTitles.length ? (
+            <div>
+              <p class="label">Titles that fit</p>
+              <ul role="list" class="list-rows">
+                {site.data.sampleTitles.map((title) => (
+                  <li class="list-row list-row--single">
+                    <span class="list-row__title">{title}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null
+        }
+
+        {
+          site.data.sections.length ? (
+            <div>
+              <p class="label">Sections</p>
+              <ul role="list" class="tag-list">
+                {site.data.sections.map((section) => <li class="tag">{section}</li>)}
+              </ul>
+            </div>
+          ) : null
+        }
+
+        <p class="form-note">
+          Read the <a href="/write-for-us/guidelines/">guidelines</a> before you send. Minimum 1,000
+          words, original, one link per article, labelled when paid.
+        </p>
+      </div>
+
+      <div>
+        {
+          site.data.acceptsGuestPosts ? (
+            <LeadForm kind="guest" defaultSite={site.id} />
+          ) : (
+            <div class="notice stack">
+              <p class="label">Closed</p>
+              <h2 class="display-section">{site.data.name} is not accepting pitches.</h2>
+              <p class="muted">
+                The site is still part of the network. See the other sites that accept guest posts.
+              </p>
+              <a class="btn btn-primary" href="/write-for-us/">Browse open sites</a>
+            </div>
+          )
+        }
+      </div>
+    </div>
+  </section>
+
+  {
+    prev && next ? (
+      <nav class="container sibling-nav" aria-label="More guest post sites">
+        <a href={`/write-for-us/${prev.id}/`}>
+          <span class="label">Previous</span>
+          <span>{prev.data.name}</span>
+        </a>
+        <a class="sibling-nav--next" href={`/write-for-us/${next.id}/`}>
+          <span class="label">Next</span>
+          <span>{next.data.name}</span>
+        </a>
+      </nav>
+    ) : null
+  }
+</BaseLayout>

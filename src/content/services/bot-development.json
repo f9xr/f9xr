@@ -1,0 +1,36 @@
+{
+  "title": "Bot Development",
+  "summary": "Custom Discord and Telegram bots for support, alerts, moderation and internal workflows.",
+  "problem": "A community or team runs on repeated manual replies and copy-pasted updates. A bot helps only when it is scoped to the few jobs people actually repeat.",
+  "includes": [
+    "Discovery of the commands and events the bot must handle",
+    "Discord or Telegram bot setup and permissions",
+    "Slash commands, alerts or moderation flows",
+    "Hosting plan and restart behaviour",
+    "Logging and an admin runbook",
+    "Handover session for the team"
+  ],
+  "process": [
+    "Map the repeated tasks and pick the smallest useful command set.",
+    "Build and test in a private server or channel.",
+    "Add logging, error messages and a restart plan.",
+    "Deploy and run a supervised trial with the team.",
+    "Hand over the runbook and a maintenance quote."
+  ],
+  "faqs": [
+    {
+      "q": "Do you host the bot?",
+      "a": "We can deploy it to a host you control, or manage hosting as a separate monthly service. You keep the source and the bot credentials."
+    },
+    {
+      "q": "Can it connect to our existing tools?",
+      "a": "Yes, if the tool has an API or webhook. We confirm access before quoting so the integration is not a surprise line item."
+    },
+    {
+      "q": "Can you fix a bot someone else wrote?",
+      "a": "After a short code review. If the code is not maintainable, we will say so and quote a rebuild instead of patching around it."
+    }
+  ],
+  "relatedProjects": [],
+  "order": 5
+}

@@ -1,0 +1,162 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const colors = [
+  { name: 'canvas', token: '--color-canvas' },
+  { name: 'ink', token: '--color-ink' },
+  { name: 'ink-muted', token: '--color-ink-muted' },
+  { name: 'action', token: '--color-action' },
+  { name: 'action-link', token: '--color-action-link' },
+  { name: 'surface', token: '--color-surface' },
+  { name: 'border', token: '--color-border' },
+];
+
+const typeScale = [
+  { cls: 'display-hero', label: 'display-hero' },
+  { cls: 'display-section', label: 'display-section' },
+  { cls: 'heading-card', label: 'heading-card' },
+  { cls: 'body-small', label: 'body-small' },
+  { cls: 'label', label: 'label' },
+];
+---
+<BaseLayout
+  title="Style guide — F9XR Team design system"
+  description="Component and token reference for the F9XR Team site. Excluded from the sitemap and search indexes."
+  noindex
+>
+  <header class="page-intro">
+    <div class="container page-intro__inner">
+      <p class="label">Internal</p>
+      <h1 class="display-hero">Style guide.</h1>
+      <p class="muted">
+        Every token and component from DESIGN.md, in its states. This page is noindex and excluded
+        from the sitemap.
+      </p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <div class="styleguide-block">
+        <h2 class="heading-card">Color tokens</h2>
+        <div class="swatches mt-4">
+          {
+            colors.map((color) => (
+              <div class="swatch">
+                <div class="swatch__chip" style={`background: var(${color.token});`}></div>
+                <p class="label">{color.name}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="styleguide-block">
+        <h2 class="heading-card" id="type-scale">Type scale</h2>
+        <div class="stack mt-4">
+          {
+            typeScale.map((item) => (
+              <div>
+                <p class="label">{item.label}</p>
+                <p class={item.cls}>Build, invest, publish, market.</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="styleguide-block">
+        <h2 class="heading-card">Buttons</h2>
+        <div class="cluster mt-4">
+          <button class="btn btn-primary" type="button">Primary action</button>
+          <button class="btn btn-secondary" type="button">Secondary</button>
+          <a class="btn-link" href="#type-scale">Text link<span aria-hidden="true">→</span></a>
+          <button class="btn btn-primary" type="button" aria-disabled="true" disabled>Disabled</button>
+        </div>
+      </div>
+
+      <div class="styleguide-block">
+        <h2 class="heading-card">Tags and metadata</h2>
+        <div class="cluster mt-4">
+          <span class="tag tag--ink">Live</span>
+          <span class="tag">Website</span>
+          <span class="tag">Dashboard</span>
+        </div>
+      </div>
+
+      <div class="styleguide-block">
+        <h2 class="heading-card">Form fields</h2>
+        <form class="form mt-4" onsubmit="return false">
+          <div class="form-row form-row--2">
+            <div class="field">
+              <label for="sg-name">Label</label>
+              <input id="sg-name" type="text" placeholder="Placeholder hint" />
+            </div>
+            <div class="field field--error">
+              <label for="sg-error">Error state</label>
+              <input id="sg-error" type="text" value="Bad value" aria-describedby="sg-error-msg" />
+              <span class="field-error" id="sg-error-msg">ERROR: This is the error text.</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="sg-select">Select</label>
+            <select id="sg-select">
+              <option>Option one</option>
+              <option>Option two</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sg-message">Textarea</label>
+            <textarea id="sg-message" rows="3"></textarea>
+          </div>
+          <label class="checkbox" for="sg-consent">
+            <input id="sg-consent" type="checkbox" />
+            <span>I agree to the privacy policy.</span>
+          </label>
+          <div class="form-status" data-state="error">This is a status message.</div>
+        </form>
+      </div>
+
+      <div class="styleguide-block">
+        <h2 class="heading-card">Cards</h2>
+        <div class="grid grid--2 mt-4">
+          <article class="card">
+            <p class="label">Type / status</p>
+            <h3 class="card__title"><a href="#type-scale">Card title</a></h3>
+            <p class="body-small muted">A card description that explains the item in one line.</p>
+            <span class="btn-link card__link" aria-hidden="true">Action<span aria-hidden="true">→</span></span>
+          </article>
+          <article class="card">
+            <p class="label">Type / status</p>
+            <h3 class="card__title"><a href="#type-scale">Second card</a></h3>
+            <p class="body-small muted">Cards share a hairline border and zero radius.</p>
+            <span class="btn-link card__link" aria-hidden="true">Action<span aria-hidden="true">→</span></span>
+          </article>
+        </div>
+      </div>
+
+      <div class="styleguide-block">
+        <h2 class="heading-card">FAQ</h2>
+        <div class="faq mt-4">
+          <details open>
+            <summary>An open question</summary>
+            <div class="faq__answer">The answer sits below the question in the muted ink token.</div>
+          </details>
+          <details>
+            <summary>A closed question</summary>
+            <div class="faq__answer">Hidden until opened.</div>
+          </details>
+        </div>
+      </div>
+
+      <div class="styleguide-block">
+        <h2 class="heading-card">Feedback states</h2>
+        <div class="received mt-4 stack">
+          <p class="label">Received</p>
+          <p>Thanks, we've received it.</p>
+        </div>
+        <p class="notice mt-4">A text-based notice with a 1px ink border.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

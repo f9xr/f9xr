@@ -1,0 +1,85 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import { getNetwork, getProjects, getServices } from '@/lib/content';
+import { HUBS, LEGAL_LINKS } from '@/config/site';
+
+const [services, projects, network] = await Promise.all([
+  getServices(),
+  getProjects(),
+  getNetwork(),
+]);
+
+const groups = [
+  {
+    title: 'Main',
+    links: [
+      { label: 'Home', href: '/' },
+      ...HUBS.map((hub) => ({ label: hub.label, href: hub.href })),
+      { label: 'Site map', href: '/sitemap/' },
+    ],
+  },
+  {
+    title: 'Services',
+    links: services.map((service) => ({ label: service.data.title, href: `/services/${service.id}/` })),
+  },
+  {
+    title: 'Projects',
+    links: projects.map((project) => ({ label: project.data.title, href: `/projects/${project.id}/` })),
+  },
+  {
+    title: 'Network',
+    links: network.map((site) => ({ label: site.data.name, href: `/network/${site.id}/` })),
+  },
+  {
+    title: 'Write for us',
+    links: [
+      { label: 'Overview', href: '/write-for-us/' },
+      { label: 'Guidelines', href: '/write-for-us/guidelines/' },
+      { label: 'Pricing', href: '/write-for-us/pricing/' },
+      { label: 'Submit a pitch', href: '/write-for-us/submit/' },
+      ...network
+        .filter((site) => site.data.acceptsGuestPosts)
+        .map((site) => ({ label: `Write for ${site.data.name}`, href: `/write-for-us/${site.id}/` })),
+    ],
+  },
+  {
+    title: 'Legal',
+    links: LEGAL_LINKS.map((link) => ({ label: link.label, href: link.href })),
+  },
+];
+---
+<BaseLayout
+  title="Site map — every page on f9xr.is-cool.dev"
+  description="A human-readable list of every page on the F9XR Team site, grouped by hub, service, project, network site and policy."
+>
+  <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Site map', path: '/sitemap/' }]} />
+
+  <header class="page-intro">
+    <div class="container page-intro__inner">
+      <p class="label">Site map</p>
+      <h1 class="display-hero">Every page, in one place.</h1>
+      <p class="muted">
+        The machine-readable sitemap lives at <a href="/sitemap-index.xml">/sitemap-index.xml</a>.
+        This page is the human backstop.
+      </p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      {
+        groups.map((group) => (
+          <div class="sitemap-group">
+            <h2 class="heading-card">{group.title}</h2>
+            <ul role="list" class="sitemap-list">
+              {group.links.map((link) => (
+                <li><a href={link.href}>{link.label}</a></li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

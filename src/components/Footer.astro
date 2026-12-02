@@ -1,0 +1,64 @@
+---
+import { SITE, HUBS, LEGAL_LINKS, mailtoLink } from '@/config/site';
+import { getNetwork } from '@/lib/content';
+
+const network = await getNetwork();
+const year = new Date().getFullYear();
+---
+<footer class="site-footer" data-footer>
+  <div class="container footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand brand--footer" href="/" aria-label={`${SITE.name} home`}>
+          <span class="brand__mark" aria-hidden="true"></span>
+          <span class="brand__text">{SITE.shortName}<span class="brand__team">Team</span></span>
+        </a>
+        <p class="body-small muted footer-brand__line">
+          We build, invest, publish and market digital services and businesses.
+        </p>
+        <a class="footer-agency" href={SITE.agencyUrl} rel="noopener">f9xr.org<span aria-hidden="true">↗</span></a>
+      </div>
+
+      <nav class="footer-col" aria-labelledby="footer-hubs">
+        <h2 class="label footer-heading" id="footer-hubs">Hubs</h2>
+        <ul role="list" class="footer-links">
+          {HUBS.map((hub) => <li><a href={hub.href}>{hub.label}</a></li>)}
+          <li><a href="/sitemap/">Site map</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-labelledby="footer-network">
+        <h2 class="label footer-heading" id="footer-network">Network</h2>
+        <ul role="list" class="footer-links">
+          {network.map((site) => <li><a href={`/network/${site.id}/`}>{site.data.name}</a></li>)}
+        </ul>
+      </nav>
+
+      <div class="footer-col">
+        <h2 class="label footer-heading">Contact</h2>
+        <ul role="list" class="footer-links footer-links--contact">
+          <li><a href={mailtoLink('Website enquiry')}>{SITE.email}</a></li>
+          <li><a href={`tel:${SITE.phoneHref}`}>{SITE.phoneDisplay}</a></li>
+        </ul>
+        <ul role="list" class="footer-socials">
+          {
+            SITE.socials.map((social) => (
+              <li>
+                <a href={social.url} rel="noopener" aria-label={`${SITE.name} on ${social.label}`}>
+                  {social.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="body-small muted">© {year} {SITE.name}. All rights reserved.</p>
+      <ul role="list" class="footer-legal">
+        {LEGAL_LINKS.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+      </ul>
+    </div>
+  </div>
+</footer>

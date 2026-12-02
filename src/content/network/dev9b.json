@@ -1,0 +1,20 @@
+{
+  "name": "Dev9b",
+  "url": "https://f9xr.org/dev9b",
+  "topic": "Blog and tutorials for developers",
+  "audience": "Frontend and full-stack developers looking for implementation notes, not conference talks.",
+  "description": "Tutorials that start from a working problem and end with code you can run. The editorial focus is static sites, JavaScript, APIs and deployment.",
+  "acceptsGuestPosts": true,
+  "sampleTitles": [
+    "Build a static search index without a backend",
+    "A practical guide to Astro content collections",
+    "Debugging layout shifts in a component library"
+  ],
+  "sections": ["Tutorials", "JavaScript", "Static sites", "Tooling"],
+  "type": "website",
+  "order": 2,
+  "capturedOn": "2026-11-26",
+  "alt": "Dev9b tutorial index with code-heavy article cards.",
+  "screenshotDesktop": "dev9b-desktop.png",
+  "screenshotMobile": "dev9b-mobile.png"
+}

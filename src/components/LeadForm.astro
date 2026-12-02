@@ -1,0 +1,218 @@
+---
+import { SITE, absoluteUrl, mailtoLink } from '@/config/site';
+import { getGuestPostSites } from '@/lib/content';
+
+type Kind = 'guest' | 'contribute' | 'contact';
+
+interface Props {
+  kind?: Kind;
+  defaultSite?: string;
+  defaultType?: string;
+}
+
+const kind: Kind = Astro.props.kind ?? 'contact';
+const sites = kind === 'guest' ? await getGuestPostSites() : [];
+const formId = `lead-${kind}`;
+const key = SITE.forms.web3formsKey;
+
+const subjects: Record<Kind, string> = {
+  guest: 'Guest post pitch — f9xr.is-cool.dev',
+  contribute: 'Improvement idea — f9xr.is-cool.dev',
+  contact: 'Website enquiry — f9xr.is-cool.dev',
+};
+
+const submitLabel: Record<Kind, string> = {
+  guest: 'Submit pitch',
+  contribute: 'Send feedback',
+  contact: 'Send message',
+};
+
+const redirect = absoluteUrl('/thanks/');
+const plainMail = mailtoLink(subjects[kind]);
+---
+<form
+  class="form lead-form"
+  id={formId}
+  data-form={kind}
+  data-endpoint={SITE.forms.endpoint}
+  data-key={key}
+  data-email={SITE.email}
+  data-subject={subjects[kind]}
+  action={key ? SITE.forms.endpoint : plainMail}
+  method={key ? 'post' : 'get'}
+  novalidate
+>
+  {key ? <input type="hidden" name="access_key" value={key} /> : null}
+  <input type="hidden" name="subject" value={subjects[kind]} />
+  <input type="hidden" name="from_name" value="f9xr.is-cool.dev" />
+  <input type="hidden" name="redirect" value={redirect} />
+
+  <div class="honeypot" aria-hidden="true">
+    <label for={`${formId}-botcheck`}>Leave this field blank</label>
+    <input id={`${formId}-botcheck`} type="text" name="botcheck" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <div class="form-row form-row--2">
+    <div class="field">
+      <label for={`${formId}-name`}>Name{kind === 'contribute' ? ' (optional)' : ''}</label>
+      <input
+        id={`${formId}-name`}
+        name="name"
+        type="text"
+        autocomplete="name"
+        required={kind !== 'contribute'}
+        aria-required={kind !== 'contribute'}
+      />
+    </div>
+    <div class="field">
+      <label for={`${formId}-email`}>Email{kind === 'contribute' ? ' (optional)' : ''}</label>
+      <input
+        id={`${formId}-email`}
+        name="email"
+        type="email"
+        autocomplete="email"
+        required={kind !== 'contribute'}
+        aria-required={kind !== 'contribute'}
+      />
+    </div>
+  </div>
+
+  {
+    kind === 'guest' ? (
+      <>
+        <div class="form-row form-row--2">
+          <div class="field">
+            <label for={`${formId}-company`}>Company or site</label>
+            <input id={`${formId}-company`} name="company" type="text" autocomplete="organization" />
+          </div>
+          <div class="field">
+            <label for={`${formId}-target`}>Target URL</label>
+            <input id={`${formId}-target`} name="target_url" type="url" placeholder="https://" required aria-required="true" />
+          </div>
+        </div>
+        <div class="form-row form-row--2">
+          <div class="field">
+            <label for={`${formId}-site`}>Preferred network site</label>
+            <select id={`${formId}-site`} name="network_site" required aria-required="true">
+              {sites.map((site) => (
+                <option value={site.data.name} selected={Astro.props.defaultSite === site.id}>
+                  {site.data.name}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div class="field">
+            <label for={`${formId}-type`}>Contribution type</label>
+            <select id={`${formId}-type`} name="contribution_type" required aria-required="true">
+              <option value="paid" selected={Astro.props.defaultType === 'paid'}>Paid placement</option>
+              <option value="guest" selected={Astro.props.defaultType === 'guest'}>Guest contribution</option>
+              <option value="exchange" selected={Astro.props.defaultType === 'exchange'}>Exchange</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for={`${formId}-title`}>Proposed title</label>
+          <input id={`${formId}-title`} name="proposed_title" type="text" required aria-required="true" />
+        </div>
+        <div class="field">
+          <label for={`${formId}-outline`}>Outline or link to a draft</label>
+          <textarea id={`${formId}-outline`} name="outline" rows="5" required aria-required="true"></textarea>
+          <p class="hint">A short outline, or a public link to a draft, is enough to start.</p>
+        </div>
+        <div class="field">
+          <label for={`${formId}-notes`}>Notes (optional)</label>
+          <textarea id={`${formId}-notes`} name="notes" rows="3"></textarea>
+        </div>
+      </>
+    ) : null
+  }
+
+  {
+    kind === 'contribute' ? (
+      <>
+        <div class="form-row form-row--2">
+          <div class="field">
+            <label for={`${formId}-category`}>Category</label>
+            <select id={`${formId}-category`} name="category" required aria-required="true">
+              <option value="Service idea">Service idea</option>
+              <option value="Tool request">Tool request</option>
+              <option value="Bug report">Bug report</option>
+              <option value="Content suggestion">Content suggestion</option>
+              <option value="Partnership">Partnership</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for={`${formId}-website`}>Your site (optional)</label>
+            <input id={`${formId}-website`} name="website" type="url" placeholder="https://" />
+          </div>
+        </div>
+        <div class="field">
+          <label for={`${formId}-message`}>Your idea</label>
+          <textarea id={`${formId}-message`} name="message" rows="6" required aria-required="true"></textarea>
+          <p class="hint">We credit accepted ideas on the Contribute page, with a link to your site if you add one.</p>
+        </div>
+      </>
+    ) : null
+  }
+
+  {
+    kind === 'contact' ? (
+      <>
+        <div class="form-row form-row--2">
+          <div class="field">
+            <label for={`${formId}-company`}>Company (optional)</label>
+            <input id={`${formId}-company`} name="company" type="text" autocomplete="organization" />
+          </div>
+          <div class="field">
+            <label for={`${formId}-subject`}>What is this about?</label>
+            <select id={`${formId}-subject`} name="enquiry_type" required aria-required="true">
+              <option value="Project or quote">Project or quote</option>
+              <option value="Guest posts">Guest posts</option>
+              <option value="Partnership">Partnership</option>
+              <option value="Support">Support</option>
+              <option value="Something else">Something else</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for={`${formId}-message`}>Message</label>
+          <textarea id={`${formId}-message`} name="message" rows="6" required aria-required="true"></textarea>
+        </div>
+      </>
+    ) : null
+  }
+
+  <label class="checkbox" for={`${formId}-consent`}>
+    <input id={`${formId}-consent`} name="consent" type="checkbox" value="yes" required aria-required="true" />
+    <span>
+      I agree to the <a href="/privacy/">Privacy Policy</a> and consent to F9XR Team storing this
+      submission to reply to me.
+    </span>
+  </label>
+
+  {
+    SITE.forms.turnstileSiteKey ? (
+      <div class="field">
+        <span class="field-label">Verification</span>
+        <div class="turnstile" data-turnstile data-sitekey={SITE.forms.turnstileSiteKey}></div>
+      </div>
+    ) : null
+  }
+
+  <p class="form-status" data-form-status role="status" aria-live="polite" hidden></p>
+
+  <div class="lead-form__actions">
+    <button class="btn btn-primary" type="submit" data-submit-label={submitLabel[kind]}>
+      {submitLabel[kind]}
+    </button>
+    <p class="form-note">
+      Prefer email? Write to <a href={plainMail}>{SITE.email}</a>.
+    </p>
+  </div>
+
+  <noscript>
+    <p class="form-note">
+      JavaScript is off. Email <a href={plainMail}>{SITE.email}</a> with your details and we will reply.
+    </p>
+  </noscript>
+</form>

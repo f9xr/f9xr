@@ -1,0 +1,73 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import { SITE } from '@/config/site';
+---
+<BaseLayout
+  title="Terms of Use — F9XR Team website"
+  description="The terms that apply when you use the F9XR Team website, its content and its guest-post submission process."
+>
+  <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Terms', path: '/terms/' }]} />
+
+  <header class="page-intro">
+    <div class="container page-intro__inner">
+      <p class="label">Legal</p>
+      <h1 class="display-hero">Terms of Use.</h1>
+      <p class="muted">Last updated 2 December 2026.</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>Using this site</h2>
+      <p>
+        You may read, link to and share this site for lawful purposes. You may not attempt to break,
+        overload or scrape it in a way that harms the service or other visitors.
+      </p>
+
+      <h2>Content and ownership</h2>
+      <p>
+        The text, design, code and images on this site belong to F9XR Team unless stated otherwise.
+        Project names, logos and screenshots may belong to their respective owners and are shown for
+        portfolio purposes. Do not reuse our content without permission.
+      </p>
+
+      <h2>Guest posts and submissions</h2>
+      <p>
+        Sending a pitch does not create a contract. We may accept, edit or reject a submission. Terms,
+        pricing and link attributes are agreed in writing before publication. Paid and exchange
+        content is labelled and may carry <code>rel="sponsored"</code>. We do not guarantee rankings,
+        traffic or indexing.
+      </p>
+
+      <h2>External links</h2>
+      <p>
+        This site links to other websites. We are not responsible for their content, policies or
+        availability.
+      </p>
+
+      <h2>No warranty</h2>
+      <p>
+        The site is provided as is. We work to keep it accurate and available, but we do not promise
+        that it will be error-free or uninterrupted.
+      </p>
+
+      <h2>Limitation of liability</h2>
+      <p>
+        To the extent permitted by law, F9XR Team is not liable for indirect or consequential loss
+        arising from your use of this site.
+      </p>
+
+      <h2>Governing law</h2>
+      <p>
+        These terms are governed by the laws of India. Any dispute is subject to the courts of
+        India.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        Questions about these terms: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

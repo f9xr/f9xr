@@ -1,0 +1,20 @@
+{
+  "name": "YoPrompts",
+  "url": "https://f9xr.org/yoprompts",
+  "topic": "AI prompts, agent skills and MCP servers",
+  "audience": "People who use AI tools daily and want reusable, well-described prompts instead of screenshots.",
+  "description": "A structured catalogue of prompts, skills and MCP servers. Each entry states its purpose, inputs and outputs so it can be found and reused.",
+  "acceptsGuestPosts": true,
+  "sampleTitles": [
+    "How to describe an agent skill so others can reuse it",
+    "Prompt patterns for structured research summaries",
+    "Choosing between a prompt, a skill and an MCP server"
+  ],
+  "sections": ["Prompts", "Skills", "MCP servers", "Workflows"],
+  "type": "website",
+  "order": 3,
+  "capturedOn": "2026-11-26",
+  "alt": "YoPrompts catalogue with prompt cards and a category search field.",
+  "screenshotDesktop": "yoprompts-desktop.png",
+  "screenshotMobile": "yoprompts-mobile.png"
+}

@@ -1,0 +1,55 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import LeadForm from '@/components/LeadForm.astro';
+---
+<BaseLayout
+  title="Submit a guest post pitch — F9XR network"
+  description="Send a topic, target URL and outline for a guest post on the F9XR network. We reply with fit, terms and next steps."
+>
+  <Breadcrumbs
+    items={[
+      { name: 'Home', path: '/' },
+      { name: 'Write for Us', path: '/write-for-us/' },
+      { name: 'Submit', path: '/write-for-us/submit/' },
+    ]}
+  />
+
+  <header class="page-intro">
+    <div class="container page-intro__inner">
+      <p class="label">Submit</p>
+      <h1 class="display-hero">Send the pitch. We reply with fit and terms.</h1>
+      <p class="muted">
+        A title, a short outline and a target URL are enough to start. If you are not sure which site
+        fits, say so and we will suggest one.
+      </p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container split">
+      <div>
+        <LeadForm kind="guest" />
+      </div>
+      <aside class="stack">
+        <p class="label">Before you send</p>
+        <ul role="list" class="checklist">
+          <li>Read the <a href="/write-for-us/guidelines/">guidelines</a>.</li>
+          <li>Minimum 1,000 words, original and niche-relevant.</li>
+          <li>One link per article, placed where it helps the reader.</li>
+          <li>Paid and exchange posts are labelled and may carry <code>rel="sponsored"</code>.</li>
+          <li>No rankings, traffic or indexing guarantees.</li>
+        </ul>
+        <p class="label">Prefer email?</p>
+        <p class="body-small muted">
+          Write to <a href="mailto:hello@f9xr.org">hello@f9xr.org</a> with the same details and we
+          will pick it up from there.
+        </p>
+        <p class="label">Pick by niche</p>
+        <p class="body-small muted">
+          <a href="/write-for-us/pricing/">See pricing</a> or <a href="/network/">browse the network</a>.
+        </p>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

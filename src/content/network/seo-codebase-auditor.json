@@ -1,0 +1,16 @@
+{
+  "name": "SEO CodeBase Auditor SKILL",
+  "url": "https://f9xr.org/seo-audit-report-skill",
+  "topic": "SEO auditing for AI coding agents",
+  "audience": "Developers and technical marketers who want a repeatable SEO check inside the repository.",
+  "description": "A portable skill that audits source and built HTML, then writes a prioritised report with evidence and fixes.",
+  "acceptsGuestPosts": false,
+  "sampleTitles": [],
+  "sections": ["Skill", "Audit report"],
+  "type": "skill",
+  "order": 11,
+  "capturedOn": "2026-11-26",
+  "alt": "SEO CodeBase Auditor skill documentation with audit categories.",
+  "screenshotDesktop": "seo-codebase-auditor-desktop.png",
+  "screenshotMobile": "seo-codebase-auditor-mobile.png"
+}

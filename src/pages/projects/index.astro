@@ -1,0 +1,54 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import ProjectCard from '@/components/ProjectCard.astro';
+import { getProjects, projectStatuses, projectTypes, typeLabel, statusLabel } from '@/lib/content';
+
+const projects = await getProjects();
+---
+<BaseLayout
+  title="Projects and builds — websites, tools, games and AI skills"
+  description="Screenshots, live links and write-ups for every site, tool, game, dashboard and AI skill built by F9XR Team."
+>
+  <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Projects', path: '/projects/' }]} />
+
+  <header class="page-intro">
+    <div class="container page-intro__inner">
+      <p class="label">Projects</p>
+      <h1 class="display-hero">Screenshots first, claims second.</h1>
+      <p class="muted">
+        Each build has a live link, the problem it solved and the stack behind it. Filter by type or
+        status.
+      </p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <div class="filter-bar" data-filter-bar data-target="[data-filter-item]" aria-label="Filter projects">
+        <button type="button" data-filter-group="type" data-filter="all" aria-pressed="true">All types</button>
+        {
+          projectTypes.map((type) => (
+            <button type="button" data-filter-group="type" data-filter={type} aria-pressed="false">
+              {typeLabel(type)}
+            </button>
+          ))
+        }
+        <span class="sr-only" aria-hidden="true">Status</span>
+        <button type="button" data-filter-group="status" data-filter="all" aria-pressed="true">All status</button>
+        {
+          projectStatuses.map((status) => (
+            <button type="button" data-filter-group="status" data-filter={status} aria-pressed="false">
+              {statusLabel(status)}
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="grid grid--3">
+        {projects.map((project) => <ProjectCard project={project} />)}
+      </div>
+      <p class="notice" data-filter-empty hidden>No projects match that combination yet.</p>
+    </div>
+  </section>
+</BaseLayout>

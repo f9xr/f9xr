@@ -1,0 +1,16 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  service: CollectionEntry<'services'>;
+  index: number;
+}
+
+const { service, index } = Astro.props;
+---
+<article class="card service-card">
+  <p class="label service-card__num">{String(index + 1).padStart(2, '0')}</p>
+  <h3 class="card__title"><a href={`/services/${service.id}/`}>{service.data.title}</a></h3>
+  <p class="body-small muted">{service.data.summary}</p>
+  <span class="btn-link card__link" aria-hidden="true">The service<span aria-hidden="true">→</span></span>
+</article>

@@ -1,0 +1,20 @@
+{
+  "name": "BoredPuP",
+  "url": "https://f9xr.org/boredpup",
+  "topic": "Browser games with no download",
+  "audience": "Casual players who want a quick game on a phone or laptop without an account.",
+  "description": "Small games that open in the browser and start on the first tap. No installs, no login walls and no long pre-rolls.",
+  "acceptsGuestPosts": true,
+  "sampleTitles": [
+    "Designing a browser game that loads in one second",
+    "Touch controls that do not fight the player",
+    "Why small games work better without an account"
+  ],
+  "sections": ["Arcade", "Puzzle", "Word games"],
+  "type": "game",
+  "order": 4,
+  "capturedOn": "2026-11-26",
+  "alt": "BoredPuP games hub with a grid of game covers.",
+  "screenshotDesktop": "boredpup-desktop.png",
+  "screenshotMobile": "boredpup-mobile.png"
+}

@@ -1,0 +1,145 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import { getNetwork, getProjects, getServices } from '@/lib/content';
+import { SITE } from '@/config/site';
+
+const [network, projects, services] = await Promise.all([
+  getNetwork(),
+  getProjects(),
+  getServices(),
+]);
+const years = new Date().getFullYear() - SITE.foundedYear;
+
+const pillars = [
+  {
+    title: 'Build',
+    body: 'Websites, tools, games and dashboards that ship and stay maintainable. We start from the content model and the one action each page must support.',
+  },
+  {
+    title: 'Invest',
+    body: 'We put our own time into properties we own, rather than renting attention. The network is the proof: it is built, edited and measured in-house.',
+  },
+  {
+    title: 'Publish',
+    body: 'Editorial sites with distinct audiences. Relevance beats volume, and every published piece is checked for originality and usefulness.',
+  },
+  {
+    title: 'Market',
+    body: 'Search, AI visibility, local presence and email. We optimise for the query and the reader, then measure what actually changed.',
+  },
+];
+---
+<BaseLayout
+  title="About F9XR Team — build, invest, publish, market"
+  description="Who is behind F9XR Team, what Build, Invest, Publish and Market mean in practice, and the principles that guide the work."
+>
+  <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'About', path: '/about/' }]} />
+
+  <header class="page-intro">
+    <div class="container page-intro__inner">
+      <p class="label">About</p>
+      <h1 class="display-hero">A small team that ships, then keeps the lights on.</h1>
+      <p class="muted">
+        F9XR Team builds and operates digital properties. We do the build, the publishing and the
+        marketing as one practice, because the three fail together when they are separated.
+      </p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__text">
+          <p class="label">The line</p>
+          <h2 class="display-section">{SITE.tagline}</h2>
+        </div>
+      </div>
+      <div class="grid grid--2">
+        {
+          pillars.map((pillar) => (
+            <article class="card">
+              <h3 class="card__title">{pillar.title}</h3>
+              <p class="body-small muted">{pillar.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div class="stack">
+        <p class="label">The record</p>
+        <h2 class="display-section">Numbers we can show.</h2>
+        <p class="muted">
+          These counts come from the same content collections that build the site. They update when a
+          project or a site is added, not when a slide is edited.
+        </p>
+        <ul role="list" class="list-rows">
+          <li class="list-row list-row--single">
+            <span class="list-row__title">{network.length} owned network sites</span>
+          </li>
+          <li class="list-row list-row--single">
+            <span class="list-row__title">{projects.length} public projects and tools</span>
+          </li>
+          <li class="list-row list-row--single">
+            <span class="list-row__title">{services.length} agency services</span>
+          </li>
+          <li class="list-row list-row--single">
+            <span class="list-row__title">Building since {SITE.foundedYear}</span>
+          </li>
+        </ul>
+      </div>
+      <div class="stack">
+        <p class="label">Principles</p>
+        <ul role="list" class="checklist">
+          <li>Ship the smallest stack that does the job, then keep it fast.</li>
+          <li>Publish only what is original, relevant and useful to a real audience.</li>
+          <li>Label paid content and never promise rankings or traffic.</li>
+          <li>Measure the field, not the launch deck.</li>
+          <li>Keep facts in one place so every page agrees.</li>
+        </ul>
+        <p class="form-note">
+          We also serve finance and professional audiences through other channels. It is part of the
+          history, not the headline.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__text">
+          <p class="label">Timeline</p>
+          <h2 class="display-section">A short history.</h2>
+        </div>
+      </div>
+      <ol class="process-list">
+        <li><strong>{SITE.foundedYear}.</strong> F9XR Team forms around a set of owned properties and client work.</li>
+        <li><strong>Websites and tools.</strong> The first projects ship: prompt catalogues, browser games and utilities.</li>
+        <li><strong>Network and editorial.</strong> The publishing sites consolidate under one editorial standard.</li>
+        <li><strong>This site.</strong> The portfolio and agency hub that ties the work together.</li>
+      </ol>
+      <p class="form-note mt-10">
+        About {years} years of building, with the record on the <a href="/projects/">projects page</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container band__inner">
+      <div class="band__text">
+        <p class="label">Work with us</p>
+        <h2 class="display-section">Build something that lasts.</h2>
+        <p class="muted">Tell us the outcome. We will tell you what it takes.</p>
+      </div>
+      <div class="cluster">
+        <a class="btn btn-primary" href="/contact/">Contact us</a>
+        <a class="btn btn-secondary" href="/projects/">View work</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

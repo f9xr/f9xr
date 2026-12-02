@@ -1,0 +1,21 @@
+{
+  "name": "iCryptos",
+  "url": "https://ttearncrypto.f9xr.org/dashboards",
+  "topic": "Crypto earning dashboards",
+  "audience": "Readers who want rates, payout schedules and programme status in one comparable table.",
+  "description": "The data desk inside TTEarnCrypto. Programmes are normalised into the same columns so a comparison takes one screen, not ten tabs.",
+  "acceptsGuestPosts": true,
+  "sampleTitles": [
+    "How to normalise earning rates for comparison",
+    "Designing a data table that works on a phone",
+    "When a dashboard needs a source date"
+  ],
+  "sections": ["Programme tables", "Rate history", "Status"],
+  "parent": "ttearncrypto",
+  "type": "dashboard",
+  "order": 8,
+  "capturedOn": "2026-11-26",
+  "alt": "iCryptos dashboard with programme tables and rate columns.",
+  "screenshotDesktop": "icryptos-desktop.png",
+  "screenshotMobile": "icryptos-mobile.png"
+}

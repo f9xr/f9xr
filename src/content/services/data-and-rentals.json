@@ -1,0 +1,36 @@
+{
+  "title": "Data & Rentals",
+  "summary": "Structured data management and website rental arrangements for teams that need a maintained presence without owning the build.",
+  "problem": "Data lives in inconsistent files, and a temporary campaign site needs a maintained home without a full build budget.",
+  "includes": [
+    "Data model and field definitions",
+    "Cleanup, normalisation and import routines",
+    "Dashboard or table views for the data",
+    "Source dates and update ownership",
+    "Website rental terms, hosting and maintenance",
+    "A clear exit plan for data and content"
+  ],
+  "process": [
+    "Audit the data sources and the decisions they must support.",
+    "Define a schema and a single owner for each field.",
+    "Build the views and the update routine.",
+    "Agree rental scope, term and maintenance boundaries in writing.",
+    "Review monthly and keep an export available."
+  ],
+  "faqs": [
+    {
+      "q": "What does a website rental include?",
+      "a": "Hosting, maintenance, agreed content updates and a monthly uptime check. Ownership of the domain and content stays defined in the agreement."
+    },
+    {
+      "q": "Can you clean an existing spreadsheet?",
+      "a": "Yes. We start with a sample, define the fields, then normalise the full set. You receive a before-and-after count and a list of unresolved rows."
+    },
+    {
+      "q": "Where is the data stored?",
+      "a": "In the system you already use where possible. If we introduce a store, it is documented and exportable, not locked to us."
+    }
+  ],
+  "relatedProjects": ["icryptos", "skylimit-dashboard"],
+  "order": 6
+}

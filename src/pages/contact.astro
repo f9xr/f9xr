@@ -1,0 +1,71 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import LeadForm from '@/components/LeadForm.astro';
+import { SITE, mailtoLink } from '@/config/site';
+---
+<BaseLayout
+  title="Contact F9XR Team — projects, guest posts and partnerships"
+  description="Email, phone and a contact form for projects, guest posts, partnerships and support at F9XR Team."
+>
+  <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact/' }]} />
+
+  <header class="page-intro">
+    <div class="container page-intro__inner">
+      <p class="label">Contact</p>
+      <h1 class="display-hero">Tell us what you are building.</h1>
+      <p class="muted">
+        A project, a placement or a partnership. Include the outcome you need and the constraint you
+        have. We reply with fit, scope and next steps.
+      </p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container split">
+      <div>
+        <LeadForm kind="contact" />
+      </div>
+      <aside class="stack">
+        <div>
+          <p class="label">Direct</p>
+          <ul role="list" class="list-rows">
+            <li class="list-row list-row--single">
+              <span class="list-row__title">
+                <a href={mailtoLink('Website enquiry')}>{SITE.email}</a>
+              </span>
+            </li>
+            <li class="list-row list-row--single">
+              <span class="list-row__title">
+                <a href={`tel:${SITE.phoneHref}`}>{SITE.phoneDisplay}</a>
+              </span>
+            </li>
+            <li class="list-row list-row--single">
+              <span class="list-row__title">
+                <a href={SITE.agencyUrl} rel="noopener">f9xr.org<span aria-hidden="true"> ↗</span></a>
+              </span>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <p class="label">Social</p>
+          <ul role="list" class="footer-socials">
+            {
+              SITE.socials.map((social) => (
+                <li>
+                  <a href={social.url} rel="noopener" aria-label={`${SITE.name} on ${social.label}`}>
+                    {social.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <p class="form-note">
+          Guest post pitches can also go straight to
+          <a href="/write-for-us/submit/">the submission form</a>.
+        </p>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,44 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { screenshot } from '@/lib/content';
+
+interface Props {
+  site: CollectionEntry<'network'>;
+  showTopic?: boolean;
+}
+
+const { site, showTopic = true } = Astro.props;
+const shot = screenshot(site.data.screenshotDesktop);
+const href = `/network/${site.id}/`;
+---
+<article class="card network-card" data-filter-item data-niche={site.data.topic} data-order={site.data.order}>
+  {
+    shot ? (
+      <div class="card__media">
+        <Image
+          src={shot}
+          alt={site.data.alt}
+          width={1440}
+          height={900}
+          widths={[480, 720]}
+          sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+          loading="lazy"
+          format="webp"
+        />
+      </div>
+    ) : null
+  }
+  <p class="label">{site.data.topic}</p>
+  <h3 class="card__title"><a href={href}>{site.data.name}</a></h3>
+  <p class="body-small muted">{site.data.description}</p>
+  {
+    showTopic ? (
+      <p class="body-small network-card__audience">
+        <span class="label">Audience</span>
+        <span>{site.data.audience}</span>
+      </p>
+    ) : null
+  }
+  <span class="btn-link card__link" aria-hidden="true">Explore site<span aria-hidden="true">→</span></span>
+</article>

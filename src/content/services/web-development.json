@@ -1,0 +1,36 @@
+{
+  "title": "Web Development",
+  "summary": "High-performance static sites, landing pages and responsive interfaces built to load fast and stay easy to maintain.",
+  "problem": "A slow, template-heavy site loses visitors before they read your offer. Rebuilding it usually creates another stack that only one person can maintain.",
+  "includes": [
+    "Static or server-rendered build with a clear component structure",
+    "Responsive layouts tested from 320px to wide desktop",
+    "Accessibility pass on keyboard order, contrast and focus states",
+    "Core Web Vitals budget agreed before build",
+    "Deployment pipeline with builds and checks on every change",
+    "Handover notes and a content guide"
+  ],
+  "process": [
+    "Scope: pages, content, integrations and the one action each page must support.",
+    "Structure: sitemap, templates and content model before visual design.",
+    "Build: components, tokens and pages with performance checks as we go.",
+    "QA: accessibility, links, metadata and a device pass.",
+    "Launch: deploy, submit sitemaps, monitor vitals and fix what the field data shows."
+  ],
+  "faqs": [
+    {
+      "q": "Do you work with an existing design?",
+      "a": "Yes. We can build from your design files, or define the structure and visual system with you before build. We do not start visual work until the page inventory and content model are agreed."
+    },
+    {
+      "q": "Which stack do you use?",
+      "a": "Most sites are static builds with Astro and plain CSS. We choose the smallest stack that supports the content and interactions you need, not the one with the most features."
+    },
+    {
+      "q": "Can you take over a site someone else built?",
+      "a": "Usually. We start with a short audit of the build, hosting and content model, then quote the migration or improvement work separately."
+    }
+  ],
+  "relatedProjects": ["yoprompts", "troolify", "boredpup", "ttearncrypto"],
+  "order": 1
+}

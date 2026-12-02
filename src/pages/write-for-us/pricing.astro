@@ -1,0 +1,99 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+
+const tiers = [
+  {
+    name: 'Guest contribution',
+    price: 'Unpaid or negotiated',
+    summary: 'An original article contributed for exposure, with one author link.',
+    points: [
+      'Editorial review and one link to your target URL',
+      'Author bio with a link to your site',
+      'Guest label on the post',
+    ],
+  },
+  {
+    name: 'Paid placement',
+    price: 'Quote only',
+    summary: 'A labelled sponsored article on a niche-matched site.',
+    points: [
+      'Original article, written to the site standard',
+      'One link to your target URL, placed where it helps the reader',
+      'Sponsored label and indexing submission',
+      'Quote agreed before writing starts',
+    ],
+  },
+  {
+    name: 'Exchange',
+    price: 'Quote only',
+    summary: 'A mutual placement where both sides publish a relevant article.',
+    points: [
+      'One article each, on a matching niche',
+      'Editorial review on both sides',
+      'Labelled and linked under the same policy',
+    ],
+  },
+];
+---
+<BaseLayout
+  title="Guest post pricing — quote-only placements"
+  description="Quote-only pricing for guest posts and sponsored articles across the F9XR network. No published price list, no hidden extras."
+>
+  <Breadcrumbs
+    items={[
+      { name: 'Home', path: '/' },
+      { name: 'Write for Us', path: '/write-for-us/' },
+      { name: 'Pricing', path: '/write-for-us/pricing/' },
+    ]}
+  />
+
+  <header class="page-intro">
+    <div class="container page-intro__inner">
+      <p class="label">Pricing</p>
+      <h1 class="display-hero">Quote only, agreed before writing.</h1>
+      <p class="muted">
+        Price depends on the site, the topic and the amount of editing. We do not publish a fixed
+        list, and we do not add extras after the quote.
+      </p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid grid--3">
+        {
+          tiers.map((tier) => (
+            <article class="card">
+              <p class="label">{tier.price}</p>
+              <h2 class="card__title">{tier.name}</h2>
+              <p class="body-small muted">{tier.summary}</p>
+              <ul role="list" class="checklist">
+                {tier.points.map((point) => <li>{point}</li>)}
+              </ul>
+              <a class="btn-link card__link" href="/write-for-us/submit/">
+                Request a quote<span aria-hidden="true">→</span>
+              </a>
+            </article>
+          ))
+        }
+      </div>
+      <p class="form-note mt-10">
+        Paid and exchange links follow the
+        <a href="/sponsored-content-policy/">Sponsored Content Policy</a>. We never promise
+        rankings, traffic or a specific link attribute.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container band__inner">
+      <div class="band__text">
+        <p class="label">Start</p>
+        <h2 class="display-section">Send the site, topic and target URL.</h2>
+        <p class="muted">We reply with fit, a quote and the next step.</p>
+      </div>
+      <a class="btn btn-primary" href="/write-for-us/submit/">Submit a pitch<span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,184 @@
+﻿---
+import { SITE } from '@/config/site';
+import { getNetwork, getServices } from '@/lib/content';
+
+const [services, network] = await Promise.all([getServices(), getNetwork()]);
+const path = Astro.url.pathname;
+const isActive = (href: string) =>
+  href === '/' ? path === '/' : path === href || path.startsWith(href);
+
+const primary = [
+  { label: 'About', href: '/about/' },
+  { label: 'Contact', href: '/contact/' },
+];
+---
+<header class="site-header" transition:persist="site-header">
+  <div class="header-inner container">
+    <a class="brand" href="/" aria-label={`${SITE.name} home`}>
+      <span class="brand__mark" aria-hidden="true"></span>
+      <span class="brand__text">{SITE.shortName}<span class="brand__team">Team</span></span>
+    </a>
+
+    <nav class="primary-nav" aria-label="Primary">
+      <ul role="list" class="nav-list">
+        <li class="nav-item nav-item--menu" data-dropdown>
+          <button
+            type="button"
+            class="nav-link nav-trigger"
+            aria-expanded="false"
+            aria-controls="menu-services"
+            data-dropdown-trigger
+            data-section="/services/"
+          >
+            Services
+          </button>
+          <div class="nav-dropdown" id="menu-services" data-dropdown-panel hidden>
+            <a class="nav-dropdown__all" href="/services/">All services<span aria-hidden="true">â†’</span></a>
+            <ul role="list">
+              {
+                services.map((service) => (
+                  <li>
+                    <a href={`/services/${service.id}/`}>
+                      <span class="nav-dropdown__name">{service.data.title}</span>
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </li>
+
+        <li class="nav-item">
+          <a class:list={['nav-link', { 'is-active': isActive('/projects/') }]} href="/projects/" aria-current={isActive('/projects/') ? 'page' : undefined}>
+            Projects
+          </a>
+        </li>
+
+        <li class="nav-item nav-item--menu" data-dropdown>
+          <button
+            type="button"
+            class="nav-link nav-trigger"
+            aria-expanded="false"
+            aria-controls="menu-network"
+            data-dropdown-trigger
+            data-section="/network/"
+          >
+            Network
+          </button>
+          <div class="nav-dropdown nav-dropdown--wide" id="menu-network" data-dropdown-panel hidden>
+            <a class="nav-dropdown__all" href="/network/">The whole network<span aria-hidden="true">â†’</span></a>
+            <ul role="list">
+              {
+                network.map((site) => (
+                  <li>
+                    <a href={`/network/${site.id}/`}>
+                      <span class="nav-dropdown__name">{site.data.name}</span>
+                      <span class="nav-dropdown__meta">{site.data.topic}</span>
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </li>
+
+        <li class="nav-item nav-item--menu" data-dropdown>
+          <button
+            type="button"
+            class="nav-link nav-trigger"
+            aria-expanded="false"
+            aria-controls="menu-write"
+            data-dropdown-trigger
+            data-section="/write-for-us/"
+          >
+            Write for Us
+          </button>
+          <div class="nav-dropdown" id="menu-write" data-dropdown-panel hidden>
+            <a class="nav-dropdown__all" href="/write-for-us/">Overview<span aria-hidden="true">â†’</span></a>
+            <ul role="list">
+              <li><a href="/write-for-us/guidelines/"><span class="nav-dropdown__name">Guidelines</span></a></li>
+              <li><a href="/write-for-us/pricing/"><span class="nav-dropdown__name">Pricing</span></a></li>
+              <li><a href="/write-for-us/submit/"><span class="nav-dropdown__name">Submit a pitch</span></a></li>
+            </ul>
+          </div>
+        </li>
+
+        {
+          primary.map((item) => (
+            <li class="nav-item">
+              <a class:list={['nav-link', { 'is-active': isActive(item.href) }]} href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <a class="btn btn-primary header-cta" href="/write-for-us/submit/">Submit a pitch</a>
+
+    <button
+      type="button"
+      class="menu-toggle"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      aria-label="Open menu"
+      data-menu-toggle
+    >
+      <span class="menu-toggle__bars" aria-hidden="true"><span></span><span></span></span>
+      <span class="menu-toggle__label">Menu</span>
+    </button>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
+    <div class="mobile-menu__inner">
+      <nav aria-label="Mobile">
+        <ul role="list" class="mobile-menu__list">
+          <li><a href="/projects/" aria-current={isActive('/projects/') ? 'page' : undefined}>Projects</a></li>
+          <li>
+            <details>
+              <summary>Services</summary>
+              <ul role="list">
+                <li><a href="/services/">All services</a></li>
+                {
+                  services.map((service) => (
+                    <li><a href={`/services/${service.id}/`}>{service.data.title}</a></li>
+                  ))
+                }
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details>
+              <summary>Network</summary>
+              <ul role="list">
+                <li><a href="/network/">The whole network</a></li>
+                {
+                  network.map((site) => (
+                    <li><a href={`/network/${site.id}/`}>{site.data.name}</a></li>
+                  ))
+                }
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details>
+              <summary>Write for Us</summary>
+              <ul role="list">
+                <li><a href="/write-for-us/">Overview</a></li>
+                <li><a href="/write-for-us/guidelines/">Guidelines</a></li>
+                <li><a href="/write-for-us/pricing/">Pricing</a></li>
+                <li><a href="/write-for-us/submit/">Submit a pitch</a></li>
+              </ul>
+            </details>
+          </li>
+          <li><a href="/contribute/" aria-current={isActive('/contribute/') ? 'page' : undefined}>Contribute</a></li>
+          <li><a href="/about/" aria-current={isActive('/about/') ? 'page' : undefined}>About</a></li>
+          <li><a href="/contact/" aria-current={isActive('/contact/') ? 'page' : undefined}>Contact</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-primary mobile-menu__cta" href="/write-for-us/submit/">Submit a pitch</a>
+    </div>
+  </div>
+</header>
+

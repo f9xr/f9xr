@@ -1,0 +1,21 @@
+{
+  "name": "The Desi Sikka",
+  "url": "https://ttearncrypto.f9xr.org/thedesisikka",
+  "topic": "Crypto news",
+  "audience": "Crypto readers who want short, sourced news briefs rather than price speculation.",
+  "description": "The news desk inside TTEarnCrypto. Briefs focus on what changed, who it affects and what to verify next.",
+  "acceptsGuestPosts": true,
+  "sampleTitles": [
+    "What a new exchange policy means for small holders",
+    "How to read a token unlock announcement",
+    "A checklist for verifying a crypto news claim"
+  ],
+  "sections": ["Briefs", "Explainers", "Regulation"],
+  "parent": "ttearncrypto",
+  "type": "website",
+  "order": 7,
+  "capturedOn": "2026-11-26",
+  "alt": "The Desi Sikka news index with dated crypto briefs.",
+  "screenshotDesktop": "desi-sikka-desktop.png",
+  "screenshotMobile": "desi-sikka-mobile.png"
+}

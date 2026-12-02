@@ -1,0 +1,178 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ProjectCard from '@/components/ProjectCard.astro';
+import ServiceCard from '@/components/ServiceCard.astro';
+import NetworkCard from '@/components/NetworkCard.astro';
+import { getFeaturedProjects, getNetwork, getProjects, getServices, getGuestPostSites } from '@/lib/content';
+import { SITE } from '@/config/site';
+
+const [services, network, projects, featured, guestSites] = await Promise.all([
+  getServices(),
+  getNetwork(),
+  getProjects(),
+  getFeaturedProjects(6),
+  getGuestPostSites(),
+]);
+
+const years = new Date().getFullYear() - SITE.foundedYear;
+const proof = [
+  { num: String(network.length), label: 'Owned network sites' },
+  { num: String(projects.length), label: 'Projects shipped' },
+  { num: String(services.length), label: 'Agency services' },
+  { num: `${Math.max(years, 1)}+`, label: 'Years building' },
+];
+---
+<BaseLayout
+  title={`${SITE.name} — Digital services, publishing and builds`}
+  description={SITE.description}
+>
+  <section class="hero">
+    <div class="container hero__inner">
+      <span class="hero__rule" aria-hidden="true"></span>
+      <p class="label">Build · Invest · Publish · Market</p>
+      <h1 class="display-hero">
+        We build, publish and market digital businesses that earn attention.
+      </h1>
+      <p class="hero__lede">
+        F9XR Team builds high-performance websites, tools and publishing brands. Explore the work,
+        browse the network, or pitch a guest post to the site that fits your audience.
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn-primary" href="/projects/">{SITE.cta.work}<span aria-hidden="true">→</span></a>
+        <a class="btn btn-secondary" href="/write-for-us/">{SITE.cta.write}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="proof-strip" aria-label="F9XR in numbers">
+    <div class="container">
+      <dl class="proof-grid">
+        {
+          proof.map((item) => (
+            <div class="proof">
+              <dt class="proof__num">{item.num}</dt>
+              <dd class="label proof__label">{item.label}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__text">
+          <p class="label">Selected work</p>
+          <h2 class="display-section">Screenshots and write-ups, not a logo wall.</h2>
+          <p class="muted">
+            Every build has a live link, the problem it solved and the stack behind it.
+          </p>
+        </div>
+        <a class="btn-link" href="/projects/">All projects<span aria-hidden="true">→</span></a>
+      </div>
+      <div class="grid grid--3">
+        {featured.map((project) => <ProjectCard project={project} transitionName />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__text">
+          <p class="label">Services</p>
+          <h2 class="display-section">One team for the build, the search and the operations.</h2>
+          <p class="muted">
+            Pick the piece you need. Each service shows what is included, how we work and the
+            projects it relates to.
+          </p>
+        </div>
+        <a class="btn-link" href="/services/">All services<span aria-hidden="true">→</span></a>
+      </div>
+      <div class="grid grid--3">
+        {services.map((service, index) => <ServiceCard service={service} index={index} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__text">
+          <p class="label">The network</p>
+          <h2 class="display-section">We don't sell any site.</h2>
+          <p class="muted">
+            We own and publish across eleven properties. Each has a real audience and its own
+            editorial standard.
+          </p>
+        </div>
+        <a class="btn-link" href="/network/">Browse the network<span aria-hidden="true">→</span></a>
+      </div>
+      <div class="grid grid--3">
+        {network.slice(0, 6).map((site) => <NetworkCard site={site} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div class="stack">
+        <p class="label">Guest posts</p>
+        <h2 class="display-section">Not every backlink is right for your brand.</h2>
+        <p class="muted">
+          The right placement connects your product with relevant content, the right industry and an
+          audience that matters. Pick a site that matches your business, read its guidelines and send
+          a pitch. We choose relevance over volume.
+        </p>
+        <div class="cluster">
+          <a class="btn btn-primary" href="/write-for-us/submit/">Submit a pitch</a>
+          <a class="btn-link" href="/write-for-us/">How it works<span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div>
+        <p class="label">What a placement includes</p>
+        <ul role="list" class="checklist">
+          <li>One link to your target URL inside an original, niche-matched article.</li>
+          <li>An editorial review for originality, relevance and readability.</li>
+          <li>A visible guest or sponsored label, as the policy requires.</li>
+          <li>Submission for indexing through the site's sitemap and search console.</li>
+          <li>Quote-only pricing, agreed before any writing starts.</li>
+        </ul>
+        <p class="form-note">
+          {guestSites.length} network sites currently accept guest contributions.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--ink">
+    <div class="container band__inner">
+      <div class="band__text">
+        <p class="label">Contribute</p>
+        <h2 class="display-section">Help us make the services better.</h2>
+        <p>
+          Suggest a service idea, a tool, a bug fix or a partnership. Accepted ideas get a public
+          credit and a link to your site.
+        </p>
+      </div>
+      <a class="btn btn-secondary" href="/contribute/">Send an idea<span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container band__inner">
+      <div class="band__text">
+        <p class="label">Start here</p>
+        <h2 class="display-section">Tell us what you are building.</h2>
+        <p class="muted">
+          A project, a placement or a partnership. We reply with fit, scope and next steps.
+        </p>
+      </div>
+      <div class="hero__actions">
+        <a class="btn btn-primary" href="/contact/">{SITE.cta.quote}<span aria-hidden="true">→</span></a>
+        <a class="btn btn-secondary" href="/write-for-us/">Write for us</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
