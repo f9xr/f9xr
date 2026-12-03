@@ -1,21 +1,32 @@
 ﻿---
 import { SITE } from '@/config/site';
 import { getNetwork, getServices } from '@/lib/content';
+import Icon from '@/components/Icon.astro';
 
 const [services, network] = await Promise.all([getServices(), getNetwork()]);
 const path = Astro.url.pathname;
 const isActive = (href: string) =>
   href === '/' ? path === '/' : path === href || path.startsWith(href);
 
+const serviceCard = services.slice(0, 6);
+const networkCard = network.slice(0, 6);
+
 const primary = [
   { label: 'About', href: '/about/' },
   { label: 'Contact', href: '/contact/' },
 ];
 ---
-<header class="site-header" transition:persist="site-header">
+<header class="site-header cardnav" transition:persist="site-header" data-cardnav>
   <div class="header-inner container">
     <a class="brand" href="/" aria-label={`${SITE.name} home`}>
-      <span class="brand__mark" aria-hidden="true"></span>
+      <img
+        class="brand__logo"
+        src="/favicon-32x32.png"
+        alt=""
+        width="30"
+        height="30"
+        decoding="async"
+      />
       <span class="brand__text">{SITE.shortName}<span class="brand__team">Team</span></span>
     </a>
 
@@ -28,18 +39,35 @@ const primary = [
             aria-expanded="false"
             aria-controls="menu-services"
             data-dropdown-trigger
-            data-section="/services/"
+            data-section="__external_services"
           >
             Services
           </button>
-          <div class="nav-dropdown" id="menu-services" data-dropdown-panel hidden>
-            <a class="nav-dropdown__all" href="/services/">All services<span aria-hidden="true">â†’</span></a>
-            <ul role="list">
+          <div class="nav-dropdown nav-dropdown--card" id="menu-services" data-dropdown-panel hidden>
+            <div class="nav-card" style="--card-accent: #0055ff">
+              <p class="label nav-card__eyebrow">The build, search and operations</p>
+              <p class="nav-card__lede">
+                Six services, hosted on our main agency site. Pick the piece you need.
+              </p>
+              <a
+                class="nav-dropdown__all"
+                href={`${SITE.agencyUrl}/pages/services.html`}
+                target="_blank"
+                rel="noopener"
+              >
+                All services on f9xr.org<Icon name="arrow-up-right" size={14} />
+              </a>
+            </div>
+            <ul role="list" class="nav-card__list">
               {
-                services.map((service) => (
+                serviceCard.map((service) => (
                   <li>
-                    <a href={`/services/${service.id}/`}>
+                    <a href={service.data.url} target="_blank" rel="noopener">
+                      <span class="nav-dropdown__icon" aria-hidden="true">
+                        <Icon name={service.data.icon ?? 'sparkles'} size={16} />
+                      </span>
                       <span class="nav-dropdown__name">{service.data.title}</span>
+                      <Icon name="arrow-up-right" size={13} />
                     </a>
                   </li>
                 ))
@@ -65,11 +93,17 @@ const primary = [
           >
             Network
           </button>
-          <div class="nav-dropdown nav-dropdown--wide" id="menu-network" data-dropdown-panel hidden>
-            <a class="nav-dropdown__all" href="/network/">The whole network<span aria-hidden="true">â†’</span></a>
-            <ul role="list">
+          <div class="nav-dropdown nav-dropdown--card nav-dropdown--wide" id="menu-network" data-dropdown-panel hidden>
+            <div class="nav-card" style="--card-accent: #7c5cff">
+              <p class="label nav-card__eyebrow">Eleven owned sites</p>
+              <p class="nav-card__lede">
+                Real audiences across marketing, development, AI, games, tools and crypto.
+              </p>
+              <a class="nav-dropdown__all" href="/network/">The whole network<Icon name="arrow-right" size={14} /></a>
+            </div>
+            <ul role="list" class="nav-card__list nav-card__list--two">
               {
-                network.map((site) => (
+                networkCard.map((site) => (
                   <li>
                     <a href={`/network/${site.id}/`}>
                       <span class="nav-dropdown__name">{site.data.name}</span>
@@ -93,12 +127,19 @@ const primary = [
           >
             Write for Us
           </button>
-          <div class="nav-dropdown" id="menu-write" data-dropdown-panel hidden>
-            <a class="nav-dropdown__all" href="/write-for-us/">Overview<span aria-hidden="true">â†’</span></a>
-            <ul role="list">
+          <div class="nav-dropdown nav-dropdown--card" id="menu-write" data-dropdown-panel hidden>
+            <div class="nav-card" style="--card-accent: #ff4d6d">
+              <p class="label nav-card__eyebrow">Guest posts and placements</p>
+              <p class="nav-card__lede">
+                Relevance over volume. Read the standard, then send a pitch.
+              </p>
+              <a class="nav-dropdown__all" href="/write-for-us/">How it works<Icon name="arrow-right" size={14} /></a>
+            </div>
+            <ul role="list" class="nav-card__list">
               <li><a href="/write-for-us/guidelines/"><span class="nav-dropdown__name">Guidelines</span></a></li>
               <li><a href="/write-for-us/pricing/"><span class="nav-dropdown__name">Pricing</span></a></li>
               <li><a href="/write-for-us/submit/"><span class="nav-dropdown__name">Submit a pitch</span></a></li>
+              <li><a href="/contribute/"><span class="nav-dropdown__name">Contribute an idea</span></a></li>
             </ul>
           </div>
         </li>
@@ -115,23 +156,34 @@ const primary = [
       </ul>
     </nav>
 
-    <a class="btn btn-primary header-cta" href="/write-for-us/submit/">Submit a pitch</a>
-
-    <button
-      type="button"
-      class="menu-toggle"
-      aria-expanded="false"
-      aria-controls="mobile-menu"
-      aria-label="Open menu"
-      data-menu-toggle
-    >
-      <span class="menu-toggle__bars" aria-hidden="true"><span></span><span></span></span>
-      <span class="menu-toggle__label">Menu</span>
-    </button>
+    <div class="header-tools">
+      <button type="button" class="search-trigger" data-search-open aria-label="Search the site">
+        <Icon name="search" size={16} />
+        <span class="search-trigger__label">Search</span>
+        <kbd class="search-trigger__kbd">⌘K</kbd>
+      </button>
+      <a class="btn btn-primary header-cta" href="/write-for-us/submit/">Submit a pitch</a>
+      <button
+        type="button"
+        class="menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Open menu"
+        data-menu-toggle
+      >
+        <span class="menu-toggle__bars" aria-hidden="true"><span></span><span></span></span>
+        <span class="menu-toggle__label">Menu</span>
+      </button>
+    </div>
   </div>
 
   <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
     <div class="mobile-menu__inner">
+      <button type="button" class="search-trigger search-trigger--mobile" data-search-open>
+        <Icon name="search" size={16} />
+        <span>Search projects, network and pages</span>
+      </button>
+
       <nav aria-label="Mobile">
         <ul role="list" class="mobile-menu__list">
           <li><a href="/projects/" aria-current={isActive('/projects/') ? 'page' : undefined}>Projects</a></li>
@@ -139,10 +191,18 @@ const primary = [
             <details>
               <summary>Services</summary>
               <ul role="list">
-                <li><a href="/services/">All services</a></li>
+                <li>
+                  <a href={`${SITE.agencyUrl}/pages/services.html`} target="_blank" rel="noopener">
+                    All services on f9xr.org
+                  </a>
+                </li>
                 {
                   services.map((service) => (
-                    <li><a href={`/services/${service.id}/`}>{service.data.title}</a></li>
+                    <li>
+                      <a href={service.data.url} target="_blank" rel="noopener">
+                        {service.data.title}
+                      </a>
+                    </li>
                   ))
                 }
               </ul>
@@ -181,4 +241,3 @@ const primary = [
     </div>
   </div>
 </header>
-

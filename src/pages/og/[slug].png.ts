@@ -7,7 +7,6 @@ type Entry = { slug: string; title: string; description: string; eyebrow: string
 
 const staticEntries: Entry[] = [
   { slug: 'home', title: `${SITE.name} — Digital services, publishing and builds`, description: SITE.description, eyebrow: 'F9XR Team' },
-  { slug: 'services', title: 'Agency services', description: 'Web development, SEO and AI visibility, Google Business Profile, email setup, bots, data and rentals.', eyebrow: 'Services' },
   { slug: 'projects', title: 'Projects and builds', description: 'Screenshots, write-ups and live links for sites, tools, games, dashboards and AI skills built by F9XR Team.', eyebrow: 'Projects' },
   { slug: 'network', title: 'The F9XR publishing network', description: 'Owned sites across marketing, development, AI, games, tools and crypto. Find the audience that fits your topic.', eyebrow: 'Network' },
   { slug: 'write-for-us', title: 'Write for us', description: 'Guest posts on niche-matched sites, with an editorial gate and one clearly labelled link per article.', eyebrow: 'Write for us' },
@@ -28,20 +27,13 @@ const staticEntries: Entry[] = [
 ];
 
 export const getStaticPaths = (async () => {
-  const [services, projects, network] = await Promise.all([
-    getCollection('services'),
+  const [projects, network] = await Promise.all([
     getCollection('projects'),
     getCollection('network'),
   ]);
 
   const entries: Entry[] = [
     ...staticEntries,
-    ...services.map((service) => ({
-      slug: `services-${service.id}`,
-      title: service.data.title,
-      description: service.data.summary,
-      eyebrow: 'Service',
-    })),
     ...projects.map((project) => ({
       slug: `projects-${project.id}`,
       title: project.data.title,

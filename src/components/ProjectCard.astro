@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import { screenshot } from '@/lib/content';
 import { typeLabel, statusLabel } from '@/lib/content';
+import Icon from '@/components/Icon.astro';
 
 interface Props {
   project: CollectionEntry<'projects'>;
@@ -41,5 +42,5 @@ const href = `/projects/${project.id}/`;
     </a>
   </h3>
   <p class="body-small muted">{project.data.summary}</p>
-  <span class="btn-link card__link" aria-hidden="true">View project<span aria-hidden="true">→</span></span>
+  <span class="btn-link card__link" aria-hidden="true">View project<Icon name="arrow-right" size={14} /></span>
 </article>

@@ -1,0 +1,55 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { screenshot, typeLabel, statusLabel } from '@/lib/content';
+import Icon from '@/components/Icon.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  index: number;
+}
+
+const { project, index } = Astro.props;
+const shot = screenshot(project.data.screenshotDesktop);
+const href = `/projects/${project.id}/`;
+---
+<article
+  class="profile-card"
+  data-profile-card
+  data-filter-item
+  data-type={project.data.type}
+  data-status={project.data.status}
+>
+  <a class="profile-card__link" href={href}>
+    <div class="profile-card__inner">
+      {
+        shot ? (
+          <div class="profile-card__media">
+            <Image
+              src={shot}
+              alt={project.data.alt}
+              width={1440}
+              height={900}
+              widths={[480, 720, 1080]}
+              sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+              loading="lazy"
+              format="webp"
+            />
+            <span class="profile-card__glare" aria-hidden="true"></span>
+          </div>
+        ) : null
+      }
+      <div class="profile-card__body">
+        <div class="profile-card__meta">
+          <span class="profile-card__num">{String(index + 1).padStart(2, '0')}</span>
+          <span class="label">{statusLabel(project.data.status)} · {typeLabel(project.data.type)}</span>
+        </div>
+        <h3 class="profile-card__title">{project.data.title}</h3>
+        <p class="profile-card__summary">{project.data.summary}</p>
+        <span class="profile-card__cta">
+          View project<Icon name="arrow-up-right" size={14} />
+        </span>
+      </div>
+    </div>
+  </a>
+</article>

@@ -1,0 +1,36 @@
+# gpc.txt — Global Privacy Control statement
+# https://f9xr.is-cool.dev/gpc.txt
+# Machine-readable version: https://f9xr.is-cool.dev/.well-known/gpc.json
+
+Site: https://f9xr.is-cool.dev
+Owner: F9XR Team
+Contact: hello@f9xr.org
+Last updated: 2026-12-03
+
+## What this is
+This site honours the Global Privacy Control (GPC) signal. GPC is a browser
+signal that tells a site not to sell or share personal information for
+cross-context behavioural advertising.
+
+## What we do
+- We do not sell personal information.
+- We do not share personal information for cross-context behavioural advertising.
+- Analytics only load with your explicit consent. If GPC is present, optional
+  analytics stay off even if a previous consent was saved.
+- The consent banner still appears so you can read the choice, but the default
+  is "denied" when GPC is detected.
+
+## What we collect without consent
+- Nothing beyond the request your browser makes to load the page.
+- Server and CDN logs are retained by our hosting provider for security and
+  abuse prevention, then deleted on their normal schedule.
+
+## How to exercise your rights
+Email hello@f9xr.org with the subject "Privacy request". We respond within 30
+days. You can also clear the `f9xr_consent` localStorage key at any time to
+reset your choice.
+
+## More
+- Privacy Policy: https://f9xr.is-cool.dev/privacy/
+- Cookie Policy: https://f9xr.is-cool.dev/cookie-policy/
+- GPC specification: https://globalprivacycontrol.org/

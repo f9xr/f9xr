@@ -1,4 +1,6 @@
 {
+  "url": "https://f9xr.org/services/telegram-bot-development.html",
+  "icon": "bot",
   "title": "Bot Development",
   "summary": "Custom Discord and Telegram bots for support, alerts, moderation and internal workflows.",
   "problem": "A community or team runs on repeated manual replies and copy-pasted updates. A bot helps only when it is scoped to the few jobs people actually repeat.",

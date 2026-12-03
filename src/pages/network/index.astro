@@ -2,6 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumbs from '@/components/Breadcrumbs.astro';
 import NetworkCard from '@/components/NetworkCard.astro';
+import Icon from '@/components/Icon.astro';
 import { getNetworkTree } from '@/lib/content';
 
 const tree = await getNetworkTree();
@@ -16,7 +17,7 @@ const niches = [
 ];
 ---
 <BaseLayout
-  title="The F9XR publishing network â€” owned sites by niche"
+  title="The F9XR publishing network — owned sites by niche"
   description="Eleven owned sites across marketing, development, AI, games, tools and crypto. Find the audience that fits your topic."
 >
   <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Network', path: '/network/' }]} />
@@ -58,7 +59,7 @@ const niches = [
               <div class="network-group__head">
                 <p class="label">{group.parent.data.topic}</p>
                 <a class="btn-link" href={`/network/${group.parent.id}/`}>
-                  {group.parent.data.name}<span aria-hidden="true">â†’</span>
+                  {group.parent.data.name}<Icon name="arrow-right" size={14} />
                 </a>
               </div>
               <div class="grid grid--3">
@@ -93,7 +94,7 @@ const niches = [
           article, labelled as a guest or sponsored post.
         </p>
       </div>
-      <a class="btn btn-primary" href="/write-for-us/">Write for us<span aria-hidden="true">â†’</span></a>
+      <a class="btn btn-primary" href="/write-for-us/">Write for us<Icon name="arrow-right" size={15} /></a>
     </div>
   </section>
 </BaseLayout>

@@ -20,8 +20,11 @@ const groups = [
     ],
   },
   {
-    title: 'Services',
-    links: services.map((service) => ({ label: service.data.title, href: `/services/${service.id}/` })),
+    title: 'Services (on f9xr.org)',
+    links: [
+      { label: 'All agency services', href: 'https://f9xr.org/pages/services.html' },
+      ...services.map((service) => ({ label: service.data.title, href: service.data.url })),
+    ],
   },
   {
     title: 'Projects',
@@ -60,8 +63,8 @@ const groups = [
       <p class="label">Site map</p>
       <h1 class="display-hero">Every page, in one place.</h1>
       <p class="muted">
-        The machine-readable sitemap lives at <a href="/sitemap-index.xml">/sitemap-index.xml</a>.
-        This page is the human backstop.
+        The machine-readable sitemap lives at <a href="/sitemap.xml">/sitemap.xml</a>
+        (index at <a href="/sitemap-index.xml">/sitemap-index.xml</a>). This page is the human backstop.
       </p>
     </div>
   </header>
@@ -73,9 +76,21 @@ const groups = [
           <div class="sitemap-group">
             <h2 class="heading-card">{group.title}</h2>
             <ul role="list" class="sitemap-list">
-              {group.links.map((link) => (
-                <li><a href={link.href}>{link.label}</a></li>
-              ))}
+              {group.links.map((link) => {
+                const external = /^https?:\/\//.test(link.href);
+                return (
+                  <li>
+                    <a
+                      href={link.href}
+                      target={external ? '_blank' : undefined}
+                      rel={external ? 'noopener' : undefined}
+                    >
+                      {link.label}
+                      {external && <span aria-hidden="true"> ↗</span>}
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
           </div>
         ))

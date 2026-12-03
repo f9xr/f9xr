@@ -1949,3 +1949,9 @@ hr {
 .list-row--single {
   grid-template-columns: minmax(0, 1fr);
 }
+
+/* ============================================================
+   CardNav, search, cinematic footer, motion cards and 404
+   Added 2026-12-03
+   ============================================================ */
+

@@ -1,45 +1,74 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/Icon.astro';
+import { getProjects } from '@/lib/content';
+
+const projects = (await getProjects()).slice(0, 3);
+const routes = [
+  { label: 'Projects', href: '/projects/', note: 'Screenshots and write-ups' },
+  { label: 'Network', href: '/network/', note: 'Eleven owned sites' },
+  { label: 'Write for Us', href: '/write-for-us/', note: 'Guest-post standards' },
+  { label: 'Contact', href: '/contact/', note: 'Talk to the team' },
+];
 ---
 <BaseLayout
   title="Page not found (404) — F9XR Team"
-  description="The page you asked for does not exist. Use the links below to get back to the work, the network or the contact page."
+  description="The page you asked for does not exist. Search the site or jump back to the work, the network or the contact page."
   noindex
 >
-  <section class="page-intro">
-    <div class="container page-intro__inner">
-      <p class="label">Error 404</p>
-      <h1 class="display-hero">This page does not exist.</h1>
-      <p class="muted">
-        The link may be old or mistyped. Everything is reachable in three clicks from the hubs below.
+  <section class="error-stage">
+    <div class="error-stage__grid" aria-hidden="true"></div>
+    <div class="error-stage__glow" aria-hidden="true"></div>
+    <div class="container error-stage__inner">
+      <p class="label">Error 404 · signal lost</p>
+      <h1 class="error-code" data-text="404" aria-label="404">
+        <span aria-hidden="true">404</span>
+      </h1>
+      <h2 class="display-section error-stage__title">This page does not exist.</h2>
+      <p class="muted error-stage__lede">
+        The link may be old or mistyped. Search the site, or take one of the routes below. Everything
+        is reachable in three clicks.
       </p>
-      <div class="hero__actions">
-        <a class="btn btn-primary" href="/">Back home</a>
+      <div class="error-stage__actions">
+        <button type="button" class="btn btn-primary" data-search-open>
+          <Icon name="search" size={15} />Search the site
+          <kbd class="btn-kbd">⌘K</kbd>
+        </button>
+        <a class="btn btn-secondary" href="/">Back home</a>
         <a class="btn btn-secondary" href="/sitemap/">Site map</a>
       </div>
     </div>
   </section>
 
   <section class="section">
-    <div class="container">
-      <div class="grid grid--2">
-        <article class="card">
-          <h2 class="card__title"><a href="/projects/">Projects</a></h2>
-          <p class="body-small muted">Screenshots and write-ups of what we have built.</p>
-        </article>
-        <article class="card">
-          <h2 class="card__title"><a href="/network/">Network</a></h2>
-          <p class="body-small muted">The owned publishing network, by niche.</p>
-        </article>
-        <article class="card">
-          <h2 class="card__title"><a href="/services/">Services</a></h2>
-          <p class="body-small muted">Web, SEO, email, bots and data.</p>
-        </article>
-        <article class="card">
-          <h2 class="card__title"><a href="/write-for-us/">Write for us</a></h2>
-          <p class="body-small muted">Guest posts on niche-matched sites.</p>
-        </article>
-      </div>
+    <div class="container error-routes">
+      {
+        routes.map((route) => (
+          <a class="error-route" href={route.href}>
+            <span class="label">{route.note}</span>
+            <span class="error-route__label">
+              {route.label}<Icon name="arrow-up-right" size={16} />
+            </span>
+          </a>
+        ))
+      }
+    </div>
+
+    <div class="container mt-12">
+      <p class="label">Or start with the latest work</p>
+      <ul role="list" class="list-rows mt-4">
+        {
+          projects.map((project) => (
+            <li class="list-row">
+              <span class="list-row__num"><Icon name="arrow-right" size={14} /></span>
+              <span class="list-row__title">
+                <a href={`/projects/${project.id}/`}>{project.data.title}</a>
+              </span>
+              <span class="list-row__meta">{project.data.type}</span>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </section>
 </BaseLayout>

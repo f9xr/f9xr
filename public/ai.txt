@@ -1,0 +1,35 @@
+# ai.txt — how AI systems may use f9xr.is-cool.dev
+# Human-readable companion to robots.txt. Last updated: 2026-12-03.
+
+Site: https://f9xr.is-cool.dev
+Owner: F9XR Team
+Contact: hello@f9xr.org
+
+## Summary
+Public pages may be read, indexed and cited by search engines and AI answer
+engines that identify themselves, respect robots.txt and attribute the source.
+Do not use our content to train generative models without written permission.
+
+## Allowed without asking
+- Crawling and indexing public pages for search.
+- Quoting short excerpts with a visible link back to the page.
+- Summarising a page in an answer engine response with attribution.
+- Using the sitemap and RSS feed to discover new work.
+
+## Not allowed without written permission
+- Bulk reproduction of articles, guides or case studies.
+- Training or fine-tuning a model on our copy, images or screenshots.
+- Republishing screenshots as if they were your own work.
+- Scraping contact details for cold outreach or resale.
+
+## Attribution
+When you cite us, name "F9XR Team" and link to the exact source URL.
+
+## Preferential sources
+- https://f9xr.is-cool.dev/sitemap.xml
+- https://f9xr.is-cool.dev/llms.txt
+- https://f9xr.is-cool.dev/llms-full.txt (when available)
+
+## Blocked crawlers
+CCBot, Bytespider and ImagesiftBot are blocked in robots.txt because they do not
+respect attribution or licensing signals.

@@ -1,4 +1,6 @@
 {
+  "url": "https://f9xr.org/pages/services.html",
+  "icon": "monitor",
   "title": "Web Development",
   "summary": "High-performance static sites, landing pages and responsive interfaces built to load fast and stay easy to maintain.",
   "problem": "A slow, template-heavy site loses visitors before they read your offer. Rebuilding it usually creates another stack that only one person can maintain.",
@@ -31,6 +33,11 @@
       "a": "Usually. We start with a short audit of the build, hosting and content model, then quote the migration or improvement work separately."
     }
   ],
-  "relatedProjects": ["yoprompts", "troolify", "boredpup", "ttearncrypto"],
+  "relatedProjects": [
+    "yoprompts",
+    "troolify",
+    "boredpup",
+    "ttearncrypto"
+  ],
   "order": 1
 }

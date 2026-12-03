@@ -1,5 +1,51 @@
+# F9XR Team — https://f9xr.is-cool.dev
+# Crawl rules last reviewed: 2026-12-03
+
 User-agent: *
 Allow: /
 Disallow: /dev/
+Disallow: /thanks/
+Disallow: /og/
 
+# Search engines
+User-agent: Googlebot
+Allow: /
+Disallow: /dev/
+Disallow: /thanks/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /dev/
+Disallow: /thanks/
+
+# AI crawlers that respect attribution (allowed)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+# Crawlers that do not respect robots or attribution (blocked)
+User-agent: CCBot
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: ImagesiftBot
+Disallow: /
+
+Sitemap: https://f9xr.is-cool.dev/sitemap.xml
 Sitemap: https://f9xr.is-cool.dev/sitemap-index.xml

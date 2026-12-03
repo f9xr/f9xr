@@ -14,7 +14,8 @@ import { SITE } from '@/config/site';
   <script is:inline define:vars={{ consentCookie: SITE.analytics.consentCookie }}>
     (function () {
       try {
-        if (!localStorage.getItem(consentCookie)) {
+        var gpc = navigator.globalPrivacyControl === true;
+        if (gpc || !localStorage.getItem(consentCookie)) {
           document.currentScript.parentElement.removeAttribute('hidden');
         }
       } catch (error) {}

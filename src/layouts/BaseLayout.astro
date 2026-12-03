@@ -2,12 +2,14 @@
 import '@fontsource-variable/geist';
 import '@fontsource-variable/geist-mono';
 import '@/styles/global.css';
+import '@/styles/motion.css';
 import { ClientRouter } from 'astro:transitions';
 import Seo from '@/components/Seo.astro';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import CookieNotice from '@/components/CookieNotice.astro';
 import Analytics from '@/components/Analytics.astro';
+import CommandPalette from '@/components/CommandPalette.astro';
 
 interface Props {
   title?: string;
@@ -36,9 +38,12 @@ const props = Astro.props;
       type={props.type}
       jsonLd={props.jsonLd}
     />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/logo.png" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="author" href="/humans.txt" />
     <link rel="alternate" type="application/rss+xml" title="F9XR Team — projects and updates" href="/rss.xml" />
     <Analytics />
   </head>
@@ -50,6 +55,7 @@ const props = Astro.props;
     </main>
     <Footer />
     <CookieNotice />
+    <CommandPalette />
     <script>
       import '../scripts/site';
     </script>

@@ -1,4 +1,6 @@
 {
+  "url": "https://f9xr.org/services/google-business-optimization.html",
+  "icon": "map-pin",
   "title": "Google Business Profile",
   "summary": "Setup, optimisation and ongoing management for the listing customers see before they visit your site.",
   "problem": "An incomplete or inconsistent profile loses local calls and directions to competitors with a better-maintained listing.",
@@ -31,6 +33,8 @@
       "a": "It is useful if you have a real service area or premises. If you have neither, we will say so and point the budget at work that fits your model."
     }
   ],
-  "relatedProjects": ["f9xr-articles"],
+  "relatedProjects": [
+    "f9xr-articles"
+  ],
   "order": 3
 }

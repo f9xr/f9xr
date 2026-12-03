@@ -50,7 +50,12 @@ export const SITE = {
 export type SocialKey = (typeof SITE.socials)[number]['key'];
 
 export const HUBS = [
-  { label: 'Services', href: '/services/', description: 'Agency services for web, SEO and operations.' },
+  {
+    label: 'Services',
+    href: 'https://f9xr.org/pages/services.html',
+    description: 'Agency services for web, SEO and operations, hosted on f9xr.org.',
+    external: true,
+  },
   { label: 'Projects', href: '/projects/', description: 'Screenshots and write-ups of what we have built.' },
   { label: 'Network', href: '/network/', description: 'The owned publishing network, by niche.' },
   { label: 'Write for Us', href: '/write-for-us/', description: 'Guest-post standards and submission.' },

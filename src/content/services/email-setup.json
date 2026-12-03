@@ -1,4 +1,6 @@
 {
+  "url": "https://f9xr.org/services/we-do-for-you.html",
+  "icon": "mail-check",
   "title": "Email Setup",
   "summary": "Professional business email on your own domain, with the DNS records that keep messages out of spam.",
   "problem": "A free mailbox on a personal domain looks improvised, and missing authentication records send legitimate mail to spam or get it rejected.",

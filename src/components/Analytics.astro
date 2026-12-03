@@ -18,8 +18,9 @@ const gaId = SITE.analytics.ga4Id;
         analytics_storage: 'denied',
       });
       try {
+        var gpc = navigator.globalPrivacyControl === true;
         var stored = localStorage.getItem(consentCookie);
-        if (stored === 'accepted') {
+        if (stored === 'accepted' && !gpc) {
           gtag('consent', 'update', { analytics_storage: 'granted' });
         }
       } catch (error) {}

@@ -156,11 +156,11 @@
 </p>
 
 <p align="center">
-  📬 <a href="mailto:tontufytservices@gmail.com">tontufytservices@gmail.com</a> · 📞 <a href="tel:+919123424431">+91 91234-42431</a> · 💬 <a href="https://wa.me/message/X3KGWTAJ6Z6NB1">WhatsApp</a>
+  📬 <a href="mailto:hello@f9xr.org">hello@f9xr.org</a> · 📞 <a href="tel:+919123424431">+91-91234-42431</a> · 💬 <a href="https://wa.me/message/X3KGWTAJ6Z6NB1">WhatsApp</a>
 </p>
 
 <p align="center">
-  <em>Built with ⚡ by <a href="https://f9xr.is-cool.dev">F9XR Team</a> · © 2022–2026 F9XR Team</em>
+  <em>Built with ⚡ by <a href="https://f9xr.org">F9XR Team</a> · © 2024–2026 F9XR Team</em>
 </p>
 
 </div>

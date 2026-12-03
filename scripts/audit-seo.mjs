@@ -263,8 +263,38 @@ const robotsFile = path.join(dist, 'robots.txt');
 if (!fs.existsSync(robotsFile)) fail('robots.txt', 'Missing from dist/.');
 else {
   const robots = fs.readFileSync(robotsFile, 'utf8');
-  if (!/^\s*Allow:\s*\/\s*$/im.test(robots)) fail('robots.txt', 'Does not explicitly Allow: /.');
-  if (/^\s*Disallow:\s*\/\s*$/im.test(robots)) fail('robots.txt', 'Blocks the whole site.');
+
+  // Group directives by user-agent so a blocked bot (Disallow: /) is not
+  // mistaken for a site-wide block. Only the wildcard group applies to all.
+  const groups = [];
+  let group = null;
+  for (const rawLine of robots.split(/\r?\n/)) {
+    const line = rawLine.replace(/#.*$/, '').trim();
+    if (!line || !line.includes(':')) continue;
+    const separator = line.indexOf(':');
+    const key = line.slice(0, separator).trim().toLowerCase();
+    const value = line.slice(separator + 1).trim();
+    if (key === 'user-agent') {
+      if (!group || group.rules.length > 0) {
+        group = { agents: [], rules: [] };
+        groups.push(group);
+      }
+      group.agents.push(value.toLowerCase());
+    } else if ((key === 'allow' || key === 'disallow') && group) {
+      group.rules.push({ key, value });
+    }
+  }
+
+  const wildcardGroups = groups.filter((item) => item.agents.includes('*'));
+  const wildcardAllowsRoot = wildcardGroups.some((item) =>
+    item.rules.some((rule) => rule.key === 'allow' && rule.value === '/'),
+  );
+  const wildcardBlocksRoot = wildcardGroups.some((item) =>
+    item.rules.some((rule) => rule.key === 'disallow' && rule.value === '/'),
+  );
+
+  if (!wildcardAllowsRoot) fail('robots.txt', 'Does not explicitly Allow: / for *.');
+  if (wildcardBlocksRoot) fail('robots.txt', 'Blocks the whole site for *.');
   if (!robots.includes(`Sitemap: ${config.url}/sitemap-index.xml`)) {
     fail('robots.txt', 'Missing or wrong Sitemap directive.');
   }

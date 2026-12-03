@@ -1,0 +1,110 @@
+create a in-depth long PRD document, where I wanna create a brand new portfolio agency landing page for F9XR Team, using npm create astro@latest but it will hosted on Github pages. 
+
+the main purpose of this site is the showcase our developments, builds, and public projects. 
+- invite public to publish for paid guest contributions, guest posts, 
+- promote F9XR Team Digital Agency Services
+
+Not every backlink is right for your brand. The right placement connects your product with relevant content, the right industry, and an audience that matters.
+
+Stop settling for random links. Choose websites that match your business, understand your niche, and complement your brand's online presence.
+
+Our main is not just to earn from our site, but we want to your invite contribute and impovre our services
+
+you can get more info from @README.md file.
+this website will be build in github repo: https://github.com/f9xr/f9xr
+
+http://f9xr.is-cool.dev - This page live URL.
+
+A backlink is only as valuable as the strategy behind it. The right placement, relevant niche, and quality publishing opportunities matter when you're building a website for long-term growth.
+
+We have freshly updated, high-performing sites ready for instant publishing! Fast growing every day!!
+
+✅ Permanent Do-Follow Backlinks
+✅ Fast Turnaround & Instant Indexing
+✅ 100% Real Organic Traffic (No PBNs)  
+
+
+these all site cater different types of audiances, but target is global audiance (english).
+
+Important Instrections for Publishing:
+- Articles are a minimum of 100- words, meticulously tailored to the website's niche/topic, ensuring relevance and engagement. (no spam)
+- Plagiarized or poorly written articles will not be accepted. Every article undergoes thorough quality checks.
+- Each of exchange post will include one permanent dofollow link directed to your preferred target URL.
+- Posts are labeled as sponsored or guest posts unless explicitly requested.
+
+
+We are owner/manager of these websites:
+
+Articles: https://f9xr.org/articles
+Topic: SEO & Marketing articles for Business Owners 
+
+Dev9b: https://f9xr.org/dev9b
+Topic: Blog & Tutorials for Developers
+
+YoPrompts: https://f9xr.org/yoprompts
+Topic: Large catelog of AI Prompts, SKILLs, MCP Severs
+
+BoredPuP: https://f9xr.org/boredpup
+Topic: Online Games playble in your browser (No Need to Download)
+
+Troolify: https://f9xr.org/troolify
+Topic: Online Tools for Everyone 
+
+TTEarnCrypto 
+https://ttearncrypto.f9xr.org
+
+The Desi Sikka - Crypto News
+https://ttearncrypto.f9xr.org/thedesisikka
+
+iCryptos - Crypto Earning dashboards
+https://ttearncrypto.f9xr.org/dashboards
+
+
+Other Tools Site, we own:
+Free Backlink Generator
+https://backlink.is-an.ai
+
+Live Word Counter Tool 
+https://livewordcountertool.blogspot.com
+
+SEO CodeBase Auditor SKILL
+https://f9xr.org/seo-audit-report-skill
+
+and more comming soon 
+
+NOTE: We dont sell any site!!
+We dont accept link insertion, we accept guest post contribution. 
+
+F9XR Team
+We Build, We Invest, We Publish, We Market Digital Services and Businesses that elevate your productivity.
+
+http://f9xr.org - Homepage 
++91 91234-42431
+hello@f9xr.org
+
+Our Socials:
+https://linkedin.com/company/f9xrteam
+https://github.com/f9xr
+https://pinterest.com/f9xr
+https://facebook.com/profile.php?id=61586225441401
+https://youtube.com/@QuarterlyLIV
+https://instagram.com/f9xrteam
+
+
+
+few features in want in my site:
+
+follow DESIGN.md file in root repo  
+
+Complete CSS View Transitions API setup
+
+Perform  Seo Information consistency  Broken links - audits
+
+Inlcude Add Website Screenshots 
+
+add dropdown menu in navbar
+
+It sounds like you are trying to create a "footer reveal" effect. In this effect, the footer stays fixed behind the main content, and as the user scrolls to the bottom, the content slides up to uncover it.
+
+And, of course, each preceding stage in the hierarchy links to the next stage & vice versa! So, the authority juice flows to all the different pages & all the pages also are indexed by Google!
+

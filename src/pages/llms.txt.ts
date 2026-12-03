@@ -24,10 +24,8 @@ export const GET: APIRoute = async () => {
     '',
     '## Services',
     '',
-    ...services.map(
-      (service) =>
-        `- [${service.data.title}](${new URL(`/services/${service.id}/`, SITE.url).href}): ${service.data.summary}`,
-    ),
+    `- [All agency services](${SITE.agencyUrl}/pages/services.html): the full service catalogue lives on the main agency site.`,
+    ...services.map((service) => `- [${service.data.title}](${service.data.url}): ${service.data.summary}`),
     '',
     '## Projects',
     '',

@@ -4,6 +4,7 @@ import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import Icon from '@/components/Icon.astro';
 import { getProjects, screenshot, typeLabel, statusLabel } from '@/lib/content';
 import { getServiceBySlug } from '@/lib/content';
 import { projectJsonLd } from '@/lib/seo';
@@ -125,7 +126,9 @@ const jsonLd = [
         service ? (
           <div class="detail-aside__row">
             <p class="label">Related service</p>
-            <a href={`/services/${service.id}/`}>{service.data.title}<span aria-hidden="true"> →</span></a>
+            <a href={service.data.url} target="_blank" rel="noopener">
+              {service.data.title}<Icon name="arrow-up-right" size={13} />
+            </a>
           </div>
         ) : null
       }

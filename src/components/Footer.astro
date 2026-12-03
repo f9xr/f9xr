@@ -1,64 +1,140 @@
 ---
-import { SITE, HUBS, LEGAL_LINKS, mailtoLink } from '@/config/site';
+import { SITE, LEGAL_LINKS, mailtoLink } from '@/config/site';
 import { getNetwork } from '@/lib/content';
+import Icon from '@/components/Icon.astro';
 
 const network = await getNetwork();
 const year = new Date().getFullYear();
+const marquee = ['Build', 'Invest', 'Publish', 'Market', 'Repeat'];
 ---
-<footer class="site-footer" data-footer>
+<footer class="site-footer cinematic-footer" data-footer>
+  <div class="footer-cta container">
+    <p class="label footer-cta__label">Next step</p>
+    <div class="footer-cta__row">
+      <h2 class="footer-cta__title">
+        Let’s build something<br />that earns attention.
+      </h2>
+      <div class="footer-cta__actions">
+        <a class="btn btn-primary" href={mailtoLink('Project enquiry')}>
+          Start a project<Icon name="arrow-up-right" size={15} />
+        </a>
+        <a class="btn btn-secondary" href="/contact/">Contact the team</a>
+      </div>
+    </div>
+    <dl class="footer-cta__meta">
+      <div>
+        <dt class="label">Email</dt>
+        <dd><a href={mailtoLink('Website enquiry')}>{SITE.email}</a></dd>
+      </div>
+      <div>
+        <dt class="label">Phone</dt>
+        <dd><a href={`tel:${SITE.phoneHref}`}>{SITE.phoneDisplay}</a></dd>
+      </div>
+      <div>
+        <dt class="label">Where</dt>
+        <dd>India — working worldwide</dd>
+      </div>
+      <div>
+        <dt class="label">Local time</dt>
+        <dd><span data-local-time>—</span> IST</dd>
+      </div>
+    </dl>
+  </div>
+
+  <div class="footer-marquee" aria-hidden="true">
+    <div class="footer-marquee__track">
+      {
+        [0, 1, 2].map(() => (
+          <span class="footer-marquee__group">
+            <span class="footer-marquee__word">F9XR</span>
+            {marquee.map((word) => (
+              <span class="footer-marquee__item">
+                <span class="footer-marquee__dot">✦</span>
+                {word}
+              </span>
+            ))}
+          </span>
+        ))
+      }
+    </div>
+  </div>
+
   <div class="container footer-inner">
     <div class="footer-grid">
       <div class="footer-brand">
         <a class="brand brand--footer" href="/" aria-label={`${SITE.name} home`}>
-          <span class="brand__mark" aria-hidden="true"></span>
+          <img class="brand__logo brand__logo--footer" src="/logo.webp" alt="" width="40" height="40" loading="lazy" decoding="async" />
           <span class="brand__text">{SITE.shortName}<span class="brand__team">Team</span></span>
         </a>
         <p class="body-small muted footer-brand__line">
-          We build, invest, publish and market digital services and businesses.
+          We build, invest, publish and market digital services and businesses. Independent, remote
+          and allergic to template work.
         </p>
-        <a class="footer-agency" href={SITE.agencyUrl} rel="noopener">f9xr.org<span aria-hidden="true">↗</span></a>
-      </div>
-
-      <nav class="footer-col" aria-labelledby="footer-hubs">
-        <h2 class="label footer-heading" id="footer-hubs">Hubs</h2>
-        <ul role="list" class="footer-links">
-          {HUBS.map((hub) => <li><a href={hub.href}>{hub.label}</a></li>)}
-          <li><a href="/sitemap/">Site map</a></li>
-        </ul>
-      </nav>
-
-      <nav class="footer-col" aria-labelledby="footer-network">
-        <h2 class="label footer-heading" id="footer-network">Network</h2>
-        <ul role="list" class="footer-links">
-          {network.map((site) => <li><a href={`/network/${site.id}/`}>{site.data.name}</a></li>)}
-        </ul>
-      </nav>
-
-      <div class="footer-col">
-        <h2 class="label footer-heading">Contact</h2>
-        <ul role="list" class="footer-links footer-links--contact">
-          <li><a href={mailtoLink('Website enquiry')}>{SITE.email}</a></li>
-          <li><a href={`tel:${SITE.phoneHref}`}>{SITE.phoneDisplay}</a></li>
-        </ul>
-        <ul role="list" class="footer-socials">
+        <a class="footer-agency" href={SITE.agencyUrl} rel="noopener" target="_blank">
+          f9xr.org<Icon name="arrow-up-right" size={13} />
+        </a>
+        <ul role="list" class="footer-socials footer-socials--icons">
           {
             SITE.socials.map((social) => (
               <li>
-                <a href={social.url} rel="noopener" aria-label={`${SITE.name} on ${social.label}`}>
-                  {social.label}
+                <a
+                  href={social.url}
+                  rel="noopener"
+                  target="_blank"
+                  aria-label={`${SITE.name} on ${social.label}`}
+                  title={social.label}
+                >
+                  <Icon name={social.key} size={18} label={social.label} />
                 </a>
               </li>
             ))
           }
         </ul>
       </div>
+
+      <nav class="footer-col" aria-labelledby="footer-sitemap">
+        <h2 class="label footer-heading" id="footer-sitemap">Site</h2>
+        <ul role="list" class="footer-links">
+          <li><a href="/projects/">Projects</a></li>
+          <li><a href="/network/">Network</a></li>
+          <li><a href="/write-for-us/">Write for us</a></li>
+          <li><a href="/contribute/">Contribute</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/sitemap/">Site map</a></li>
+          <li><a href="/rss.xml">RSS feed</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-labelledby="footer-services">
+        <h2 class="label footer-heading" id="footer-services">Services</h2>
+        <ul role="list" class="footer-links">
+          <li><a href={`${SITE.agencyUrl}/pages/services.html`} target="_blank" rel="noopener">All services<Icon name="arrow-up-right" size={12} /></a></li>
+          <li><a href={`${SITE.agencyUrl}/services/ai-visibility-optimization.html`} target="_blank" rel="noopener">SEO &amp; AI visibility<Icon name="arrow-up-right" size={12} /></a></li>
+          <li><a href={`${SITE.agencyUrl}/services/google-business-optimization.html`} target="_blank" rel="noopener">Google Business<Icon name="arrow-up-right" size={12} /></a></li>
+          <li><a href={`${SITE.agencyUrl}/services/telegram-bot-development.html`} target="_blank" rel="noopener">Bot development<Icon name="arrow-up-right" size={12} /></a></li>
+          <li><a href={`${SITE.agencyUrl}/services/data-management.html`} target="_blank" rel="noopener">Data &amp; rentals<Icon name="arrow-up-right" size={12} /></a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-labelledby="footer-network">
+        <h2 class="label footer-heading" id="footer-network">Network</h2>
+        <ul role="list" class="footer-links">
+          {network.slice(0, 8).map((site) => <li><a href={`/network/${site.id}/`}>{site.data.name}</a></li>)}
+          <li><a href="/network/">All eleven sites<Icon name="arrow-right" size={12} /></a></li>
+        </ul>
+      </nav>
     </div>
 
     <div class="footer-bottom">
-      <p class="body-small muted">© {year} {SITE.name}. All rights reserved.</p>
+      <p class="body-small muted">© {year} {SITE.name}. Built by hand, published with care.</p>
       <ul role="list" class="footer-legal">
         {LEGAL_LINKS.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+        <li><a href="/humans.txt">humans.txt</a></li>
       </ul>
+      <button type="button" class="footer-top" data-back-to-top>
+        Back to top<Icon name="arrow-up" size={14} />
+      </button>
     </div>
   </div>
 </footer>

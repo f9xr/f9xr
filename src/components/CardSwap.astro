@@ -1,0 +1,70 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { screenshot } from '@/lib/content';
+import Icon from '@/components/Icon.astro';
+
+interface Props {
+  sites: CollectionEntry<'network'>[];
+}
+
+const { sites } = Astro.props;
+const deck = sites.slice(0, 5);
+---
+<div class="card-swap" data-card-swap data-card-swap-len={deck.length}>
+  <div class="card-swap__stage">
+    {
+      deck.map((site, index) => {
+        const shot = screenshot(site.data.screenshotDesktop);
+        return (
+          <article
+            class="card-swap__card"
+            data-card-swap-card
+            data-index={index}
+            data-pos={index}
+            aria-hidden={index === 0 ? undefined : 'true'}
+            inert={index === 0 ? undefined : true}
+          >
+            <a class="card-swap__link" href={`/network/${site.id}/`} tabindex={index === 0 ? undefined : -1}>
+              {shot ? (
+                <div class="card-swap__media">
+                  <Image
+                    src={shot}
+                    alt={site.data.alt}
+                    width={1440}
+                    height={900}
+                    widths={[480, 720]}
+                    sizes="(max-width: 767px) 90vw, 40vw"
+                    loading="lazy"
+                    format="webp"
+                  />
+                </div>
+              ) : null}
+              <div class="card-swap__body">
+                <p class="label">Network · {site.data.topic}</p>
+                <h3 class="card-swap__title">{site.data.name}</h3>
+                <p class="body-small muted card-swap__summary">{site.data.description}</p>
+                <span class="card-swap__cta">
+                  Explore site<Icon name="arrow-up-right" size={14} />
+                </span>
+              </div>
+            </a>
+          </article>
+        );
+      })
+    }
+  </div>
+
+  <div class="card-swap__bar">
+    <div class="card-swap__buttons">
+      <button type="button" class="icon-button" data-card-swap-prev aria-label="Previous network site">
+        <Icon name="arrow-left" size={16} />
+      </button>
+      <span class="card-swap__count" data-card-swap-count aria-live="polite">01 / {String(deck.length).padStart(2, '0')}</span>
+      <button type="button" class="icon-button" data-card-swap-next aria-label="Next network site">
+        <Icon name="arrow-right" size={16} />
+      </button>
+    </div>
+    <a class="btn-link" href="/network/">All eleven sites<Icon name="arrow-right" size={14} /></a>
+  </div>
+</div>

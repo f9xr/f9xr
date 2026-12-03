@@ -47,6 +47,8 @@ const services = defineCollection({
   schema: z.object({
     title: z.string(),
     summary: z.string(),
+    url: z.string().url(),
+    icon: z.string().default('sparkles'),
     problem: z.string(),
     includes: z.array(z.string()),
     process: z.array(z.string()),

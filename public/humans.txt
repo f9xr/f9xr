@@ -1,0 +1,35 @@
+/* F9XR TEAM — humans.txt */
+/* The people behind the pixels. */
+
+SITE
+  Name: F9XR Team
+  URL: https://f9xr.is-cool.dev
+  Agency: https://f9xr.org
+  Founded: 2024
+  Location: India — working with teams worldwide
+  Language: English
+
+TEAM
+  Build and engineering: F9XR Team
+  Publishing and editorial: F9XR Team
+  Search and analytics: F9XR Team
+
+CONTACT
+  Email: hello@f9xr.org
+  Phone: +91 91234-42431
+
+STANDARDS
+  HTML: semantic, hand-written Astro
+  CSS: plain CSS with design tokens, no framework
+  JavaScript: progressive enhancement, no tracking without consent
+  Accessibility: WCAG 2.2 AA as the target
+  Performance: Core Web Vitals as a build budget
+  Images: descriptive alt text, responsive AVIF/WebP, explicit dimensions
+
+TOOLS
+  Astro, TypeScript, Sharp, Playwright, Geist, Lucide
+
+THANKS
+  Everyone who pitches a guest post and reads the guidelines first.
+
+/* Build with intent. Publish with care. */

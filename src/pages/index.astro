@@ -1,8 +1,10 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import ProjectCard from '@/components/ProjectCard.astro';
+import ProfileCard from '@/components/ProfileCard.astro';
 import ServiceCard from '@/components/ServiceCard.astro';
-import NetworkCard from '@/components/NetworkCard.astro';
+import PixelCard from '@/components/PixelCard.astro';
+import CardSwap from '@/components/CardSwap.astro';
+import Icon from '@/components/Icon.astro';
 import { getFeaturedProjects, getNetwork, getProjects, getServices, getGuestPostSites } from '@/lib/content';
 import { SITE } from '@/config/site';
 
@@ -21,6 +23,8 @@ const proof = [
   { num: String(services.length), label: 'Agency services' },
   { num: `${Math.max(years, 1)}+`, label: 'Years building' },
 ];
+
+const accents = ['#0055ff', '#7c5cff', '#ff4d6d', '#14b8a6', '#f59e0b', '#4d8dff'];
 ---
 <BaseLayout
   title={`${SITE.name} — Digital services, publishing and builds`}
@@ -38,8 +42,12 @@ const proof = [
         browse the network, or pitch a guest post to the site that fits your audience.
       </p>
       <div class="hero__actions">
-        <a class="btn btn-primary" href="/projects/">{SITE.cta.work}<span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary" href="/projects/">{SITE.cta.work}<Icon name="arrow-right" size={15} /></a>
         <a class="btn btn-secondary" href="/write-for-us/">{SITE.cta.write}</a>
+        <button type="button" class="btn btn-ghost" data-search-open>
+          <Icon name="search" size={15} />Search
+          <kbd class="btn-kbd">⌘K</kbd>
+        </button>
       </div>
     </div>
   </section>
@@ -69,15 +77,15 @@ const proof = [
             Every build has a live link, the problem it solved and the stack behind it.
           </p>
         </div>
-        <a class="btn-link" href="/projects/">All projects<span aria-hidden="true">→</span></a>
+        <a class="btn-link" href="/projects/">All projects<Icon name="arrow-right" size={14} /></a>
       </div>
-      <div class="grid grid--3">
-        {featured.map((project) => <ProjectCard project={project} transitionName />)}
+      <div class="grid grid--3 profile-grid">
+        {featured.map((project, index) => <ProfileCard project={project} index={index} />)}
       </div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section services-section">
     <div class="container">
       <div class="section-head">
         <div class="section-head__text">
@@ -88,30 +96,38 @@ const proof = [
             projects it relates to.
           </p>
         </div>
-        <a class="btn-link" href="/services/">All services<span aria-hidden="true">→</span></a>
+        <a class="btn-link" href={`${SITE.agencyUrl}/pages/services.html`} target="_blank" rel="noopener">
+          All services on f9xr.org<Icon name="arrow-up-right" size={14} />
+        </a>
       </div>
-      <div class="grid grid--3">
-        {services.map((service, index) => <ServiceCard service={service} index={index} />)}
+      <div class="grid grid--3 pixel-grid">
+        {
+          services.map((service, index) => (
+            <PixelCard
+              class="pixel-card--service"
+              color={accents[index % accents.length]}
+            >
+              <ServiceCard service={service} index={index} />
+            </PixelCard>
+          ))
+        }
       </div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section network-swap-section">
     <div class="container">
       <div class="section-head">
         <div class="section-head__text">
           <p class="label">The network</p>
-          <h2 class="display-section">We don't sell any site.</h2>
+          <h2 class="display-section">We don’t sell any site.</h2>
           <p class="muted">
             We own and publish across eleven properties. Each has a real audience and its own
-            editorial standard.
+            editorial standard. Flip through a few, then browse the whole network.
           </p>
         </div>
-        <a class="btn-link" href="/network/">Browse the network<span aria-hidden="true">→</span></a>
       </div>
-      <div class="grid grid--3">
-        {network.slice(0, 6).map((site) => <NetworkCard site={site} />)}
-      </div>
+      <CardSwap sites={network} />
     </div>
   </section>
 
@@ -127,7 +143,7 @@ const proof = [
         </p>
         <div class="cluster">
           <a class="btn btn-primary" href="/write-for-us/submit/">Submit a pitch</a>
-          <a class="btn-link" href="/write-for-us/">How it works<span aria-hidden="true">→</span></a>
+          <a class="btn-link" href="/write-for-us/">How it works<Icon name="arrow-right" size={14} /></a>
         </div>
       </div>
       <div>
@@ -136,7 +152,7 @@ const proof = [
           <li>One link to your target URL inside an original, niche-matched article.</li>
           <li>An editorial review for originality, relevance and readability.</li>
           <li>A visible guest or sponsored label, as the policy requires.</li>
-          <li>Submission for indexing through the site's sitemap and search console.</li>
+          <li>Submission for indexing through the site’s sitemap and search console.</li>
           <li>Quote-only pricing, agreed before any writing starts.</li>
         </ul>
         <p class="form-note">
@@ -156,7 +172,7 @@ const proof = [
           credit and a link to your site.
         </p>
       </div>
-      <a class="btn btn-secondary" href="/contribute/">Send an idea<span aria-hidden="true">→</span></a>
+      <a class="btn btn-secondary" href="/contribute/">Send an idea<Icon name="arrow-right" size={15} /></a>
     </div>
   </section>
 
@@ -170,7 +186,7 @@ const proof = [
         </p>
       </div>
       <div class="hero__actions">
-        <a class="btn btn-primary" href="/contact/">{SITE.cta.quote}<span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary" href="/contact/">{SITE.cta.quote}<Icon name="arrow-right" size={15} /></a>
         <a class="btn btn-secondary" href="/write-for-us/">Write for us</a>
       </div>
     </div>

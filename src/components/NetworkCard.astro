@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import { screenshot } from '@/lib/content';
+import Icon from '@/components/Icon.astro';
 
 interface Props {
   site: CollectionEntry<'network'>;
@@ -40,5 +41,5 @@ const href = `/network/${site.id}/`;
       </p>
     ) : null
   }
-  <span class="btn-link card__link" aria-hidden="true">Explore site<span aria-hidden="true">→</span></span>
+  <span class="btn-link card__link" aria-hidden="true">Explore site<Icon name="arrow-right" size={14} /></span>
 </article>

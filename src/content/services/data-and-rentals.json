@@ -1,4 +1,6 @@
 {
+  "url": "https://f9xr.org/services/data-management.html",
+  "icon": "database",
   "title": "Data & Rentals",
   "summary": "Structured data management and website rental arrangements for teams that need a maintained presence without owning the build.",
   "problem": "Data lives in inconsistent files, and a temporary campaign site needs a maintained home without a full build budget.",
@@ -31,6 +33,9 @@
       "a": "In the system you already use where possible. If we introduce a store, it is documented and exportable, not locked to us."
     }
   ],
-  "relatedProjects": ["icryptos", "skylimit-dashboard"],
+  "relatedProjects": [
+    "icryptos",
+    "skylimit-dashboard"
+  ],
   "order": 6
 }
