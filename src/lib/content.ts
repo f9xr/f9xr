@@ -89,3 +89,56 @@ export function statusLabel(status: string) {
 
 export const projectTypes = ['website', 'tool', 'game', 'dashboard', 'skill'] as const;
 export const projectStatuses = ['live', 'beta', 'archived'] as const;
+
+type NetworkEntry = CollectionEntry<'network'>;
+
+/** Per-site FAQs for the network detail page, generated from collection data. */
+export function networkFaqs(site: NetworkEntry) {
+  const data = site.data;
+  const faqs = [
+    {
+      q: `Who reads ${data.name}?`,
+      a: `${data.audience} The page is written for that reader first: no overview of the whole industry, no glossary at the top, just the thing they came for.`,
+    },
+    {
+      q: `What does ${data.name} cover?`,
+      a: data.sections.length
+        ? `${data.topic}. The site is organised into ${data.sections.join(', ')}, and every page states what it is for before it starts. ${data.description}`
+        : `${data.topic}. ${data.description}`,
+    },
+    {
+      q: `Is ${data.name} accepting guest posts?`,
+      a: data.acceptsGuestPosts
+        ? `Yes. ${data.name} accepts reviewed guest posts on ${data.topic.toLowerCase()}. A placement is one original article with one relevant link, labelled as a guest or sponsored post, and it is edited against the same standard as our own writing. Pitches go through the submission form.`
+        : `No. ${data.name} is not accepting guest posts right now. The site stays in the network and is still edited in-house, so there is no unlabelled paid content on it.`,
+    },
+  ];
+
+  if (data.acceptsGuestPosts && data.pitch) {
+    faqs.push({
+      q: `What kind of pitch fits ${data.name}?`,
+      a: `${data.pitch.angle} Send the outline, the audience it serves and the link you want to place, and expect a decision rather than a queue.`,
+    });
+  }
+
+  return faqs;
+}
+
+/** Pitch FAQs for a site's write-for-us page. */
+export function pitchFaqs(site: NetworkEntry) {
+  const data = site.data;
+  return [
+    {
+      q: `What does a placement on ${data.name} include?`,
+      a: `One article written for ${data.audience.toLowerCase()} with one link to your target URL, an editorial review for originality and relevance, a visible guest or sponsored label, and submission for indexing through the site sitemap. Pricing is quoted before any writing starts.`,
+    },
+    {
+      q: `How long should a guest post be?`,
+      a: `A minimum of 1,000 words, and as long as the subject needs after that. Short posts tend to restate what already ranks, which is the main reason a pitch is rejected. Include a title, a meta description, headings and an author bio.`,
+    },
+    {
+      q: `Can I include more than one link?`,
+      a: `No. One link to one target URL, inside a passage where it is genuinely useful. Additional links, affiliate links and exact-match anchors are removed during editing, and a pitch that depends on them is not a fit.`,
+    },
+  ];
+}

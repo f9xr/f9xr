@@ -25,3 +25,15 @@ A dashboard that normalises each programme into the same columns: asset, rate, p
 ## Outcome
 
 Readers can compare programmes in one screen, and the editorial team can update a single data file instead of editing layout. The dashboard sits inside the TTEarnCrypto hierarchy with breadcrumbs back to the parent.
+
+## The data model
+
+Every programme is stored as a structured record: asset, rate, payout cadence, minimum, status and a source date. The table is generated from that file, so adding a programme is a data edit rather than a layout change. Where a rate changes often, the history is kept as a short series instead of a single overwritten number.
+
+## Reading it on a phone
+
+Most readers arrive on a phone, in portrait, so the table was designed for that first. Column headers stay visible while the body scrolls, numbers are right-aligned so digits line up, and status is shown as a label rather than a colour alone. Rows that would need horizontal scrolling on a small screen collapse into a stacked card with the same field order.
+
+## What we left out
+
+No price charts, no projections and no portfolio tracking. The desk measures what a programme publishes, not what a token might do, and keeping those apart is what makes the comparison usable.

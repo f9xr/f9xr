@@ -28,3 +28,15 @@ The skill ships with an audit checklist, a report template and a scoring rubric 
 ## Outcome
 
 The skill is used on our own properties before launch and on client codebases during reviews. It turns a loosely defined "SEO pass" into a repeatable gate that a developer can run without a separate tool subscription.
+
+## What it checks
+
+Metadata and titles, heading order, canonical tags, sitemap coverage, internal link paths, image dimensions and formats, structured data, and the difference between the source template and the built HTML. Every finding carries a file path or a URL as evidence, plus the smallest change that would resolve it, so a developer can act without re-reading a report.
+
+## How it runs
+
+The skill is loaded by an AI coding agent inside the repository. It inspects the source, builds or reads the output directory, and writes a report grouped by severity. Because the checklist and the scoring rubric ship with the skill, two runs on the same codebase produce comparable results, and a regression is visible as a change in the report rather than a memory.
+
+## The limits
+
+It does not replace a crawl of the live site, and it cannot judge whether a page deserves to rank. It also cannot see what a search engine sees behind a login, a geolocation rule or a JavaScript-only renderer the build does not reproduce. It is a gate before launch, not a substitute for measurement after it.

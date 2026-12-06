@@ -4,8 +4,8 @@ import Breadcrumbs from '@/components/Breadcrumbs.astro';
 import { SITE } from '@/config/site';
 ---
 <BaseLayout
-  title="Sponsored Content Policy — labelling and link policy"
-  description="How F9XR Team labels paid and guest content, which link attributes it uses, and what it will not claim about rankings or traffic."
+  title="Sponsored Content Policy · labels and links"
+  description="How F9XR Team labels paid and guest content, which link attributes are used, what we decline to publish and how to report a placement that breaks the rules."
 >
   <Breadcrumbs
     items={[
@@ -63,6 +63,42 @@ import { SITE } from '@/config/site';
       <p>
         Contributors confirm that the work is original and grant us the right to publish and edit it.
         Audience and traffic statements are only published when they can be evidenced.
+      </p>
+
+      <h2>How a label appears</h2>
+      <p>
+        A paid piece carries a sponsored label at the top of the article and in its metadata. A
+        contributed piece carries a guest label and an author bio. The label is written in plain
+        text, not hidden in a footer or an image, and it stays there after publication.
+      </p>
+
+      <h2>Who pays whom</h2>
+      <p>
+        Where a fee is involved it is paid by the contributor to F9XR Team for the placement, or in
+        an exchange no money changes hands at all. We do not accept payment from a third party to
+        write about a fourth. Any relationship that could look like a conflict is disclosed in the
+        article itself.
+      </p>
+
+      <h2>What we decline</h2>
+      <ul>
+        <li>Guaranteed returns, trading signals or investment advice.</li>
+        <li>Adult, gambling, weapons and unlicensed pharmaceutical content.</li>
+        <li>Plagiarised or spun text, including machine output presented as first-hand experience.</li>
+        <li>Pieces whose only purpose is an exact-match anchor or a second link.</li>
+      </ul>
+
+      <h2>Reporting a problem</h2>
+      <p>
+        If a published placement breaks this policy, email
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a> with the URL and the issue. A piece that
+        cannot be corrected is removed, and the label rule is what makes that decision simple.
+      </p>
+
+      <h2>Changes</h2>
+      <p>
+        If this policy changes, the date at the top changes with it. The labelling rule itself does
+        not change.
       </p>
 
       <h2>Contact</h2>

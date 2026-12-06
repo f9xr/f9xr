@@ -25,3 +25,15 @@ A single dashboard that pulls the three views together: a lead pipeline, a task 
 ## Outcome
 
 The prototype replaced three tabs with one page for the weekly review. It remains in beta while the data sources are consolidated, and the interface patterns now feed our client dashboard work.
+
+## The constraint
+
+The dashboard had to answer a Monday question in one screen: what needs attention this week. That meant summary tiles above everything, a single scroll direction, and no drill-down that hides the number the reader came for. Charts are secondary; a number with a trend arrow usually answers the question faster than a graph.
+
+## Design decisions
+
+Three data sources stayed separate in the model and were joined at render time, so a failed feed degrades one tile instead of the whole page. Empty and error states are designed rather than assumed: a missing revenue week shows as a gap with a note, not a zero that reads like a collapse. The task list keeps a stable order, so the same week looks the same on two devices.
+
+## What is next
+
+The prototype is still in beta while the data sources are consolidated behind one schema. The interface patterns are already used in client dashboard work: summary tiles, a single revenue chart and a task list that stays legible when it is empty.

@@ -95,7 +95,14 @@
   --duration-slow: 300ms;
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
 
-  --radius: 0px;
+  /* Radius scale. Cards and panels use md/lg, controls use sm, chips use pill. */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --radius-pill: 999px;
+  --radius: var(--radius-md);
 }
 
 @media (min-width: 768px) {

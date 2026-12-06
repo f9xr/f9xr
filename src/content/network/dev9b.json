@@ -10,11 +10,41 @@
     "A practical guide to Astro content collections",
     "Debugging layout shifts in a component library"
   ],
-  "sections": ["Tutorials", "JavaScript", "Static sites", "Tooling"],
+  "sections": [
+    "Tutorials",
+    "JavaScript",
+    "Static sites",
+    "Tooling"
+  ],
   "type": "website",
   "order": 2,
   "capturedOn": "2026-11-26",
   "alt": "Dev9b tutorial index with code-heavy article cards.",
   "screenshotDesktop": "dev9b-desktop.png",
-  "screenshotMobile": "dev9b-mobile.png"
+  "screenshotMobile": "dev9b-mobile.png",
+  "overview": [
+    "Dev9b is a working notebook for developers: each tutorial starts from a problem that broke something and ends with code you can run. Static sites, JavaScript, APIs and deployment edge cases get the attention that conference talks skip.",
+    "Every article ships with a repository-level constraint: no paid APIs, no proprietary tools and no step that only works on the author machine. Screenshots are replaced with code blocks that can be copied, and version numbers are stated where behaviour changed."
+  ],
+  "coverage": [
+    "Static site generators and build tooling",
+    "JavaScript debugging and layout shifts",
+    "API clients and error handling",
+    "Deployment, caching and redirects",
+    "Accessibility fixes inside components",
+    "Content collections and build-time search"
+  ],
+  "pitch": {
+    "angle": "Send a bug you actually fixed plus the smallest reproduction. The best Dev9b pieces read like a log entry: what failed, why it failed, and the patch that made it stop.",
+    "topics": [
+      "A debugging note with reproduction steps",
+      "A library migration with before and after code",
+      "Build tooling for a small team"
+    ],
+    "notFor": [
+      "Beginner explainers that restate documentation",
+      "Opinion pieces with no code",
+      "Articles about a stack the author has not run"
+    ]
+  }
 }

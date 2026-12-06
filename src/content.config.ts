@@ -32,6 +32,15 @@ const network = defineCollection({
     acceptsGuestPosts: z.boolean().default(true),
     sampleTitles: z.array(z.string()).default([]),
     sections: z.array(z.string()).default([]),
+    overview: z.array(z.string()).default([]),
+    coverage: z.array(z.string()).default([]),
+    pitch: z
+      .object({
+        angle: z.string(),
+        topics: z.array(z.string()).default([]),
+        notFor: z.array(z.string()).default([]),
+      })
+      .optional(),
     parent: z.string().optional(),
     type: z.enum(['website', 'tool', 'game', 'dashboard', 'skill']).default('website'),
     order: z.number().default(0),

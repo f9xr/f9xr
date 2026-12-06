@@ -25,3 +25,15 @@ A static catalogue with a typed content model. Every entry declares its category
 ## Outcome
 
 YoPrompts gives the team a place to publish reusable prompts, skills and MCP servers with a stable permalink. Because the content is structured, adding an entry automatically updates its category page, the sitemap and internal links.
+
+## The content model
+
+Each prompt, skill or MCP server is an entry with a declared category, input, output and expected tools. That structure is what makes the catalogue browsable: category hubs, related entries and the search index are generated at build time from the same fields, so a new entry cannot drift out of sync with the navigation.
+
+## Search without a server
+
+The search index is built during the static build and shipped as a small file. Filtering happens in the browser, which keeps results instant and removes the need for a database or an API. The trade is that the index only knows about published entries, which is exactly the set a reader should be able to find.
+
+## What we left out
+
+No ratings, no comments and no trending ranking. A popular prompt is not automatically a good one, and a comment thread under a prompt tends to become a support queue for a model version that has already changed. Each entry instead states its purpose, its failure modes and the version it was tested against.

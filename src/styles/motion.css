@@ -1,5 +1,5 @@
 /* ============================================================
-   Motion layer — CardNav, command palette, cinematic footer,
+   Motion layer · CardNav, command palette, cinematic footer,
    ProfileCard, PixelCard, CardSwap and the 404 stage.
    Plain CSS. No framework. Everything degrades without JS.
    ============================================================ */
@@ -14,6 +14,7 @@ kbd {
   min-height: 1.4rem;
   padding: 0.1rem 0.35rem;
   border: 1px solid var(--color-border);
+  border-radius: var(--radius-xs);
   background: #0a0a0a;
   color: var(--color-ink-muted);
   font-family: var(--font-mono);
@@ -48,6 +49,7 @@ kbd {
   height: 44px;
   padding: 0;
   border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
   background: transparent;
   color: var(--color-ink);
   cursor: pointer;
@@ -67,7 +69,7 @@ kbd {
   width: 30px;
   height: 30px;
   flex: none;
-  border-radius: 2px;
+  border-radius: var(--radius-sm);
   outline: 1px solid rgba(255, 255, 255, 0.14);
   outline-offset: 1px;
 }
@@ -91,6 +93,7 @@ kbd {
   min-height: 40px;
   padding: 0 var(--space-3);
   border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
   background: #050505;
   color: var(--color-ink-muted);
   font-family: var(--font-mono);
@@ -129,6 +132,7 @@ kbd {
   overflow: hidden;
   background: #080808;
   border-color: #2a2a2a;
+  border-radius: var(--radius-lg);
   box-shadow: 0 28px 60px -30px rgba(0, 0, 0, 0.9);
   animation: cardnav-in 220ms var(--ease-standard) both;
 }
@@ -194,7 +198,7 @@ kbd {
 .nav-card__list a {
   gap: var(--space-2);
   border: 1px solid transparent;
-  border-radius: 2px;
+  border-radius: var(--radius-sm);
 }
 
 .nav-card__list a:hover {
@@ -282,6 +286,7 @@ kbd {
   overflow: hidden;
   background: #070707;
   border: 1px solid #2c2c2c;
+  border-radius: var(--radius-lg);
   box-shadow: 0 40px 120px -40px #000;
   animation: palette-in 200ms var(--ease-standard) both;
 }
@@ -371,6 +376,7 @@ kbd {
   min-height: 48px;
   padding: var(--space-2) var(--space-3);
   border: 1px solid transparent;
+  border-radius: var(--radius-sm);
   background: transparent;
   color: var(--color-ink);
   text-align: left;
@@ -446,6 +452,7 @@ kbd {
   padding: var(--space-6);
   background: #070707;
   border: 1px solid #2c2c2c;
+  border-radius: var(--radius-lg);
   box-shadow: 0 40px 120px -40px #000;
 }
 
@@ -731,6 +738,7 @@ kbd {
   overflow: hidden;
   background: #070707;
   border: 1px solid #262626;
+  border-radius: var(--radius-lg);
   transform: rotateX(var(--rx)) rotateY(var(--ry));
   transform-style: preserve-3d;
   transition: transform 220ms var(--ease-standard), border-color 220ms var(--ease-standard),
@@ -857,6 +865,8 @@ kbd {
   height: 100%;
   background: #060606;
   border: 1px solid #232323;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
   transition: border-color 220ms var(--ease-standard);
 }
 
@@ -907,6 +917,7 @@ kbd {
   height: 40px;
   margin-block: var(--space-2);
   border: 1px solid #2b2b2b;
+  border-radius: var(--radius-sm);
   color: var(--color-action-link);
 }
 
@@ -939,6 +950,7 @@ kbd {
   overflow: hidden;
   background: #080808;
   border: 1px solid #2a2a2a;
+  border-radius: var(--radius-lg);
   box-shadow: 0 40px 80px -50px #000;
   transition: transform 520ms cubic-bezier(0.2, 0.7, 0.2, 1), opacity 380ms var(--ease-standard),
     filter 380ms var(--ease-standard);
@@ -1202,6 +1214,8 @@ kbd {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   border-top: var(--border);
   border-left: var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
 }
 
 .error-route {

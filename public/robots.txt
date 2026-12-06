@@ -1,4 +1,4 @@
-# F9XR Team — https://f9xr.is-cool.dev
+# F9XR Team · https://f9xr.is-cool.dev
 # Crawl rules last reviewed: 2026-12-03
 
 User-agent: *

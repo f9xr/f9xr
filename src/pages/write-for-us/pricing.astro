@@ -1,6 +1,9 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import Icon from '@/components/Icon.astro';
+import { faqJsonLd } from '@/lib/seo';
+import { SITE } from '@/config/site';
 
 const tiers = [
   {
@@ -35,10 +38,68 @@ const tiers = [
     ],
   },
 ];
+
+const factors = [
+  {
+    title: 'The site',
+    body: 'Each site has its own audience and its own editing load. A niche publication with a narrow brief takes more review time than a broad tools site, and the quote reflects that.',
+  },
+  {
+    title: 'The amount of editing',
+    body: 'A clean draft that already matches the guidelines is cheaper than an outline we have to write out, source and restructure. If the piece needs a rewrite, we say so before quoting.',
+  },
+  {
+    title: 'The topic and the link',
+    body: 'A link that belongs in the article is priced differently from one that has to be forced in. If the only way to place your link is to distort the piece, we decline instead of charging more.',
+  },
+  {
+    title: 'The timeline',
+    body: 'A normal queue is quoted at the standard rate. A rushed slot costs more because it displaces work already scheduled, and we will only accept one when the review can still be done properly.',
+  },
+];
+
+const included = [
+  'One original article, written or edited to the site standard.',
+  'One link to one target URL, placed where it is useful to the reader.',
+  'A visible guest or sponsored label, as the policy requires.',
+  'Author bio with a link, when the placement is a contribution.',
+  'Submission for indexing through the site sitemap and Search Console.',
+  'A quote agreed in writing before any writing starts.',
+];
+
+const excluded = [
+  'Guaranteed rankings, traffic, indexing or a specific link attribute.',
+  'More than one link, affiliate links or exact-match anchors.',
+  'Edits to existing articles to insert a client link later.',
+  'Undisclosed paid placement of any kind.',
+  'Retroactive "removal" fees: published posts stay published.',
+];
+
+const faqs = [
+  {
+    q: 'Why is there no price list?',
+    a: 'Because a price list would be wrong more often than right. A 1,200-word piece that fits an existing section needs a fraction of the review time of a 2,000-word piece that has to be sourced and restructured. Publishing a single number would either overcharge the first or undercharge the second, so every placement is quoted after we see the outline.',
+  },
+  {
+    q: 'How long does a placement take?',
+    a: 'Most published placements go live within two weeks of an agreed quote: a few days for review and edits, then a scheduled slot. The exact date is confirmed with the quote, and nothing is published before the article has passed review.',
+  },
+  {
+    q: 'Do you offer packages or bulk discounts?',
+    a: 'Not as a rule. A package tends to turn editorial judgement into volume, and the sites are worth more with fewer, better placements. If you need several placements across the network, send them as one brief and each site is quoted on its own merits.',
+  },
+  {
+    q: 'What payment terms do you use?',
+    a: 'Paid placements are invoiced before publication, once the quote and the article are agreed. Exchange placements carry no fee in either direction. Guest contributions are unpaid unless a fee is agreed in writing first.',
+  },
+];
+
+const jsonLd = [faqJsonLd(faqs)];
 ---
 <BaseLayout
-  title="Guest post pricing — quote-only placements"
-  description="Quote-only pricing for guest posts and sponsored articles across the F9XR network. No published price list, no hidden extras."
+  title="Guest post pricing · quote-only placements"
+  description="Quote-only pricing for guest posts and sponsored articles across the F9XR network: what changes a quote, what is included and how payment works."
+  jsonLd={jsonLd}
 >
   <Breadcrumbs
     items={[
@@ -56,6 +117,11 @@ const tiers = [
         Price depends on the site, the topic and the amount of editing. We do not publish a fixed
         list, and we do not add extras after the quote.
       </p>
+      <div class="meta-row">
+        <span class="tag tag--ink">Quote in writing</span>
+        <span class="tag">No add-ons later</span>
+        <span class="tag">Labelled placements</span>
+      </div>
     </div>
   </header>
 
@@ -72,7 +138,7 @@ const tiers = [
                 {tier.points.map((point) => <li>{point}</li>)}
               </ul>
               <a class="btn-link card__link" href="/write-for-us/submit/">
-                Request a quote<span aria-hidden="true">→</span>
+                Request a quote<Icon name="arrow-right" size={14} />
               </a>
             </article>
           ))
@@ -87,13 +153,91 @@ const tiers = [
   </section>
 
   <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__text">
+          <p class="label">What moves the number</p>
+          <h2 class="display-section">Four things decide a quote.</h2>
+          <p class="muted">
+            None of them is a negotiation tactic. They are the actual cost of doing the work to a
+            standard that keeps the site worth reading.
+          </p>
+        </div>
+      </div>
+      <div class="grid grid--2">
+        {
+          factors.map((factor, index) => (
+            <article class="card">
+              <p class="label">{String(index + 1).padStart(2, '0')}</p>
+              <h3 class="card__title">{factor.title}</h3>
+              <p class="body-small muted">{factor.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div class="stack">
+        <p class="label">Always included</p>
+        <h2 class="display-section">What the quote covers.</h2>
+        <ul role="list" class="checklist">
+          {included.map((item) => <li>{item}</li>)}
+        </ul>
+        <p class="form-note">
+          A quote covers one placement on one site. It does not cover writing for a different site,
+          a second link or a rewrite after publication.
+        </p>
+      </div>
+      <div class="stack">
+        <p class="label">Never included</p>
+        <h2 class="display-section">What no quote will buy.</h2>
+        <ul role="list" class="checklist">
+          {excluded.map((item) => <li>{item}</li>)}
+        </ul>
+        <p class="form-note">
+          If a brief depends on anything in this list, it is not a fit, whatever the budget. That is
+          the line the <a href="/write-for-us/guidelines/">guidelines</a> describe.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__text">
+          <p class="label">Questions</p>
+          <h2 class="display-section">Pricing questions, answered plainly.</h2>
+        </div>
+      </div>
+      <div class="faq">
+        {
+          faqs.map((faq, index) => (
+            <details open={index === 0}>
+              <summary>{faq.q}</summary>
+              <div class="faq__answer">{faq.a}</div>
+            </details>
+          ))
+        }
+      </div>
+      <p class="form-note mt-10">
+        Still unsure? Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> with the site, the topic
+        and the target URL, and you get a quote or a clear no.
+      </p>
+    </div>
+  </section>
+
+  <section class="band band--ink">
     <div class="container band__inner">
       <div class="band__text">
         <p class="label">Start</p>
         <h2 class="display-section">Send the site, topic and target URL.</h2>
-        <p class="muted">We reply with fit, a quote and the next step.</p>
+        <p>We reply with fit, a quote and the next step.</p>
       </div>
-      <a class="btn btn-primary" href="/write-for-us/submit/">Submit a pitch<span aria-hidden="true">→</span></a>
+      <a class="btn btn-secondary" href="/write-for-us/submit/">Submit a pitch<Icon name="arrow-right" size={15} /></a>
     </div>
   </section>
 </BaseLayout>

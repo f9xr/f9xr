@@ -1,4 +1,4 @@
-# ai.txt — how AI systems may use f9xr.is-cool.dev
+# ai.txt · how AI systems may use f9xr.is-cool.dev
 # Human-readable companion to robots.txt. Last updated: 2026-12-03.
 
 Site: https://f9xr.is-cool.dev

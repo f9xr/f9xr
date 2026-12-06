@@ -10,11 +10,40 @@
     "Text utilities that should not need an upload",
     "Writing help text for a single-purpose tool"
   ],
-  "sections": ["Text tools", "Converters", "Image tools"],
+  "sections": [
+    "Text tools",
+    "Converters",
+    "Image tools"
+  ],
   "type": "website",
   "order": 5,
   "capturedOn": "2026-11-26",
   "alt": "Troolify directory of browser tools with utility cards.",
   "screenshotDesktop": "troolify-desktop.png",
-  "screenshotMobile": "troolify-mobile.png"
+  "screenshotMobile": "troolify-mobile.png",
+  "overview": [
+    "Troolify collects everyday browser tools: text, converters and image utilities, one job per page. Every tool says what happens to the input, which for most of them means the work stays in the browser.",
+    "Trust is the product. A tool that states its limits, refuses to upload a file without saying so and returns a clear error is worth more than one that looks polished and hides what it does."
+  ],
+  "coverage": [
+    "Text utilities and formatters",
+    "Unit and format converters",
+    "Image resizing and conversion",
+    "Explaining data handling",
+    "Error messages that help",
+    "Accessibility of form controls"
+  ],
+  "pitch": {
+    "angle": "Pitch the explanation, not the tool page. A piece about why browser-side processing matters, or how to word a tool limit so users trust it, fits here.",
+    "topics": [
+      "What makes a browser tool trustworthy",
+      "Writing help text for a single-purpose tool",
+      "Handling bad input without losing the user"
+    ],
+    "notFor": [
+      "Tool roundups that link to competitors",
+      "Download-heavy free software listicles",
+      "Pages that promise results we do not provide"
+    ]
+  }
 }

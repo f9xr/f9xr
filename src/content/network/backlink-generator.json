@@ -6,11 +6,24 @@
   "description": "A browser tool that turns a target URL into an ordered list of submission and directory links. No account and no server-side processing.",
   "acceptsGuestPosts": false,
   "sampleTitles": [],
-  "sections": ["Generator"],
+  "sections": [
+    "Generator"
+  ],
   "type": "tool",
   "order": 9,
   "capturedOn": "2026-11-26",
   "alt": "Free Backlink Generator with a URL field and generated link list.",
   "screenshotDesktop": "backlink-generator-desktop.png",
-  "screenshotMobile": "backlink-generator-mobile.png"
+  "screenshotMobile": "backlink-generator-mobile.png",
+  "overview": [
+    "The Free Backlink Generator turns a target URL into an ordered submission list. It runs entirely in the browser: the URL is parsed locally and no list of inputs is kept anywhere.",
+    "The output is a checklist, not a promise. Each entry shows what to submit and in what order so an owner can work down the list, and the tool says plainly that a submission is not a link and a link is not a ranking."
+  ],
+  "coverage": [
+    "Browser-side URL parsing",
+    "Ordered submission checklists",
+    "Directory and profile links",
+    "No account and no storage",
+    "Explaining what a tool cannot do"
+  ]
 }

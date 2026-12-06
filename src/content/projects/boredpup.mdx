@@ -25,3 +25,15 @@ A lightweight hub of browser games built with plain HTML, CSS and Canvas. Each g
 ## Outcome
 
 BoredPuP is a working test bed for our performance approach: no framework runtime, small payloads, and a shared layout that still gives each game its own identity.
+
+## The constraint
+
+One second to interactive on a mid-range phone. That budget decides almost every design choice: games share a small layout and font set, art is drawn with CSS and canvas instead of large images, and audio only loads after the first interaction because a silent game beats a stalled one. Each game is its own page, so one heavy title never slows the rest of the hub.
+
+## How a game is added
+
+A new game arrives as a page with its own bundle plus an entry in the hub listing. The shared layout supplies the navigation, footer and social card, so a game never needs to rebuild them. Touch and keyboard input are both checked on a real device before the game is listed, because a responsive preview does not show whether a thumb covers the controls.
+
+## What we left out
+
+No accounts, no leaderboards that require a server, no in-game purchases and no ad pre-rolls. Each of those would add either weight or a reason to collect data, and the point of the hub is a game that starts instantly and asks nothing.

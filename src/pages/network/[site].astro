@@ -5,7 +5,8 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumbs from '@/components/Breadcrumbs.astro';
 import NetworkCard from '@/components/NetworkCard.astro';
 import Icon from '@/components/Icon.astro';
-import { getNetwork, getNetworkSite, getProjectByUrl, screenshot } from '@/lib/content';
+import { getNetwork, getNetworkSite, getProjectByUrl, networkFaqs, screenshot } from '@/lib/content';
+import { faqJsonLd, fitDescription, pickTitle } from '@/lib/seo';
 import { absoluteUrl } from '@/config/site';
 
 export const getStaticPaths = (async () => {
@@ -32,7 +33,7 @@ const crumbs = [{ name: 'Home', path: '/' }, { name: 'Network', path: '/network/
 if (parent) crumbs.push({ name: parent.data.name, path: `/network/${parent.id}/` });
 crumbs.push({ name: site.data.name, path });
 
-const jsonLd = [
+const jsonLd: unknown[] = [
   {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
@@ -43,10 +44,24 @@ const jsonLd = [
     publisher: { '@id': `${absoluteUrl('/')}#organization` },
   },
 ];
+
+const faqs = networkFaqs(site);
+jsonLd.push(faqJsonLd(faqs));
+
+const metaTitle = pickTitle([
+  `${site.data.name} · ${site.data.topic} · F9XR Team`,
+  `${site.data.name} · ${site.data.topic}`,
+  `${site.data.name} · ${site.data.topic.split(',')[0]} · F9XR Team`,
+  `${site.data.name} · F9XR Team network site`,
+]);
+const metaDescription = fitDescription(site.data.description, [
+  `Part of the F9XR publishing network: ${site.data.topic.toLowerCase()}.`,
+  'Audience, coverage and guest-post details are below.',
+]);
 ---
 <BaseLayout
-  title={`${site.data.name} — F9XR publishing network`}
-  description={site.data.description}
+  title={metaTitle}
+  description={metaDescription}
   image={`/og/network-${site.id}.png`}
   jsonLd={jsonLd}
 >
@@ -92,6 +107,28 @@ const jsonLd = [
         <p class="label">Who it is for</p>
         <p class="prose">{site.data.audience}</p>
       </section>
+
+      {
+        site.data.overview.length ? (
+          <section>
+            <p class="label">About the site</p>
+            <div class="prose">
+              {site.data.overview.map((paragraph) => <p>{paragraph}</p>)}
+            </div>
+          </section>
+        ) : null
+      }
+
+      {
+        site.data.coverage.length ? (
+          <section>
+            <p class="label">What is covered</p>
+            <ul role="list" class="checklist">
+              {site.data.coverage.map((item) => <li>{item}</li>)}
+            </ul>
+          </section>
+        ) : null
+      }
 
       {
         site.data.sections.length ? (
@@ -149,6 +186,20 @@ const jsonLd = [
           </section>
         ) : null
       }
+
+      <section>
+        <p class="label">Questions</p>
+        <div class="faq">
+          {
+            faqs.map((faq) => (
+              <details>
+                <summary>{faq.q}</summary>
+                <div class="faq__answer">{faq.a}</div>
+              </details>
+            ))
+          }
+        </div>
+      </section>
     </div>
 
     <aside class="detail-aside">

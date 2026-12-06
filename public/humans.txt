@@ -1,4 +1,4 @@
-/* F9XR TEAM — humans.txt */
+/* F9XR TEAM · humans.txt */
 /* The people behind the pixels. */
 
 SITE
@@ -6,7 +6,7 @@ SITE
   URL: https://f9xr.is-cool.dev
   Agency: https://f9xr.org
   Founded: 2024
-  Location: India — working with teams worldwide
+  Location: India · working with teams worldwide
   Language: English
 
 TEAM

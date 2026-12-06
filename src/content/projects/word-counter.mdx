@@ -25,3 +25,15 @@ A single-page counter that updates as you type and reports words, characters, se
 ## Outcome
 
 A small, dependable tool used by the editorial team for word-count checks before submission. It is intentionally narrow: one job, clearly explained, with no login and no upload.
+
+## The constraint
+
+One page, one job, no backend. The counter has to feel instant while typing a long draft on a borrowed laptop, so the script is small, the layout does not shift and there is no framework runtime between the keystroke and the number. Everything runs on the page, which also means the text cannot be collected even if someone wanted to.
+
+## How it works
+
+The text area is the interface. Counts update on input for words, characters, sentences and paragraphs, and reading time is estimated from a fixed words-per-minute assumption that is stated on the page rather than hidden. The result row stays visible on a phone, because the most common use is checking a draft before pasting it into a submission form.
+
+## What we left out
+
+No accounts, no saved documents, no grammar engine and no export. Each would add weight or a reason to store a draft, and none of them would make the count more accurate.

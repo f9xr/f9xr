@@ -25,3 +25,15 @@ A set of tools that process input locally in the browser. Each tool has one job,
 ## Outcome
 
 Troolify shows that a utility site can be fast, private by default and still simple to extend. A new tool is a new content entry plus a small script, not a new application.
+
+## Trust by default
+
+Every tool states what happens to the input. Most of them never leave the browser, and the page says so in the first sentence rather than in a privacy policy nobody opens. Results can be copied without an account, and no tool stores a history of what was pasted.
+
+## Adding a tool
+
+A new utility is a content entry plus a small script, not a new application. The shared shell supplies labels, focus states, error messages and the result panel, which keeps behaviour consistent and makes an accessibility review the same job for every tool. That boundary is why the site can grow without becoming a bundle.
+
+## What we left out
+
+No accounts, no file history, no "pro" tier and no upload endpoint. Each would require storing something, and storing something turns a utility into a service with a support burden. The trade is deliberate: fewer features, a clearer promise and a page that loads instantly.

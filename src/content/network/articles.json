@@ -10,11 +10,41 @@
     "A small business guide to local search visibility",
     "What to measure before you redesign a website"
   ],
-  "sections": ["Search basics", "Local visibility", "Content operations", "Measurement"],
+  "sections": [
+    "Search basics",
+    "Local visibility",
+    "Content operations",
+    "Measurement"
+  ],
   "type": "website",
   "order": 1,
   "capturedOn": "2026-11-26",
   "alt": "F9XR Articles index page with a featured article and recent posts.",
   "screenshotDesktop": "f9xr-articles-desktop.png",
-  "screenshotMobile": "f9xr-articles-mobile.png"
+  "screenshotMobile": "f9xr-articles-mobile.png",
+  "overview": [
+    "F9XR Articles is the flagship publication of the network: the place where a search or marketing decision is explained in plain language and handed over as a sequence of steps. It exists because most small business advice assumes a marketing department the reader does not have.",
+    "The editorial rule is that every piece has to answer a buying question. If an article cannot tell an owner what to change on Monday morning, it does not run. Numbers are sourced, screenshots are dated, and anything that cannot be checked is labelled as an opinion."
+  ],
+  "coverage": [
+    "Service pages and buying intent",
+    "Local search and Google Business Profile",
+    "Content operations for small teams",
+    "Measurement without an analytics team",
+    "Site migrations and redirects",
+    "Hiring and briefing an agency"
+  ],
+  "pitch": {
+    "angle": "The strongest pitches come from people who have run the change themselves: an owner who rewrote a service page and watched enquiries move, or an agency lead with a migration story that includes what broke.",
+    "topics": [
+      "A page rewrite with before and after numbers",
+      "A migration that lost pages, and the recovery",
+      "A local visibility fix for one neighbourhood"
+    ],
+    "notFor": [
+      "Generic \"SEO tips\" listicles",
+      "Pieces that promise rankings or traffic",
+      "Case studies with no real client and no number"
+    ]
+  }
 }

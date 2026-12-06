@@ -2,10 +2,66 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumbs from '@/components/Breadcrumbs.astro';
 import LeadForm from '@/components/LeadForm.astro';
+import Icon from '@/components/Icon.astro';
+import { faqJsonLd } from '@/lib/seo';
+import { SITE } from '@/config/site';
+
+const steps = [
+  {
+    title: 'We read the brief',
+    body: 'The site, the topic, the outline and the target URL. If a different site fits better, we say which one instead of forcing the pitch through.',
+  },
+  {
+    title: 'You get fit and terms',
+    body: 'One reply with a yes, a no or a request for more detail, plus the label the piece would carry and the quote if there is a fee.',
+  },
+  {
+    title: 'Review, then publish',
+    body: 'The accepted draft is edited against the site standard, then scheduled. You see the final article before it goes live.',
+  },
+];
+
+const strong = [
+  'A specific title and a three-line outline, not a topic area.',
+  'Evidence that you have used the thing you are writing about.',
+  'A target URL that belongs in the article you described.',
+  'A short author bio with a link to your site.',
+  'An honest note on whether the placement is paid, contributed or an exchange.',
+];
+
+const faqs = [
+  {
+    q: 'Do I need to write the article before pitching?',
+    a: 'No. A title, an outline and a target URL are enough to start, and pitching first saves you writing something that does not fit the site. If you already have a draft, send it with the pitch and we will review it against the same standard.',
+  },
+  {
+    q: 'What if my topic does not fit any of the sites?',
+    a: 'Say so in the pitch and describe the audience you are trying to reach. Every so often a topic reveals a gap in the network worth filling, and we would rather hear about it than receive a pitch that has been bent to fit a site it does not belong on.',
+  },
+  {
+    q: 'How long does a review take?',
+    a: 'A decision normally arrives within five business days. If the piece needs a rewrite, the reply explains what has to change so you can decide whether it is worth the effort before doing the work.',
+  },
+  {
+    q: 'Will the post be labelled?',
+    a: 'Yes. A contributed guest post carries a guest label; a paid placement carries a sponsored label and may use rel="sponsored" on the link. There are no unlabelled paid placements, and a request to remove the label ends the conversation.',
+  },
+  {
+    q: 'Can you guarantee a do-follow link?',
+    a: 'No. The link attribute follows the policy and can change when search guidelines change. If the only reason for the placement is the attribute, the pitch is not a fit, because the article has to be worth reading on its own.',
+  },
+  {
+    q: 'Can I reuse the article on my own site?',
+    a: 'Not while it is published with us. Duplicate copies compete with each other and dilute both pages. If you later want to republish it, ask first and we will work out which version stays live.',
+  },
+];
+
+const jsonLd = [faqJsonLd(faqs)];
 ---
 <BaseLayout
-  title="Submit a guest post pitch — F9XR network"
-  description="Send a topic, target URL and outline for a guest post on the F9XR network. We reply with fit, terms and next steps."
+  title="Submit a guest post pitch · F9XR network"
+  description="Send a topic, target URL and outline for a guest post on the F9XR network. What happens after you send, review times and how labelling works."
+  jsonLd={jsonLd}
 >
   <Breadcrumbs
     items={[
@@ -23,6 +79,11 @@ import LeadForm from '@/components/LeadForm.astro';
         A title, a short outline and a target URL are enough to start. If you are not sure which site
         fits, say so and we will suggest one.
       </p>
+      <div class="meta-row">
+        <span class="tag tag--ink">Decision in 5 days</span>
+        <span class="tag">One link per article</span>
+        <span class="tag">Labelled when paid</span>
+      </div>
     </div>
   </header>
 
@@ -42,7 +103,7 @@ import LeadForm from '@/components/LeadForm.astro';
         </ul>
         <p class="label">Prefer email?</p>
         <p class="body-small muted">
-          Write to <a href="mailto:hello@f9xr.org">hello@f9xr.org</a> with the same details and we
+          Write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a> with the same details and we
           will pick it up from there.
         </p>
         <p class="label">Pick by niche</p>
@@ -50,6 +111,93 @@ import LeadForm from '@/components/LeadForm.astro';
           <a href="/write-for-us/pricing/">See pricing</a> or <a href="/network/">browse the network</a>.
         </p>
       </aside>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__text">
+          <p class="label">What happens next</p>
+          <h2 class="display-section">From inbox to published, in three steps.</h2>
+          <p class="muted">
+            No account, no dashboard and no submission portal to log back into. The decision arrives
+            by email with the reasoning attached.
+          </p>
+        </div>
+      </div>
+      <ol class="process-list">
+        {
+          steps.map((step) => (
+            <li>
+              <div>
+                <h3 class="list-row__title">{step.title}</h3>
+                <p class="body-small muted mt-4">{step.body}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div class="stack">
+        <p class="label">A pitch that gets accepted</p>
+        <h2 class="display-section">Five things the reviewer looks for.</h2>
+        <ul role="list" class="checklist">
+          {strong.map((item) => <li>{item}</li>)}
+        </ul>
+        <p class="form-note">
+          If the pitch is a fit but the draft is not, you get a specific edit list rather than a
+          rejection. That is usually faster than starting again on another site.
+        </p>
+      </div>
+      <div class="stack">
+        <p class="label">Before you send a draft</p>
+        <div class="card">
+          <h3 class="card__title"><a href="/write-for-us/guidelines/">The guidelines</a></h3>
+          <p class="body-small muted">
+            Word count, structure, sourcing, link rules and the labels a placement can carry. Read
+            this once and most of the questions below disappear.
+          </p>
+          <span class="btn-link card__link" aria-hidden="true">
+            Read the guidelines<Icon name="arrow-right" size={14} />
+          </span>
+        </div>
+        <div class="card">
+          <h3 class="card__title"><a href="/network/">The network</a></h3>
+          <p class="body-small muted">
+            Eleven sites, each with a named audience. Pick the one whose readers would already care
+            about your topic before you write a word.
+          </p>
+          <span class="btn-link card__link" aria-hidden="true">
+            Browse sites<Icon name="arrow-right" size={14} />
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__text">
+          <p class="label">Questions</p>
+          <h2 class="display-section">Pitch questions, answered.</h2>
+        </div>
+      </div>
+      <div class="faq">
+        {
+          faqs.map((faq, index) => (
+            <details open={index === 0}>
+              <summary>{faq.q}</summary>
+              <div class="faq__answer">{faq.a}</div>
+            </details>
+          ))
+        }
+      </div>
     </div>
   </section>
 </BaseLayout>

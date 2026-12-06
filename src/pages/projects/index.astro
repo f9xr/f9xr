@@ -2,13 +2,24 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumbs from '@/components/Breadcrumbs.astro';
 import ProjectCard from '@/components/ProjectCard.astro';
+import Icon from '@/components/Icon.astro';
 import { getProjects, projectStatuses, projectTypes, typeLabel, statusLabel } from '@/lib/content';
+import { SITE } from '@/config/site';
 
 const projects = await getProjects();
+const live = projects.filter((project) => project.data.status === 'live').length;
+const stacks = new Set(projects.flatMap((project) => project.data.techStack));
+
+const criteria = [
+  'It is live and reachable from the internet today.',
+  'A real person or audience uses it, not only the team that built it.',
+  'It has a written case study: the problem, the constraint and the outcome.',
+  'The stack is still maintained, so the build can be operated.',
+];
 ---
 <BaseLayout
-  title="Projects - websites, tools, games and AI"
-  description="Screenshots, live links and write-ups for every site, tool, game, dashboard and AI skill built by F9XR Team."
+  title="Projects · websites, tools, games and AI"
+  description="Screenshots, live links and write-ups for every site, tool, game, dashboard and AI skill built by F9XR Team, with the stack and the problem behind each build."
 >
   <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Projects', path: '/projects/' }]} />
 
@@ -20,6 +31,12 @@ const projects = await getProjects();
         Each build has a live link, the problem it solved and the stack behind it. Filter by type or
         status.
       </p>
+      <div class="meta-row">
+        <span class="tag tag--ink">{projects.length} builds</span>
+        <span class="tag">{live} live today</span>
+        <span class="tag">{stacks.size} technologies</span>
+        <span class="tag">Updated {projects[0]?.data.capturedOn}</span>
+      </div>
     </div>
   </header>
 
@@ -49,6 +66,71 @@ const projects = await getProjects();
         {projects.map((project) => <ProjectCard project={project} />)}
       </div>
       <p class="notice" data-filter-empty hidden>No projects match that combination yet.</p>
+      <p class="form-note mt-10">
+        {projects.length} builds shown, filtered live in the browser. Each card links to a case study
+        with a desktop and a mobile screenshot captured in the same pass.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div class="stack">
+        <p class="label">Why these builds</p>
+        <h2 class="display-section">A portfolio is a list of things that still work.</h2>
+        <p class="muted">
+          Plenty of sites have a wall of logos and no trace of the actual work. This page only lists
+          builds that are still online and still used, so every screenshot can be checked against the
+          live version.
+        </p>
+        <p class="muted">
+          The projects cover three shapes: single-purpose tools, content sites with an editorial
+          standard and dashboards that read from a real data source. Small on purpose. A tool that
+          does one thing well is cheaper to run, faster to load and easier to keep accurate than a
+          suite that does ten things badly.
+        </p>
+        <ul role="list" class="checklist">
+          {criteria.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+      <div class="stack">
+        <p class="label">How to read a case study</p>
+        <ul role="list" class="list-rows">
+          <li class="list-row list-row--single">
+            <span class="list-row__title">The problem</span>
+          </li>
+          <li class="list-row list-row--single">
+            <span class="list-row__title">What we built, and what we left out</span>
+          </li>
+          <li class="list-row list-row--single">
+            <span class="list-row__title">The outcome, including the limits</span>
+          </li>
+          <li class="list-row list-row--single">
+            <span class="list-row__title">The stack, with the reason behind it</span>
+          </li>
+          <li class="list-row list-row--single">
+            <span class="list-row__title">A link to the live build</span>
+          </li>
+        </ul>
+        <p class="form-note">
+          Screenshots are captured from the live site, not mocked up. If a page changes, the capture
+          date on the case study tells you how current the image is.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container band__inner">
+      <div class="band__text">
+        <p class="label">Start a build</p>
+        <h2 class="display-section">Have something similar in mind?</h2>
+        <p class="muted">
+          Send the outcome and the constraint. You get an answer on fit, scope and next steps, not a
+          deck.
+        </p>
+      </div>
+      <a class="btn btn-primary" href="/contact/">{SITE.cta.quote}<Icon name="arrow-right" size={15} /></a>
     </div>
   </section>
 </BaseLayout>

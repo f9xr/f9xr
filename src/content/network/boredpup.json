@@ -10,11 +10,40 @@
     "Touch controls that do not fight the player",
     "Why small games work better without an account"
   ],
-  "sections": ["Arcade", "Puzzle", "Word games"],
+  "sections": [
+    "Arcade",
+    "Puzzle",
+    "Word games"
+  ],
   "type": "game",
   "order": 4,
   "capturedOn": "2026-11-26",
   "alt": "BoredPuP games hub with a grid of game covers.",
   "screenshotDesktop": "boredpup-desktop.png",
-  "screenshotMobile": "boredpup-mobile.png"
+  "screenshotMobile": "boredpup-mobile.png",
+  "overview": [
+    "BoredPuP is a hub for short browser games: arcade, puzzle and word games that start on the first tap. There is no install, no account and no pre-roll, because the whole point is the ninety seconds between two other things.",
+    "The design constraint is one second to interactive on a mid-range phone. That rules out large asset bundles, so games are built from small pieces of canvas and DOM, with touch controls tested on a real screen rather than a responsive preview."
+  ],
+  "coverage": [
+    "Arcade and reaction games",
+    "Puzzle and word games",
+    "Touch controls and mobile layout",
+    "Load budgets under one second",
+    "Game design without accounts",
+    "Playtesting notes"
+  ],
+  "pitch": {
+    "angle": "Design and engineering pieces work here: how a control scheme was fixed, what a playtest changed, or why a small game performs better without sign-in.",
+    "topics": [
+      "A control scheme that failed and the fix",
+      "What a load budget did to a game design",
+      "Playtesting a browser game with five people"
+    ],
+    "notFor": [
+      "Reviews of games we do not host",
+      "SEO-first pages about the best games",
+      "Content aimed at children"
+    ]
+  }
 }

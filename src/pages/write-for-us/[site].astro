@@ -3,7 +3,9 @@ import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumbs from '@/components/Breadcrumbs.astro';
 import LeadForm from '@/components/LeadForm.astro';
-import { getNetwork } from '@/lib/content';
+import Icon from '@/components/Icon.astro';
+import { getNetwork, pitchFaqs } from '@/lib/content';
+import { faqJsonLd, fitDescription, pickTitle } from '@/lib/seo';
 
 export const getStaticPaths = (async () => {
   const sites = await getNetwork();
@@ -22,15 +24,32 @@ const open = all.filter((entry) => entry.data.acceptsGuestPosts);
 const position = open.findIndex((entry) => entry.id === site.id);
 const prev = position >= 0 ? open[(position - 1 + open.length) % open.length] : undefined;
 const next = position >= 0 ? open[(position + 1) % open.length] : undefined;
+const faqs = pitchFaqs(site);
+const jsonLd = site.data.acceptsGuestPosts ? [faqJsonLd(faqs)] : [];
+const metaDescription = site.data.acceptsGuestPosts
+  ? fitDescription(
+      `Pitch a guest post to ${site.data.name}: ${site.data.topic}.`,
+      [
+        `The audience is ${site.data.audience.toLowerCase()}`,
+        'Review process, link rules and labelling are explained before you send.',
+      ],
+    )
+  : fitDescription(`${site.data.name} is not accepting guest posts right now.`, [
+      'The site is still part of the F9XR network and is edited in-house.',
+      'Browse the other network sites that are open to contributions.',
+    ]);
+
+const metaTitle = pickTitle([
+  `Write for ${site.data.name} · guest post pitch · F9XR Team`,
+  `Write for ${site.data.name} · F9XR Team guest posts`,
+  `Write for ${site.data.name} · F9XR Team`,
+]);
 ---
 <BaseLayout
-  title={`Write for ${site.data.name} — guest post pitch`}
-  description={
-    site.data.acceptsGuestPosts
-      ? `Pitch a guest post to ${site.data.name}: ${site.data.topic}. Audience: ${site.data.audience}`
-      : `${site.data.name} is not accepting guest posts right now. Browse the other F9XR network sites.`
-  }
+  title={metaTitle}
+  description={metaDescription}
   image={`/og/write-for-us-${site.id}.png`}
+  jsonLd={jsonLd}
   noindex={!site.data.acceptsGuestPosts}
 >
   <Breadcrumbs
@@ -61,6 +80,37 @@ const next = position >= 0 ? open[(position + 1) % open.length] : undefined;
         <p class="prose">{site.data.audience}</p>
 
         {
+          site.data.pitch ? (
+            <div>
+              <p class="label">The pitch we are looking for</p>
+              <p class="prose">{site.data.pitch.angle}</p>
+            </div>
+          ) : null
+        }
+
+        {
+          site.data.pitch && site.data.pitch.topics.length ? (
+            <div>
+              <p class="label">Topics that land</p>
+              <ul role="list" class="checklist">
+                {site.data.pitch.topics.map((topic) => <li>{topic}</li>)}
+              </ul>
+            </div>
+          ) : null
+        }
+
+        {
+          site.data.pitch && site.data.pitch.notFor.length ? (
+            <div>
+              <p class="label">Not a fit</p>
+              <ul role="list" class="checklist">
+                {site.data.pitch.notFor.map((item) => <li>{item}</li>)}
+              </ul>
+            </div>
+          ) : null
+        }
+
+        {
           site.data.sampleTitles.length ? (
             <div>
               <p class="label">Titles that fit</p>
@@ -88,8 +138,27 @@ const next = position >= 0 ? open[(position + 1) % open.length] : undefined;
 
         <p class="form-note">
           Read the <a href="/write-for-us/guidelines/">guidelines</a> before you send. Minimum 1,000
-          words, original, one link per article, labelled when paid.
+          words, original, one link per article, labelled when paid. The
+          <a href={`/network/${site.id}/`}>site page</a> explains what the publication covers.
         </p>
+
+        {
+          site.data.acceptsGuestPosts ? (
+            <div>
+              <p class="label">Questions</p>
+              <div class="faq">
+                {
+                  faqs.map((faq) => (
+                    <details>
+                      <summary>{faq.q}</summary>
+                      <div class="faq__answer">{faq.a}</div>
+                    </details>
+                  ))
+                }
+              </div>
+            </div>
+          ) : null
+        }
       </div>
 
       <div>
@@ -125,4 +194,18 @@ const next = position >= 0 ? open[(position + 1) % open.length] : undefined;
       </nav>
     ) : null
   }
+
+  <section class="section">
+    <div class="container band__inner">
+      <div class="band__text">
+        <p class="label">Read first</p>
+        <h2 class="display-section">The standard is the same on every site.</h2>
+        <p class="muted">
+          Original reporting, first-hand experience and a clear structure. No spun copy, no
+          AI-generic filler and no promises about rankings.
+        </p>
+      </div>
+      <a class="btn btn-secondary" href="/write-for-us/guidelines/">Read the guidelines<Icon name="arrow-right" size={15} /></a>
+    </div>
+  </section>
 </BaseLayout>

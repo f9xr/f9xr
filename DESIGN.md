@@ -6,7 +6,7 @@
 
 ## 1. Overview
 
-F9XR's visual language is a stark, precise dark interface: an absolute black canvas, white type, and one electric blue reserved for actions. Nothing is decorative. Shapes are rectilinear (zero border radius), surfaces are flat (no shadows, no gradients), and hierarchy comes from scale, spacing and typeface, not from containers. The site should read like an engineering tool that is also a clear, trustworthy agency site: confident, plain and easy to scan.
+F9XR's visual language is a stark, precise dark interface: an absolute black canvas, white type, and one electric blue reserved for actions. Nothing is decorative. Shape language is soft rectangular (`--radius-lg` on cards and panels, `--radius-sm` on controls, `--radius-pill` on chips and round buttons), surfaces stay flat (no shadows, no gradients), and hierarchy comes from scale, spacing and typeface, not from containers. The site should read like an engineering tool that is also a clear, trustworthy agency site: confident, plain and easy to scan.
 
 Principles:
 
@@ -112,16 +112,16 @@ Rules:
 
 ## 5. Shape, surface and elevation
 
-- **Border radius: 0 everywhere.** Buttons, inputs, cards, badges, dropdown panels, image frames, modals and the footer curtain. No exceptions.
+- **Border radius comes from the scale.** `--radius-xs` 4px (checkbox, keycap), `--radius-sm` 8px (buttons, inputs, dropdown rows, icon tiles), `--radius-md` 12px (notices, code blocks, swatches), `--radius-lg` 16px (cards, panels, media frames), `--radius-xl` 22px, `--radius-pill` for tags, filters and round icon buttons. Panels that clip imagery set `overflow: hidden` so the frame curve carries into the media.
 - **Elevation: none.** No box shadows. Depth comes only from a 1px `--color-border` hairline or a surface step (`--color-surface`).
 - **Borders:** 1px solid `--color-border` by default. Hover and focus may raise the border to `--color-ink`.
-- **Imagery:** screenshots sit inside a 1px hairline frame with no radius. Logos sit directly on the canvas.
+- **Imagery:** screenshots sit inside a 1px hairline frame curved at `--radius-lg`. Logos sit directly on the canvas.
 
 ## 6. Components
 
 ### 6.1 Buttons
 
-- **Primary (`btn-primary`):** solid `--color-action` fill, `--color-ink` text, `button` style, padding 1rem × 2rem, zero radius. Used for the one main action per view (Submit pitch, Request a quote, Send).
+- **Primary (`btn-primary`):** solid `--color-action` fill, `--color-ink` text, `button` style, padding 1rem × 2rem, `--radius-sm`. Used for the one main action per view (Submit pitch, Request a quote, Send).
 - **Secondary (`btn-secondary`):** transparent fill, 1px `--color-ink` border, ink text. Used for paired CTAs (for example "View our work" next to "Write for us").
 - **Text link (`btn-link`):** `--color-action-link` text with a trailing arrow (→) and underline on hover. Used in cards and inline calls to action.
 - **States:** hover darkens the primary fill to `#0047d6` (or inverts the secondary to an ink fill with black text). Focus shows the focus ring. Disabled uses `--color-ink-muted` text and a `--color-border` outline, with `aria-disabled="true"`.
@@ -130,7 +130,7 @@ Rules:
 
 ### 6.2 Form fields
 
-- **Input, textarea, select:** transparent background, 1px `--color-border`, `--color-ink` text, 1rem padding, zero radius, full width of the form column.
+- **Input, textarea, select:** transparent background, 1px `--color-border`, `--color-ink` text, 1rem padding, `--radius-sm`, full width of the form column.
 - **Labels:** always visible above the field, `label` style. Placeholders are hints only and never replace labels.
 - **Focus:** border becomes `--color-ink` and the 2px focus ring appears.
 - **Error:** border `--color-ink`, error message below with `ERROR:` prefix, linked via `aria-describedby`.
@@ -140,7 +140,7 @@ Rules:
 
 ### 6.3 Cards (projects, services, network sites, guidelines)
 
-- Background `--color-canvas`. Border 1px `--color-border`. Padding 1.5rem (mobile) to 2rem (desktop). Zero radius. No shadow.
+- Background `--color-canvas`. Border 1px `--color-border`. Padding 1.5rem (mobile) to 2rem (desktop). `--radius-lg`. No shadow.
 - Anatomy, top to bottom: image frame (projects and network only) → `label` tags → `heading-card` title → `body-small` description → `btn-link` action.
 - **Hover:** border becomes `--color-ink` and the image gains a 1px ink outline. No lift, no scale, no shadow.
 - The whole card is one link with the title as its accessible name. Do not duplicate the link.
@@ -150,7 +150,7 @@ Rules:
 
 - Header height 4rem (64px), canvas background, 1px `--color-border` bottom rule, sticky on scroll. Logo at left, nav items centred or right, CTA button at far right.
 - Nav items use `nav` style, uppercase mono. The current page gets a 2px `--color-action` underline.
-- **Dropdown panel:** `--color-surface` background, 1px `--color-border`, zero radius, no shadow. Items in `nav` style, each row at least 44px tall. Network items show the site name in ink with the topic as a `label` sub-line in `--color-ink-muted`.
+- **Dropdown panel:** `--color-surface` background, 1px `--color-border`, `--radius-md`, no shadow. Items in `nav` style, each row at least 44px tall. Network items show the site name in ink with the topic as a `label` sub-line in `--color-ink-muted`.
 - **Open and close:** opens on click and on Enter/Space. Pointer users may also open on hover after a 150ms delay. Closes on Escape, outside click and focus leaving the group. The trigger carries `aria-expanded` and `aria-controls`.
 - **Mobile:** a full-screen menu with the same items as an accordion, built from native `<details>` elements. The menu traps focus while open and returns focus to the menu button on close.
 
@@ -218,7 +218,7 @@ Targets are WCAG 2.2 AA.
 
 1. Tokens live in `src/styles/tokens.css` as CSS custom properties. Components consume tokens; no hard-coded colors, sizes, spacing or radii.
 2. The `/dev/styleguide` page (PRD §6.11; `noindex`, excluded from the sitemap) renders every component in §6 in each state.
-3. Pull request checklist item: "Complies with DESIGN.md (tokens, zero radius, no shadows, contrast)."
+3. Pull request checklist item: "Complies with DESIGN.md (tokens, radius scale, no shadows, contrast)."
 4. Where this document is silent, follow the PRD and WCAG 2.2 AA. If a gap blocks work, add a decision here first rather than improvising in a component.
 
 ## 11. Deviations from source

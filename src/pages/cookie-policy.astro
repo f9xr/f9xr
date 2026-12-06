@@ -4,8 +4,8 @@ import Breadcrumbs from '@/components/Breadcrumbs.astro';
 import { SITE } from '@/config/site';
 ---
 <BaseLayout
-  title="Cookie Policy — analytics consent at F9XR Team"
-  description="Which cookies this site uses, what they do, how consent works and how to change your choice."
+  title="Cookie Policy · what this site stores and why"
+  description="Which cookies this site uses, why analytics waits for consent, how the choice is stored and how to change or block it in your browser settings."
 >
   <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Cookie Policy', path: '/cookie-policy/' }]} />
 
@@ -44,6 +44,36 @@ import { SITE } from '@/config/site';
         Clear this site's local storage in your browser settings, then reload the page. The cookie
         notice will appear again and you can choose fresh. You can also block cookies at the browser
         level; the site will continue to work.
+      </p>
+
+      <h2>What a cookie is</h2>
+      <p>
+        A cookie is a small file a site asks your browser to store. This site also uses local storage,
+        which works the same way from your point of view: a value saved on your device that the page
+        can read on the next visit. Neither is a program, and neither can read anything else on your
+        device.
+      </p>
+
+      <h2>What we do not use</h2>
+      <ul>
+        <li>No advertising or retargeting cookies.</li>
+        <li>No social media tracking pixels.</li>
+        <li>No session recording or heat-map scripts.</li>
+        <li>No cookie wall: declining analytics changes nothing about the site.</li>
+      </ul>
+
+      <h2>How long the choice lasts</h2>
+      <p>
+        The consent value stays in local storage until you clear it or switch browsers. Clearing site
+        data removes it, and the notice appears again on the next visit. Analytics cookies follow the
+        retention settings in Google Analytics, not this site.
+      </p>
+
+      <h2>Blocking cookies in your browser</h2>
+      <p>
+        Every major browser lets you block or delete cookies for a site from its settings, usually
+        under Privacy or Site data. Blocking them here means analytics cannot run, which is the same
+        result as choosing Decline. The page itself has no feature that depends on a cookie.
       </p>
 
       <h2>Third parties</h2>

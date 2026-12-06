@@ -1,7 +1,9 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import Icon from '@/components/Icon.astro';
 import { getNetwork, getProjects, getServices } from '@/lib/content';
+import { faqJsonLd } from '@/lib/seo';
 import { SITE } from '@/config/site';
 
 const [network, projects, services] = await Promise.all([
@@ -14,29 +16,116 @@ const years = new Date().getFullYear() - SITE.foundedYear;
 const pillars = [
   {
     title: 'Build',
-    body: 'Websites, tools, games and dashboards that ship and stay maintainable. We start from the content model and the one action each page must support.',
+    icon: 'layers',
+    accent: '#0055ff',
+    href: '/projects/',
+    linkLabel: 'See the builds',
+    body: 'Websites, tools, games and dashboards that ship and stay maintainable. We start from the content model and the one action each page must support, then keep the stack small enough to operate for years.',
   },
   {
     title: 'Invest',
-    body: 'We put our own time into properties we own, rather than renting attention. The network is the proof: it is built, edited and measured in-house.',
+    icon: 'trending-up',
+    accent: '#7c5cff',
+    href: '/network/',
+    linkLabel: 'Browse the network',
+    body: 'We put our own time into properties we own, rather than renting attention. The network is the proof: it is built, edited and measured in-house, and every site has an audience we can name.',
   },
   {
     title: 'Publish',
-    body: 'Editorial sites with distinct audiences. Relevance beats volume, and every published piece is checked for originality and usefulness.',
+    icon: 'book-open',
+    accent: '#14b8a6',
+    href: '/write-for-us/guidelines/',
+    linkLabel: 'Read the guidelines',
+    body: 'Editorial sites with distinct audiences. Relevance beats volume, and every published piece is checked for originality and usefulness before it goes live, including the guest posts we accept.',
   },
   {
     title: 'Market',
-    body: 'Search, AI visibility, local presence and email. We optimise for the query and the reader, then measure what actually changed.',
+    icon: 'megaphone',
+    accent: '#f59e0b',
+    href: '/write-for-us/',
+    linkLabel: 'See how placements work',
+    body: 'Search, AI visibility, local presence and email. We optimise for the query and the reader, then measure what actually changed instead of reporting on what was merely published.',
   },
 ];
+
+const stats = [
+  { num: String(network.length), label: 'Owned network sites' },
+  { num: String(projects.length), label: 'Projects shipped' },
+  { num: String(services.length), label: 'Agency services' },
+  { num: `${Math.max(years, 1)}+`, label: 'Years building' },
+];
+
+const timeline = [
+  {
+    year: String(SITE.foundedYear),
+    title: 'F9XR Team forms',
+    body: 'The team starts around a set of owned properties and client work, with one rule: the same people build it, publish it and answer for the result.',
+  },
+  {
+    year: 'Next',
+    title: 'Websites and tools ship',
+    body: 'The first projects go live: prompt catalogues, browser games, counters and utilities. Each one is small, single-purpose and still online today.',
+  },
+  {
+    year: 'Next',
+    title: 'The network consolidates',
+    body: 'The publishing sites are grouped under one editorial standard, with shared guidelines for originality, labelling and corrections.',
+  },
+  {
+    year: 'Now',
+    title: `${network.length} sites and ${projects.length} builds`,
+    body: 'The network, the project write-ups and the agency services sit on one source of truth, so a number on one page matches the number on another.',
+  },
+  {
+    year: 'Now',
+    title: 'This site',
+    body: 'The portfolio and agency hub that ties the work together: screenshots, live links, the record behind each build and one form to start a conversation.',
+  },
+];
+
+const principles = [
+  'Ship the smallest stack that does the job, then keep it fast.',
+  'Publish only what is original, relevant and useful to a real audience.',
+  'Label paid content and never promise rankings or traffic.',
+  'Measure the field, not the launch deck.',
+  'Keep facts in one place so every page agrees.',
+];
+
+const faqs = [
+  {
+    q: 'Who is behind F9XR Team?',
+    a: 'A small, remote team that builds and operates its own digital properties and takes on client work through f9xr.org. We have been building since ' +
+      SITE.foundedYear +
+      '. The people who write the code also write the content and answer the email, so there is no hand-off between the pitch and the delivery.',
+  },
+  {
+    q: 'What does Build, Invest, Publish, Market actually mean?',
+    a: 'It is one practice in four stages. We build a site or tool, invest our own time in owning it, publish content for a named audience, then market it through search, AI visibility, local presence and email. The same team stays on the property, which is why the work keeps compounding instead of restarting at each launch.',
+  },
+  {
+    q: 'Do you sell links, sites or guaranteed rankings?',
+    a: 'No. We do not sell any site in the network, and we do not sell links as a standalone product. A guest post is one article with one relevant link, reviewed and labelled as a guest or sponsored placement. Nobody can guarantee a ranking, and we do not pretend otherwise.',
+  },
+  {
+    q: 'How do you decide what gets published?',
+    a: 'Every submission is read by an editor and checked for originality, first-hand experience, relevance to that site’s audience and readability. Pieces that only restate what already ranks get rejected. Facts are sourced, and corrections are published rather than quietly edited away.',
+  },
+  {
+    q: 'Can I hire the team for a build?',
+    a: 'Yes. Client work runs through the services listed on f9xr.org: web development, SEO, content and operations. Send the outcome you need and the constraint you have, and you get an answer on fit, scope and next steps rather than a generic proposal.',
+  },
+];
+
+const jsonLd = [faqJsonLd(faqs)];
 ---
 <BaseLayout
-  title="About F9XR Team — build, invest, publish, market"
-  description="Who is behind F9XR Team, what Build, Invest, Publish and Market mean in practice, and the principles that guide the work."
+  title="About F9XR Team · build, invest, publish and market"
+  description="Who is behind F9XR Team, what Build, Invest, Publish and Market mean in practice, the record behind the network and the principles that guide the work."
+  jsonLd={jsonLd}
 >
   <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'About', path: '/about/' }]} />
 
-  <header class="page-intro">
+  <header class="page-intro about-hero">
     <div class="container page-intro__inner">
       <p class="label">About</p>
       <h1 class="display-hero">A small team that ships, then keeps the lights on.</h1>
@@ -44,8 +133,37 @@ const pillars = [
         F9XR Team builds and operates digital properties. We do the build, the publishing and the
         marketing as one practice, because the three fail together when they are separated.
       </p>
+      <p class="muted">
+        That means no account layer, no subcontracted writing and no dashboard that only exists for
+        the launch. The people who plan a page are the people who maintain it a year later.
+      </p>
+      <div class="meta-row about-hero__meta">
+        <span class="tag tag--ink">Founded {SITE.foundedYear}</span>
+        <span class="tag">{network.length} owned sites</span>
+        <span class="tag">{projects.length} builds</span>
+        <span class="tag">Remote team</span>
+      </div>
+      <div class="hero__actions">
+        <a class="btn btn-primary" href="/projects/">See the work<Icon name="arrow-right" size={15} /></a>
+        <a class="btn btn-secondary" href="/contact/">{SITE.cta.quote}</a>
+      </div>
     </div>
   </header>
+
+  <section class="proof-strip" aria-label="F9XR Team in numbers">
+    <div class="container">
+      <dl class="proof-grid">
+        {
+          stats.map((item) => (
+            <div class="proof">
+              <dt class="proof__num">{item.num}</dt>
+              <dd class="label proof__label">{item.label}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
 
   <section class="section">
     <div class="container">
@@ -53,14 +171,27 @@ const pillars = [
         <div class="section-head__text">
           <p class="label">The line</p>
           <h2 class="display-section">{SITE.tagline}</h2>
+          <p class="muted">
+            Four disciplines, one team. Each one exists because the others are weaker without it:
+            a build without an audience is a demo, and an audience without a build is a promise.
+          </p>
         </div>
       </div>
-      <div class="grid grid--2">
+      <div class="grid grid--2 pillar-grid">
         {
-          pillars.map((pillar) => (
-            <article class="card">
+          pillars.map((pillar, index) => (
+            <article class="card pillar-card" style={`--pillar-accent: ${pillar.accent};`}>
+              <div class="pillar-card__head">
+                <span class="pillar-card__icon" aria-hidden="true">
+                  <Icon name={pillar.icon} size={20} />
+                </span>
+                <span class="pillar-card__num label">{String(index + 1).padStart(2, '0')} / 04</span>
+              </div>
               <h3 class="card__title">{pillar.title}</h3>
               <p class="body-small muted">{pillar.body}</p>
+              <a class="btn-link card__link" href={pillar.href}>
+                {pillar.linkLabel}<Icon name="arrow-right" size={14} />
+              </a>
             </article>
           ))
         }
@@ -91,15 +222,16 @@ const pillars = [
             <span class="list-row__title">Building since {SITE.foundedYear}</span>
           </li>
         </ul>
+        <p class="form-note">
+          Live links and screenshots for every build are on the
+          <a href="/projects/">projects page</a>. Site-by-site detail is on the
+          <a href="/network/">network page</a>.
+        </p>
       </div>
       <div class="stack">
         <p class="label">Principles</p>
         <ul role="list" class="checklist">
-          <li>Ship the smallest stack that does the job, then keep it fast.</li>
-          <li>Publish only what is original, relevant and useful to a real audience.</li>
-          <li>Label paid content and never promise rankings or traffic.</li>
-          <li>Measure the field, not the launch deck.</li>
-          <li>Keep facts in one place so every page agrees.</li>
+          {principles.map((principle) => <li>{principle}</li>)}
         </ul>
         <p class="form-note">
           We also serve finance and professional audiences through other channels. It is part of the
@@ -115,14 +247,58 @@ const pillars = [
         <div class="section-head__text">
           <p class="label">Timeline</p>
           <h2 class="display-section">A short history.</h2>
+          <p class="muted">
+            The order things happened in, without the funding-round fanfare. Each step is still
+            visible somewhere on this site.
+          </p>
         </div>
       </div>
-      <ol class="process-list">
-        <li><strong>{SITE.foundedYear}.</strong> F9XR Team forms around a set of owned properties and client work.</li>
-        <li><strong>Websites and tools.</strong> The first projects ship: prompt catalogues, browser games and utilities.</li>
-        <li><strong>Network and editorial.</strong> The publishing sites consolidate under one editorial standard.</li>
-        <li><strong>This site.</strong> The portfolio and agency hub that ties the work together.</li>
-      </ol>
+      <div class="about-timeline">
+        <ol class="timeline">
+          {
+            timeline.map((item) => (
+              <li>
+                <span class="timeline__year">{item.year}</span>
+                <div>
+                  <h3 class="timeline__title">{item.title}</h3>
+                  <p class="timeline__body">{item.body}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+        <aside class="detail-aside about-facts">
+          <div class="detail-aside__row">
+            <p class="label">At a glance</p>
+            <dl>
+              <div>
+                <dt>Founded</dt>
+                <dd>{SITE.foundedYear}</dd>
+              </div>
+              <div>
+                <dt>Team</dt>
+                <dd>Small and remote</dd>
+              </div>
+              <div>
+                <dt>Owned sites</dt>
+                <dd>{network.length}, edited in-house</dd>
+              </div>
+              <div>
+                <dt>Services</dt>
+                <dd>{services.length}, via f9xr.org</dd>
+              </div>
+              <div>
+                <dt>Contact</dt>
+                <dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd>
+              </div>
+            </dl>
+          </div>
+          <div class="detail-actions">
+            <a class="btn btn-secondary" href="/network/">Browse the network</a>
+            <a class="btn btn-secondary" href="/write-for-us/">Write for us</a>
+          </div>
+        </aside>
+      </div>
       <p class="form-note mt-10">
         About {years} years of building, with the record on the <a href="/projects/">projects page</a>.
       </p>
@@ -130,14 +306,35 @@ const pillars = [
   </section>
 
   <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__text">
+          <p class="label">Questions</p>
+          <h2 class="display-section">What people ask before they email.</h2>
+        </div>
+      </div>
+      <div class="faq">
+        {
+          faqs.map((faq, index) => (
+            <details open={index === 0}>
+              <summary>{faq.q}</summary>
+              <div class="faq__answer">{faq.a}</div>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--ink">
     <div class="container band__inner">
       <div class="band__text">
         <p class="label">Work with us</p>
         <h2 class="display-section">Build something that lasts.</h2>
-        <p class="muted">Tell us the outcome. We will tell you what it takes.</p>
+        <p>Tell us the outcome. We will tell you what it takes.</p>
       </div>
       <div class="cluster">
-        <a class="btn btn-primary" href="/contact/">Contact us</a>
+        <a class="btn btn-secondary" href="/contact/">Contact us<Icon name="arrow-right" size={15} /></a>
         <a class="btn btn-secondary" href="/projects/">View work</a>
       </div>
     </div>

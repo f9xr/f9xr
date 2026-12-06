@@ -2,10 +2,53 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumbs from '@/components/Breadcrumbs.astro';
 import LeadForm from '@/components/LeadForm.astro';
+import Icon from '@/components/Icon.astro';
+import { faqJsonLd } from '@/lib/seo';
+
+const kinds = [
+  {
+    title: 'Service ideas',
+    body: 'A service we should add, cut or package differently. Tell us who needs it and what they use instead today.',
+  },
+  {
+    title: 'Tool requests',
+    body: 'A small utility that would save you a step: a checker, a converter, a calculator, a generator. Narrow is good.',
+  },
+  {
+    title: 'Bug reports',
+    body: 'Something broken on this site or on a network site. Include the page, the device and what you expected to happen.',
+  },
+  {
+    title: 'Partnerships',
+    body: 'A collaboration, a co-published piece, a data set or an integration. Say what each side brings.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'Do I get paid for an idea?',
+    a: 'Ideas are credited, not licensed. If we build something from your suggestion you get a named credit and a link to your site on this page, and we will tell you before it ships. We do not pay for unsolicited ideas, and we do not sign NDAs before reading a suggestion.',
+  },
+  {
+    q: 'Will you reply to every submission?',
+    a: 'We read everything. We reply to suggestions we can act on, need detail on, or have to decline with a reason. If you send a bug report with a page and a device, expect an answer; if you send a one-line idea, it may join the backlog without a reply.',
+  },
+  {
+    q: 'Can I ask for a feature on an existing tool?',
+    a: 'Yes, and it is the fastest kind of contribution to act on. Name the tool, describe the moment the current version fails you and what you would expect instead. Features that keep a tool single-purpose get priority over features that make it a suite.',
+  },
+  {
+    q: 'What happens to my contact details?',
+    a: 'They are used to reply to you and nothing else. We do not add you to a list, sell details or publish them. If a credit is published you choose the name and link that appear, and you can ask for it to be removed later.',
+  },
+];
+
+const jsonLd = [faqJsonLd(faqs)];
 ---
 <BaseLayout
-  title="Contribute - ideas, tools and partnerships"
-  description="Suggest a service idea, tool, bug fix, content topic or partnership. Accepted contributions are credited by name."
+  title="Contribute · ideas, tools and partnerships"
+  description="Suggest a service idea, tool or bug fix. What we accept, how the review works, how credits are given and what happens to your contact details."
+  jsonLd={jsonLd}
 >
   <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Contribute', path: '/contribute/' }]} />
 
@@ -17,6 +60,11 @@ import LeadForm from '@/components/LeadForm.astro';
         If something we build could work better, say so. Service ideas, tool requests, bugs, content
         topics and partnerships all land with the team that can act on them.
       </p>
+      <div class="meta-row">
+        <span class="tag tag--ink">Read by the team</span>
+        <span class="tag">Credit for accepted ideas</span>
+        <span class="tag">No mailing list</span>
+      </div>
     </div>
   </header>
 
@@ -39,6 +87,113 @@ import LeadForm from '@/components/LeadForm.astro';
           been published yet; the first credits will appear after launch.
         </p>
       </aside>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__text">
+          <p class="label">What lands well</p>
+          <h2 class="display-section">Four kinds of contribution we act on.</h2>
+          <p class="muted">
+            A specific complaint about a real task beats a broad suggestion about the brand. Name the
+            moment the current version fails and what you expected instead.
+          </p>
+        </div>
+      </div>
+      <div class="grid grid--2">
+        {
+          kinds.map((kind, index) => (
+            <article class="card">
+              <p class="label">{String(index + 1).padStart(2, '0')}</p>
+              <h3 class="card__title">{kind.title}</h3>
+              <p class="body-small muted">{kind.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div class="stack">
+        <p class="label">How it is reviewed</p>
+        <h2 class="display-section">Read, judged, then either built or explained.</h2>
+        <p class="muted">
+          There is no committee and no ticket number that disappears. A suggestion is judged on
+          whether it makes something more useful for the audience that already uses it.
+        </p>
+        <ol class="process-list">
+          <li>
+            <div>
+              <h3 class="list-row__title">Triage</h3>
+              <p class="body-small muted mt-4">
+                Bugs first, then requests that unblock an existing tool, then ideas that would need a
+                new build.
+              </p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3 class="list-row__title">Judgement</h3>
+              <p class="body-small muted mt-4">
+                Does it serve the people already using the site? Does it keep the thing small? Can it
+                be built and maintained without adding a dependency?
+              </p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3 class="list-row__title">Outcome</h3>
+              <p class="body-small muted mt-4">
+                It ships with a credit, it joins the backlog, or it is declined with a reason. We
+                publish the first two on this page.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <div class="stack">
+        <p class="label">Questions</p>
+        <div class="faq">
+          {
+            faqs.slice(0, 2).map((faq) => (
+              <details>
+                <summary>{faq.q}</summary>
+                <div class="faq__answer">{faq.a}</div>
+              </details>
+            ))
+          }
+        </div>
+        <p class="form-note">
+          Looking for something else? A build starts on the
+          <a href="/contact/">contact page</a>, and a guest post starts on
+          <a href="/write-for-us/submit/">the submission form</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__text">
+          <p class="label">More questions</p>
+          <h2 class="display-section">Before you send.</h2>
+        </div>
+      </div>
+      <div class="faq">
+        {
+          faqs.slice(2).map((faq) => (
+            <details>
+              <summary>{faq.q}</summary>
+              <div class="faq__answer">{faq.a}</div>
+            </details>
+          ))
+        }
+      </div>
     </div>
   </section>
 </BaseLayout>

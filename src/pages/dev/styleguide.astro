@@ -11,6 +11,15 @@ const colors = [
   { name: 'border', token: '--color-border' },
 ];
 
+const radiusScale = [
+  { name: 'xs', token: '--radius-xs', value: '4px' },
+  { name: 'sm', token: '--radius-sm', value: '8px' },
+  { name: 'md', token: '--radius-md', value: '12px' },
+  { name: 'lg', token: '--radius-lg', value: '16px' },
+  { name: 'xl', token: '--radius-xl', value: '22px' },
+  { name: 'pill', token: '--radius-pill', value: '999px' },
+];
+
 const typeScale = [
   { cls: 'display-hero', label: 'display-hero' },
   { cls: 'display-section', label: 'display-section' },
@@ -20,7 +29,7 @@ const typeScale = [
 ];
 ---
 <BaseLayout
-  title="Style guide — F9XR Team design system"
+  title="Style guide · F9XR Team design system tokens"
   description="Component and token reference for the F9XR Team site. Excluded from the sitemap and search indexes."
   noindex
 >
@@ -59,6 +68,24 @@ const typeScale = [
               <div>
                 <p class="label">{item.label}</p>
                 <p class={item.cls}>Build, invest, publish, market.</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="styleguide-block">
+        <h2 class="heading-card" id="radius-scale">Radius scale</h2>
+        <div class="swatches mt-4">
+          {
+            radiusScale.map((item) => (
+              <div class="swatch">
+                <div
+                  class="swatch__chip"
+                  style={`border-radius: var(${item.token}); background: var(--color-surface);`}
+                />
+                <p class="label">{item.name}</p>
+                <p class="body-small muted">{item.value}</p>
               </div>
             ))
           }
@@ -129,7 +156,7 @@ const typeScale = [
           <article class="card">
             <p class="label">Type / status</p>
             <h3 class="card__title"><a href="#type-scale">Second card</a></h3>
-            <p class="body-small muted">Cards share a hairline border and zero radius.</p>
+            <p class="body-small muted">Cards share a hairline border and a 16px radius.</p>
             <span class="btn-link card__link" aria-hidden="true">Action<span aria-hidden="true">→</span></span>
           </article>
         </div>

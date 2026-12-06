@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import Icon from '@/components/Icon.astro';
 import { getNetwork, getProjects, getServices } from '@/lib/content';
 import { HUBS, LEGAL_LINKS } from '@/config/site';
 
@@ -51,10 +52,22 @@ const groups = [
     links: LEGAL_LINKS.map((link) => ({ label: link.label, href: link.href })),
   },
 ];
+
+const resources = [
+  { label: 'sitemap.xml', href: '/sitemap.xml', note: 'The machine-readable list of indexable URLs.' },
+  { label: 'sitemap-index.xml', href: '/sitemap-index.xml', note: 'The index that points at the sitemap files.' },
+  { label: 'rss.xml', href: '/rss.xml', note: 'Projects and updates as a feed.' },
+  { label: 'llms.txt', href: '/llms.txt', note: 'A summary written for language models and their users.' },
+  { label: 'ai.txt', href: '/ai.txt', note: 'How AI systems may use this site content.' },
+  { label: 'humans.txt', href: '/humans.txt', note: 'Who builds and maintains the site.' },
+  { label: 'robots.txt', href: '/robots.txt', note: 'Crawler rules and sitemap location.' },
+];
+
+const total = groups.reduce((sum, group) => sum + group.links.length, 0);
 ---
 <BaseLayout
-  title="Site map — every page on f9xr.is-cool.dev"
-  description="A human-readable list of every page on the F9XR Team site, grouped by hub, service, project, network site and policy."
+  title="Site map · every page on f9xr.is-cool.dev"
+  description="A human-readable list of every page on the F9XR Team site, grouped by hub, project, network site and policy, plus the sitemap and feeds crawlers read."
 >
   <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Site map', path: '/sitemap/' }]} />
 
@@ -66,8 +79,48 @@ const groups = [
         The machine-readable sitemap lives at <a href="/sitemap.xml">/sitemap.xml</a>
         (index at <a href="/sitemap-index.xml">/sitemap-index.xml</a>). This page is the human backstop.
       </p>
+      <div class="meta-row">
+        <span class="tag tag--ink">{total} links</span>
+        <span class="tag">{projects.length} projects</span>
+        <span class="tag">{network.length} network sites</span>
+        <span class="tag">{services.length} services</span>
+      </div>
     </div>
   </header>
+
+  <section class="section">
+    <div class="container">
+      <div class="split">
+        <div class="stack">
+          <p class="label">How the site is organised</p>
+          <h2 class="display-section">Five hubs, one rule.</h2>
+          <p class="muted">
+            Every page belongs to exactly one hub, and every hub links back to the home page. There
+            are no orphan pages: if a URL is not in this list, it either does not exist or it is a
+            draft that is not published.
+          </p>
+        </div>
+        <ul role="list" class="list-rows">
+          {
+            HUBS.map((hub) => (
+              <li class="list-row list-row--single">
+                <span class="list-row__title">
+                  <a
+                    href={hub.href}
+                    target={/^https?:\/\//.test(hub.href) ? '_blank' : undefined}
+                    rel={/^https?:\/\//.test(hub.href) ? 'noopener' : undefined}
+                  >
+                    {hub.label}
+                  </a>
+                </span>
+                <span class="body-small muted">{hub.description}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
 
   <section class="section">
     <div class="container">
@@ -95,6 +148,50 @@ const groups = [
           </div>
         ))
       }
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div class="stack">
+        <p class="label">Machine-readable</p>
+        <h2 class="display-section">The files crawlers read.</h2>
+        <p class="muted">
+          The sitemap is generated at build time from the same content collections that render the
+          pages, so a published page appears in it without a manual edit. Draft content never enters
+          the build, which is why the sitemap and this page always agree.
+        </p>
+        <p class="muted">
+          Pages that are intentionally excluded carry a <code>noindex</code> directive instead: the
+          submission confirmation, the internal style guide and the closed guest-post pages.
+        </p>
+      </div>
+      <ul role="list" class="list-rows">
+        {
+          resources.map((resource) => (
+            <li class="list-row list-row--single">
+              <span class="list-row__title">
+                <a href={resource.href}>{resource.label}</a>
+              </span>
+              <span class="body-small muted">{resource.note}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container band__inner">
+      <div class="band__text">
+        <p class="label">Missing something</p>
+        <h2 class="display-section">A link that should be here is not.</h2>
+        <p class="muted">
+          If a page 404s from somewhere on the site, send the URL and where you found it. Broken
+          internal links are a bug, not a preference.
+        </p>
+      </div>
+      <a class="btn btn-secondary" href="/contact/">Report a link<Icon name="arrow-right" size={15} /></a>
     </div>
   </section>
 </BaseLayout>

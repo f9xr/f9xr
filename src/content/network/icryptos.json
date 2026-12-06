@@ -10,12 +10,41 @@
     "Designing a data table that works on a phone",
     "When a dashboard needs a source date"
   ],
-  "sections": ["Programme tables", "Rate history", "Status"],
+  "sections": [
+    "Programme tables",
+    "Rate history",
+    "Status"
+  ],
   "parent": "ttearncrypto",
   "type": "dashboard",
   "order": 8,
   "capturedOn": "2026-11-26",
   "alt": "iCryptos dashboard with programme tables and rate columns.",
   "screenshotDesktop": "icryptos-desktop.png",
-  "screenshotMobile": "icryptos-mobile.png"
+  "screenshotMobile": "icryptos-mobile.png",
+  "overview": [
+    "iCryptos is the data desk inside TTEarnCrypto. Programmes are normalised into the same columns so a comparison takes one screen instead of ten tabs, and every table carries the date its numbers came from.",
+    "The dashboards are built for reading on a phone in portrait: sticky headers, a single scroll axis and numbers that stay legible without zoom. Where a rate changes often, the history is shown rather than the latest snapshot alone."
+  ],
+  "coverage": [
+    "Programme comparison tables",
+    "Rate history",
+    "Payout thresholds",
+    "Status changes",
+    "Source dates",
+    "Mobile data tables"
+  ],
+  "pitch": {
+    "angle": "Write about the method, not the numbers. How to normalise a rate, how to date a table, or how to lay out a comparison on a phone are the pieces this desk needs.",
+    "topics": [
+      "Normalising earning rates for comparison",
+      "Designing a data table for a phone",
+      "When a dashboard needs a source date"
+    ],
+    "notFor": [
+      "Screenshots of another dashboard",
+      "Unsourced rate claims",
+      "Price charts without context"
+    ]
+  }
 }

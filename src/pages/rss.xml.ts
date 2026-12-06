@@ -6,7 +6,7 @@ import { SITE } from '@/config/site';
 export const GET: APIRoute = async (context) => {
   const projects = await getProjects();
   return rss({
-    title: `${SITE.name} — projects and updates`,
+    title: `${SITE.name} · projects and updates`,
     description: SITE.description,
     site: context.site ?? SITE.url,
     items: projects.map((project) => ({

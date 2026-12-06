@@ -10,11 +10,40 @@
     "Reading a payout schedule correctly",
     "Risk questions to ask before joining a programme"
   ],
-  "sections": ["Guides", "News", "Dashboards"],
+  "sections": [
+    "Guides",
+    "News",
+    "Dashboards"
+  ],
   "type": "website",
   "order": 6,
   "capturedOn": "2026-11-26",
   "alt": "TTEarnCrypto home page with a lead guide and links to its news and dashboard sections.",
   "screenshotDesktop": "ttearncrypto-desktop.png",
-  "screenshotMobile": "ttearncrypto-mobile.png"
+  "screenshotMobile": "ttearncrypto-mobile.png",
+  "overview": [
+    "TTEarnCrypto is the parent publication for the crypto coverage on the network. It hosts the news desk in The Desi Sikka and the comparison dashboards in iCryptos, and it publishes the guides both of them depend on.",
+    "The editorial position is deliberately unfashionable: rates, payout schedules and programme status get normalised and sourced, and price predictions are left out. Anyone comparing programmes should be able to check our numbers against the original terms."
+  ],
+  "coverage": [
+    "Earning programme guides",
+    "Payout schedules and thresholds",
+    "Risk questions before joining",
+    "News briefs and explainers",
+    "Comparison dashboards",
+    "Source dates and corrections"
+  ],
+  "pitch": {
+    "angle": "Practical, sourced pieces work: how a payout schedule is actually read, what an unlock announcement changes, or a comparison method someone else can repeat.",
+    "topics": [
+      "Reading a payout schedule correctly",
+      "Comparing earning rates without hype",
+      "Risk questions to ask before joining a programme"
+    ],
+    "notFor": [
+      "Price predictions and trading signals",
+      "Referral farming posts",
+      "Investment advice or guaranteed returns"
+    ]
+  }
 }

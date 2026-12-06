@@ -7,7 +7,7 @@ import Breadcrumbs from '@/components/Breadcrumbs.astro';
 import Icon from '@/components/Icon.astro';
 import { getProjects, getNetworkSiteByUrl, screenshot, typeLabel, statusLabel } from '@/lib/content';
 import { getServiceBySlug } from '@/lib/content';
-import { projectJsonLd } from '@/lib/seo';
+import { projectJsonLd, fitDescription, pickTitle } from '@/lib/seo';
 
 export const getStaticPaths = (async () => {
   const projects = await getProjects();
@@ -40,10 +40,21 @@ const jsonLd = [
     techStack: project.data.techStack,
   }),
 ];
+
+const metaTitle = pickTitle([
+  `${project.data.title} · ${typeLabel(project.data.type)} case study with screenshots · F9XR Team`,
+  `${project.data.title} · ${typeLabel(project.data.type)} case study · F9XR Team`,
+  `${project.data.title} · case study · F9XR Team`,
+  `${project.data.title} · F9XR Team`,
+]);
+const metaDescription = fitDescription(project.data.summary, [
+  'The case study covers the problem, the build, the stack and the outcome.',
+  'Live link and screenshots included.',
+]);
 ---
 <BaseLayout
-  title={`${project.data.title} — ${typeLabel(project.data.type)} case study — F9XR Team`}
-  description={project.data.summary}
+  title={metaTitle}
+  description={metaDescription}
   image={`/og/projects-${project.id}.png`}
   jsonLd={jsonLd}
 >

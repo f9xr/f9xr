@@ -10,11 +10,41 @@
     "Prompt patterns for structured research summaries",
     "Choosing between a prompt, a skill and an MCP server"
   ],
-  "sections": ["Prompts", "Skills", "MCP servers", "Workflows"],
+  "sections": [
+    "Prompts",
+    "Skills",
+    "MCP servers",
+    "Workflows"
+  ],
   "type": "website",
   "order": 3,
   "capturedOn": "2026-11-26",
   "alt": "YoPrompts catalogue with prompt cards and a category search field.",
   "screenshotDesktop": "yoprompts-desktop.png",
-  "screenshotMobile": "yoprompts-mobile.png"
+  "screenshotMobile": "yoprompts-mobile.png",
+  "overview": [
+    "YoPrompts keeps a structured catalogue of prompts, agent skills and MCP servers. Each entry exists so another person can reuse it: purpose, inputs, output format and failure modes are written down instead of left in a screenshot.",
+    "The catalogue is deliberately boring about hype. A prompt is only listed when it produces a repeatable result, and skills are described so a coding agent can load them without a human guessing what they mean."
+  ],
+  "coverage": [
+    "Prompt patterns for research and writing",
+    "Agent skills with explicit inputs and outputs",
+    "MCP servers and the tools they expose",
+    "Workflows that chain more than one step",
+    "Evaluating output quality",
+    "Versioning and maintaining a prompt"
+  ],
+  "pitch": {
+    "angle": "Write the entry you wish you had found. A prompt with a clear input, a known failure mode and one example of real output beats a list of fifty one-liners.",
+    "topics": [
+      "A reusable prompt with a test case",
+      "A skill definition another agent can run",
+      "How to evaluate a prompt output"
+    ],
+    "notFor": [
+      "Prompt dumps without context",
+      "Claims about a model without a version",
+      "Security advice about tools the author has not run"
+    ]
+  }
 }

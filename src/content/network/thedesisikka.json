@@ -10,12 +10,41 @@
     "How to read a token unlock announcement",
     "A checklist for verifying a crypto news claim"
   ],
-  "sections": ["Briefs", "Explainers", "Regulation"],
+  "sections": [
+    "Briefs",
+    "Explainers",
+    "Regulation"
+  ],
   "parent": "ttearncrypto",
   "type": "website",
   "order": 7,
   "capturedOn": "2026-11-26",
   "alt": "The Desi Sikka news index with dated crypto briefs.",
   "screenshotDesktop": "desi-sikka-desktop.png",
-  "screenshotMobile": "desi-sikka-mobile.png"
+  "screenshotMobile": "desi-sikka-mobile.png",
+  "overview": [
+    "The Desi Sikka is the news desk of TTEarnCrypto. Briefs are short by design: what changed, who it affects and what to verify next, with a source for each claim.",
+    "Nothing here is a recommendation. A story that cannot be traced to a primary source is either held or labelled clearly as unconfirmed, and corrections are dated rather than deleted."
+  ],
+  "coverage": [
+    "Exchange and policy changes",
+    "Token unlocks and schedules",
+    "Regulation briefs",
+    "Explaining a claim",
+    "Verification checklists",
+    "Corrections"
+  ],
+  "pitch": {
+    "angle": "Pitches that arrive with a primary source move first. Point to the filing, the post or the announcement and explain who it affects, and the brief can be written this week.",
+    "topics": [
+      "A policy change and who it affects",
+      "How to verify a crypto claim",
+      "An explainer with a primary source"
+    ],
+    "notFor": [
+      "Price commentary",
+      "Unverified rumours",
+      "Press releases dressed as news"
+    ]
+  }
 }

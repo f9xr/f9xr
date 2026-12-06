@@ -6,11 +6,26 @@
   "description": "A portable skill that audits source and built HTML, then writes a prioritised report with evidence and fixes.",
   "acceptsGuestPosts": false,
   "sampleTitles": [],
-  "sections": ["Skill", "Audit report"],
+  "sections": [
+    "Skill",
+    "Audit report"
+  ],
   "type": "skill",
   "order": 11,
   "capturedOn": "2026-11-26",
   "alt": "SEO CodeBase Auditor skill documentation with audit categories.",
   "screenshotDesktop": "seo-codebase-auditor-desktop.png",
-  "screenshotMobile": "seo-codebase-auditor-mobile.png"
+  "screenshotMobile": "seo-codebase-auditor-mobile.png",
+  "overview": [
+    "The SEO CodeBase Auditor is a portable skill for AI coding agents. It reads a repository and its built HTML, then writes a prioritised report with evidence and a specific fix for every finding.",
+    "It exists because most SEO checks happen in a browser, far from the source that caused the problem. Running the audit inside the repository means the fix lands in the same commit as the finding."
+  ],
+  "coverage": [
+    "Crawlable structure in built HTML",
+    "Metadata and canonical checks",
+    "Internal link and sitemap coverage",
+    "Prioritised findings with evidence",
+    "Skill packaging for agents",
+    "Repeatable audit runs"
+  ]
 }

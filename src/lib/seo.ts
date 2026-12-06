@@ -20,9 +20,43 @@ export function ogImageUrl(pathname: string): string {
 }
 
 export function pageTitle(title?: string): string {
-  if (!title) return `${SITE.name} — Digital services, publishing and builds`;
+  if (!title) return `${SITE.name} · Digital services, publishing and builds`;
   if (title.includes(SITE.name)) return title;
-  return `${title} — ${SITE.name}`;
+  return `${title} · ${SITE.name}`;
+}
+
+/**
+ * Pick the first candidate that lands inside the 50-60 character window search
+ * results tend to show, then the longest that still fits, then the shortest.
+ */
+export function pickTitle(candidates: string[]): string {
+  const effective = candidates.map((title) => ({
+    title,
+    length: title.length + (title.includes(SITE.name) ? 0 : ` · ${SITE.name}`.length),
+  }));
+  const inRange = effective.find((item) => item.length >= 50 && item.length <= 60);
+  if (inRange) return inRange.title;
+  const fitted = effective.filter((item) => item.length <= 62).sort((a, b) => b.length - a.length);
+  if (fitted.length) return fitted[0].title;
+  return [...effective].sort((a, b) => a.length - b.length)[0].title;
+}
+
+/**
+ * Pad a meta description up to the 140-160 character window with page-specific
+ * sentences, then trim on a word boundary when it runs long.
+ */
+export function fitDescription(text: string, pads: string[] = [], min = 140, max = 158): string {
+  let out = text.replace(/\s+/g, ' ').trim();
+  for (const pad of pads) {
+    if (out.length >= min) break;
+    out = `${out} ${pad}`.trim();
+  }
+  if (out.length > max) {
+    const cut = out.slice(0, max);
+    const stop = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf(' '));
+    out = cut.slice(0, stop > min - 20 ? stop : max).trim();
+  }
+  return out;
 }
 
 type Breadcrumb = { name: string; path: string };

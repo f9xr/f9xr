@@ -1,4 +1,4 @@
-# gpc.txt — Global Privacy Control statement
+# gpc.txt · Global Privacy Control statement
 # https://f9xr.is-cool.dev/gpc.txt
 # Machine-readable version: https://f9xr.is-cool.dev/.well-known/gpc.json
 
