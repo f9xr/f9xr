@@ -1,5 +1,7 @@
 /* F9XR Team client behaviour. Re-initialised on astro:page-load, cleaned on astro:before-swap. */
 
+import { navigate } from 'astro:transitions/client';
+
 type ConsentState = 'accepted' | 'denied' | null;
 
 const CONSENT_COOKIE = 'f9xr_consent';
@@ -1053,7 +1055,7 @@ document.addEventListener('keydown', (event) => {
     goArmed = 0;
     if (destination) {
       event.preventDefault();
-      window.location.assign(destination);
+      navigate(destination);
     }
   }
 });

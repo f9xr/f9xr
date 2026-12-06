@@ -4,7 +4,8 @@ import { Image } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumbs from '@/components/Breadcrumbs.astro';
 import NetworkCard from '@/components/NetworkCard.astro';
-import { getNetwork, getNetworkSite, screenshot } from '@/lib/content';
+import Icon from '@/components/Icon.astro';
+import { getNetwork, getNetworkSite, getProjectByUrl, screenshot } from '@/lib/content';
 import { absoluteUrl } from '@/config/site';
 
 export const getStaticPaths = (async () => {
@@ -23,6 +24,7 @@ const parent = site.data.parent ? await getNetworkSite(site.data.parent) : undef
 const children = all.filter((entry) => entry.data.parent === site.id);
 const prev = all[(index - 1 + total) % total];
 const next = all[(index + 1) % total];
+const project = await getProjectByUrl(site.data.url);
 const shot = screenshot(site.data.screenshotDesktop);
 const path = `/network/${site.id}/`;
 
@@ -175,6 +177,16 @@ const jsonLd = [
           </div>
         </dl>
       </div>
+      {
+        project ? (
+          <div class="detail-aside__row">
+            <p class="label">Build case study</p>
+            <a href={`/projects/${project.id}/`}>
+              {project.data.title}<Icon name="arrow-right" size={13} />
+            </a>
+          </div>
+        ) : null
+      }
       <div class="detail-actions">
         {
           site.data.acceptsGuestPosts ? (

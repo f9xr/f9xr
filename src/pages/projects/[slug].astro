@@ -5,7 +5,7 @@ import { render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumbs from '@/components/Breadcrumbs.astro';
 import Icon from '@/components/Icon.astro';
-import { getProjects, screenshot, typeLabel, statusLabel } from '@/lib/content';
+import { getProjects, getNetworkSiteByUrl, screenshot, typeLabel, statusLabel } from '@/lib/content';
 import { getServiceBySlug } from '@/lib/content';
 import { projectJsonLd } from '@/lib/seo';
 
@@ -25,6 +25,7 @@ const projects = await getProjects();
 const prev = projects[(index - 1 + total) % total];
 const next = projects[(index + 1) % total];
 const service = project.data.services[0] ? await getServiceBySlug(project.data.services[0]) : undefined;
+const networkSite = await getNetworkSiteByUrl(project.data.url);
 const desktop = screenshot(project.data.screenshotDesktop);
 const mobile = screenshot(project.data.screenshotMobile);
 const path = `/projects/${project.id}/`;
@@ -128,6 +129,16 @@ const jsonLd = [
             <p class="label">Related service</p>
             <a href={service.data.url} target="_blank" rel="noopener">
               {service.data.title}<Icon name="arrow-up-right" size={13} />
+            </a>
+          </div>
+        ) : null
+      }
+      {
+        networkSite ? (
+          <div class="detail-aside__row">
+            <p class="label">Also in the network</p>
+            <a href={`/network/${networkSite.id}/`}>
+              {networkSite.data.name}<Icon name="arrow-right" size={13} />
             </a>
           </div>
         ) : null

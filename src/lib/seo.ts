@@ -49,9 +49,9 @@ export function organizationJsonLd() {
     url: SITE.url,
     description: SITE.description,
     email: SITE.email,
-    telephone: SITE.phoneDisplay,
+    telephone: SITE.phoneHref,
     foundingDate: String(SITE.foundedYear),
-    sameAs: SITE.socials.map((social) => social.url),
+    sameAs: [SITE.agencyUrl, ...SITE.socials.map((social) => social.url)],
     logo: {
       '@type': 'ImageObject',
       url: absoluteUrl('/logo.png'),
@@ -62,7 +62,7 @@ export function organizationJsonLd() {
       {
         '@type': 'ContactPoint',
         email: SITE.email,
-        telephone: SITE.phoneDisplay,
+        telephone: SITE.phoneHref,
         contactType: 'customer support',
         availableLanguage: ['English'],
       },

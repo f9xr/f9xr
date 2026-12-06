@@ -19,13 +19,6 @@ export default defineConfig({
         !page.includes('/dev/') &&
         !page.includes('/thanks/') &&
         !closedGuestPostPages.some((closed) => page.includes(closed)),
-      changefreq: 'weekly',
-      priority: 0.7,
-      serialize(item) {
-        if (item.url === `${SITE.url}/`) item.priority = 1.0;
-        if (item.url.includes('/write-for-us/')) item.priority = 0.9;
-        return item;
-      },
     }),
   ],
   prefetch: {

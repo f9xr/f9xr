@@ -44,6 +44,7 @@ const readConfig = () => {
     phoneDisplay: pick('phoneDisplay'),
     phoneHref: pick('phoneHref'),
     url: pick('url'),
+    agencyUrl: pick('agencyUrl'),
     socialUrls,
   };
 };
@@ -232,11 +233,11 @@ const checkPage = (page) => {
       if (node['@type'] === 'Organization') {
         if (node.name !== config.name) fail(where, 'JSON-LD Organization name differs from config.');
         if (node.email !== config.email) fail(where, 'JSON-LD Organization email differs from config.');
-        if (node.telephone !== config.phoneDisplay) {
+        if (node.telephone !== config.phoneHref && node.telephone !== config.phoneDisplay) {
           fail(where, 'JSON-LD Organization telephone differs from config.');
         }
         for (const url of node.sameAs || []) {
-          if (!config.socialUrls.includes(url)) {
+          if (url !== config.agencyUrl && !config.socialUrls.includes(url)) {
             fail(where, `JSON-LD sameAs is not in the config: ${url}`);
           }
         }

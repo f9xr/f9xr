@@ -1,9 +1,9 @@
 ---
 import { SITE, LEGAL_LINKS, mailtoLink } from '@/config/site';
-import { getNetwork } from '@/lib/content';
+import { getNetwork, getServices } from '@/lib/content';
 import Icon from '@/components/Icon.astro';
 
-const network = await getNetwork();
+const [network, services] = await Promise.all([getNetwork(), getServices()]);
 const year = new Date().getFullYear();
 const marquee = ['Build', 'Invest', 'Publish', 'Market', 'Repeat'];
 ---
@@ -109,11 +109,16 @@ const marquee = ['Build', 'Invest', 'Publish', 'Market', 'Repeat'];
       <nav class="footer-col" aria-labelledby="footer-services">
         <h2 class="label footer-heading" id="footer-services">Services</h2>
         <ul role="list" class="footer-links">
-          <li><a href={`${SITE.agencyUrl}/pages/services.html`} target="_blank" rel="noopener">All services<Icon name="arrow-up-right" size={12} /></a></li>
-          <li><a href={`${SITE.agencyUrl}/services/ai-visibility-optimization.html`} target="_blank" rel="noopener">SEO &amp; AI visibility<Icon name="arrow-up-right" size={12} /></a></li>
-          <li><a href={`${SITE.agencyUrl}/services/google-business-optimization.html`} target="_blank" rel="noopener">Google Business<Icon name="arrow-up-right" size={12} /></a></li>
-          <li><a href={`${SITE.agencyUrl}/services/telegram-bot-development.html`} target="_blank" rel="noopener">Bot development<Icon name="arrow-up-right" size={12} /></a></li>
-          <li><a href={`${SITE.agencyUrl}/services/data-management.html`} target="_blank" rel="noopener">Data &amp; rentals<Icon name="arrow-up-right" size={12} /></a></li>
+          {
+            services.map((service) => (
+              <li>
+                <a href={service.data.url} target="_blank" rel="noopener">
+                  {service.data.title}
+                  <Icon name="arrow-up-right" size={12} />
+                </a>
+              </li>
+            ))
+          }
         </ul>
       </nav>
 

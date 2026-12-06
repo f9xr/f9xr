@@ -60,6 +60,20 @@ export async function getNetworkSite(id: string) {
   return all.find((site) => site.id === id);
 }
 
+const normalizeUrl = (url: string) => url.replace(/\/+$/, '');
+
+export async function getProjectByUrl(url: string) {
+  const all = await getProjects();
+  const target = normalizeUrl(url);
+  return all.find((project) => normalizeUrl(project.data.url) === target);
+}
+
+export async function getNetworkSiteByUrl(url: string) {
+  const all = await getNetwork();
+  const target = normalizeUrl(url);
+  return all.find((site) => normalizeUrl(site.data.url) === target);
+}
+
 export async function getGuestPostSites() {
   const all = await getNetwork();
   return all.filter((site) => site.data.acceptsGuestPosts);
