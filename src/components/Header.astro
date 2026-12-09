@@ -5,11 +5,16 @@ import Icon from '@/components/Icon.astro';
 
 const [services, network] = await Promise.all([getServices(), getNetwork()]);
 const path = Astro.url.pathname;
+// Section links stay active on their child pages, so the prefix rule is the
+// single source of truth. src/scripts/site.ts must apply the same rule after
+// hydration because this header persists across ClientRouter navigations.
 const isActive = (href: string) =>
   href === '/' ? path === '/' : path === href || path.startsWith(href);
+const sectionActive = (section: string) => path.startsWith(section);
 
-const serviceCard = services.slice(0, 6);
-const networkCard = network.slice(0, 6);
+// Never truncate: the eyebrow count and the list must describe the same thing.
+const serviceCard = services;
+const networkCard = network;
 
 const primary = [
   { label: 'About', href: '/about/' },
@@ -47,7 +52,7 @@ const primary = [
             <div class="nav-card" style="--card-accent: #0055ff">
               <p class="label nav-card__eyebrow">The build, search and operations</p>
               <p class="nav-card__lede">
-                Six services, hosted on our main agency site. Pick the piece you need.
+                {services.length} services, hosted on our main agency site. Pick the piece you need.
               </p>
               <a
                 class="nav-dropdown__all"
@@ -85,7 +90,7 @@ const primary = [
         <li class="nav-item nav-item--menu" data-dropdown>
           <button
             type="button"
-            class="nav-link nav-trigger"
+            class:list={['nav-link', 'nav-trigger', { 'is-active': sectionActive('/network/') }]}
             aria-expanded="false"
             aria-controls="menu-network"
             data-dropdown-trigger
@@ -95,7 +100,7 @@ const primary = [
           </button>
           <div class="nav-dropdown nav-dropdown--card nav-dropdown--wide" id="menu-network" data-dropdown-panel hidden>
             <div class="nav-card" style="--card-accent: #7c5cff">
-              <p class="label nav-card__eyebrow">Eleven owned sites</p>
+              <p class="label nav-card__eyebrow">{network.length} owned sites</p>
               <p class="nav-card__lede">
                 Real audiences across marketing, development, AI, games, tools and crypto.
               </p>
@@ -119,7 +124,7 @@ const primary = [
         <li class="nav-item nav-item--menu" data-dropdown>
           <button
             type="button"
-            class="nav-link nav-trigger"
+            class:list={['nav-link', 'nav-trigger', { 'is-active': sectionActive('/write-for-us/') }]}
             aria-expanded="false"
             aria-controls="menu-write"
             data-dropdown-trigger

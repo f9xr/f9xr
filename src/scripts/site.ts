@@ -130,11 +130,19 @@ function initDropdowns(): void {
   });
 }
 
+/**
+ * Mirrors the isActive rule in Header.astro exactly. The header persists across
+ * ClientRouter navigations, so this runs on every page load and must not
+ * disagree with the server-rendered state (a prefix rule, not an exact match).
+ */
+const navIsActive = (href: string, path: string): boolean =>
+  href === '/' ? path === '/' : path === href || path.startsWith(href);
+
 function updateActiveNav(): void {
   const path = window.location.pathname;
   $all<HTMLAnchorElement>('.primary-nav a.nav-link').forEach((link) => {
     const href = link.getAttribute('href') ?? '';
-    const active = href === '/' ? path === '/' : path === href;
+    const active = navIsActive(href, path);
     link.classList.toggle('is-active', active);
     if (active) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
@@ -146,7 +154,8 @@ function updateActiveNav(): void {
   });
   $all<HTMLAnchorElement>('.mobile-menu a').forEach((link) => {
     const href = link.getAttribute('href') ?? '';
-    const active = href === '/' ? path === '/' : path === href;
+    const active = navIsActive(href, path);
+    link.classList.toggle('is-active', active);
     if (active) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   });

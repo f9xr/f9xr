@@ -1,12 +1,13 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Icon from '@/components/Icon.astro';
-import { getProjects } from '@/lib/content';
+import { getNetwork, getProjects } from '@/lib/content';
 
 const projects = (await getProjects()).slice(0, 3);
+const network = await getNetwork();
 const routes = [
   { label: 'Projects', href: '/projects/', note: 'Screenshots and write-ups' },
-  { label: 'Network', href: '/network/', note: 'Eleven owned sites' },
+  { label: 'Network', href: '/network/', note: `${network.length} owned sites` },
   { label: 'Write for Us', href: '/write-for-us/', note: 'Guest-post standards' },
   { label: 'Contact', href: '/contact/', note: 'Talk to the team' },
 ];

@@ -1,4 +1,5 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 
 const projects = defineCollection({
@@ -8,8 +9,8 @@ const projects = defineCollection({
     summary: z.string(),
     type: z.enum(['website', 'tool', 'game', 'dashboard', 'skill']),
     status: z.enum(['live', 'beta', 'archived']),
-    url: z.string().url(),
-    repoUrl: z.string().url().optional(),
+    url: z.url(),
+    repoUrl: z.url().optional(),
     techStack: z.array(z.string()).default([]),
     services: z.array(z.string()).default([]),
     featured: z.boolean().default(false),
@@ -25,7 +26,7 @@ const network = defineCollection({
   loader: glob({ pattern: '*.json', base: 'src/content/network' }),
   schema: z.object({
     name: z.string(),
-    url: z.string().url(),
+    url: z.url(),
     topic: z.string(),
     audience: z.string(),
     description: z.string(),
@@ -56,7 +57,7 @@ const services = defineCollection({
   schema: z.object({
     title: z.string(),
     summary: z.string(),
-    url: z.string().url(),
+    url: z.url(),
     icon: z.string().default('sparkles'),
     problem: z.string(),
     includes: z.array(z.string()),
