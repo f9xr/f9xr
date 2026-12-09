@@ -12,7 +12,9 @@
     "check": "astro check",
     "audit:seo": "node scripts/audit-seo.mjs",
     "audit:links": "node scripts/audit-links.mjs",
-    "audit": "npm run audit:seo && npm run audit:links",
+    "audit:scripts": "node scripts/audit-script-tags.mjs",
+    "verify:scripts": "node scripts/verify-script-pairing.mjs reports/browser-scripts.json",
+    "audit": "npm run audit:seo && npm run audit:links && npm run audit:scripts",
     "screenshots": "node scripts/screenshots.mjs",
     "screenshots:placeholders": "node scripts/placeholders.mjs"
   },
