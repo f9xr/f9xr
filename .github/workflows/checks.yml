@@ -17,6 +17,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Install Chromium for the accessibility audit
+        run: npx playwright install --with-deps chromium
       - name: Formatting
         run: npm run format:check
       - name: Lint
