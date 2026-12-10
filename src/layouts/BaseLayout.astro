@@ -23,6 +23,7 @@ interface Props {
 
 const props = Astro.props;
 ---
+
 <!doctype html>
 <html lang="en" data-theme="dark">
   <head>
@@ -44,11 +45,18 @@ const props = Astro.props;
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="author" href="/humans.txt" />
-    <link rel="alternate" type="application/rss+xml" title="F9XR Team · projects and updates" href="/rss.xml" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="F9XR Team · projects and updates"
+      href="/rss.xml"
+    />
     <Analytics />
   </head>
   <body class={props.bodyClass}>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
     <Header />
     <main id="main" class="site-main" tabindex="-1">
       <slot />

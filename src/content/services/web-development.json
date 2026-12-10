@@ -33,11 +33,6 @@
       "a": "Usually. We start with a short audit of the build, hosting and content model, then quote the migration or improvement work separately."
     }
   ],
-  "relatedProjects": [
-    "yoprompts",
-    "troolify",
-    "boredpup",
-    "ttearncrypto"
-  ],
+  "relatedProjects": ["yoprompts", "troolify", "boredpup", "ttearncrypto"],
   "order": 1
 }

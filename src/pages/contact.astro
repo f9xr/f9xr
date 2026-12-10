@@ -54,12 +54,18 @@ const faqs = [
 
 const jsonLd = [faqJsonLd(faqs)];
 ---
+
 <BaseLayout
   title="Contact F9XR Team · projects, guest posts and partnerships"
   description="Email, phone and a contact form for projects, guest posts, partnerships and support at F9XR Team. What to include, what happens next and how fast we reply."
   jsonLd={jsonLd}
 >
-  <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact/' }]} />
+  <Breadcrumbs
+    items={[
+      { name: 'Home', path: '/' },
+      { name: 'Contact', path: '/contact/' },
+    ]}
+  />
 
   <header class="page-intro">
     <div class="container page-intro__inner">
@@ -98,7 +104,9 @@ const jsonLd = [faqJsonLd(faqs)];
             </li>
             <li class="list-row list-row--single">
               <span class="list-row__title">
-                <a href={SITE.agencyUrl} rel="noopener">f9xr.org<span aria-hidden="true"> ↗</span></a>
+                <a href={SITE.agencyUrl} rel="noopener">
+                  f9xr.org<span aria-hidden="true"> ↗</span>
+                </a>
               </span>
             </li>
           </ul>
@@ -106,15 +114,13 @@ const jsonLd = [faqJsonLd(faqs)];
         <div>
           <p class="label">Social</p>
           <ul role="list" class="footer-socials">
-            {
-              SITE.socials.map((social) => (
-                <li>
-                  <a href={social.url} rel="noopener" aria-label={`${SITE.name} on ${social.label}`}>
-                    {social.label}
-                  </a>
-                </li>
-              ))
-            }
+            {SITE.socials.map((social) => (
+              <li>
+                <a href={social.url} rel="noopener" aria-label={`${SITE.name} on ${social.label}`}>
+                  {social.label}
+                </a>
+              </li>
+            ))}
           </ul>
         </div>
         <p class="form-note">
@@ -137,16 +143,14 @@ const jsonLd = [faqJsonLd(faqs)];
         </div>
       </div>
       <ol class="process-list">
-        {
-          steps.map((step) => (
-            <li>
-              <div>
-                <h3 class="list-row__title">{step.title}</h3>
-                <p class="body-small muted mt-4">{step.body}</p>
-              </div>
-            </li>
-          ))
-        }
+        {steps.map((step) => (
+          <li>
+            <div>
+              <h3 class="list-row__title">{step.title}</h3>
+              <p class="body-small muted mt-4">{step.body}</p>
+            </div>
+          </li>
+        ))}
       </ol>
     </div>
   </section>
@@ -161,28 +165,36 @@ const jsonLd = [faqJsonLd(faqs)];
           fix or a six-month rebuild.
         </p>
         <ul role="list" class="checklist">
-          {include.map((item) => <li>{item}</li>)}
+          {include.map((item) => (
+            <li>{item}</li>
+          ))}
         </ul>
       </div>
       <div class="stack">
         <p class="label">Where to go instead</p>
         <div class="card">
-          <h3 class="card__title"><a href="/write-for-us/submit/">Pitch a guest post</a></h3>
+          <h3 class="card__title">
+            <a href="/write-for-us/submit/">Pitch a guest post</a>
+          </h3>
           <p class="body-small muted">
-            One article, one link, an editorial review. Read the guidelines first, then pick the site
-            that matches your audience.
+            One article, one link, an editorial review. Read the guidelines first, then pick the
+            site that matches your audience.
           </p>
           <span class="btn-link card__link" aria-hidden="true">
-            Submission form<Icon name="arrow-right" size={14} />
+            Submission form
+            <Icon name="arrow-right" size={14} />
           </span>
         </div>
         <div class="card">
-          <h3 class="card__title"><a href="/contribute/">Suggest an improvement</a></h3>
+          <h3 class="card__title">
+            <a href="/contribute/">Suggest an improvement</a>
+          </h3>
           <p class="body-small muted">
             A service idea, a tool request or a bug. Accepted contributions are credited by name.
           </p>
           <span class="btn-link card__link" aria-hidden="true">
-            Contribute<Icon name="arrow-right" size={14} />
+            Contribute
+            <Icon name="arrow-right" size={14} />
           </span>
         </div>
       </div>
@@ -198,14 +210,12 @@ const jsonLd = [faqJsonLd(faqs)];
         </div>
       </div>
       <div class="faq">
-        {
-          faqs.map((faq, index) => (
-            <details open={index === 0}>
-              <summary>{faq.q}</summary>
-              <div class="faq__answer">{faq.a}</div>
-            </details>
-          ))
-        }
+        {faqs.map((faq, index) => (
+          <details open={index === 0}>
+            <summary>{faq.q}</summary>
+            <div class="faq__answer">{faq.a}</div>
+          </details>
+        ))}
       </div>
     </div>
   </section>

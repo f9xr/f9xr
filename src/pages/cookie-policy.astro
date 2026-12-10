@@ -3,11 +3,17 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumbs from '@/components/Breadcrumbs.astro';
 import { SITE } from '@/config/site';
 ---
+
 <BaseLayout
   title="Cookie Policy · what this site stores and why"
   description="Which cookies this site uses, why analytics waits for consent, how the choice is stored and how to change or block it in your browser settings."
 >
-  <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Cookie Policy', path: '/cookie-policy/' }]} />
+  <Breadcrumbs
+    items={[
+      { name: 'Home', path: '/' },
+      { name: 'Cookie Policy', path: '/cookie-policy/' },
+    ]}
+  />
 
   <header class="page-intro">
     <div class="container page-intro__inner">
@@ -48,10 +54,10 @@ import { SITE } from '@/config/site';
 
       <h2>What a cookie is</h2>
       <p>
-        A cookie is a small file a site asks your browser to store. This site also uses local storage,
-        which works the same way from your point of view: a value saved on your device that the page
-        can read on the next visit. Neither is a program, and neither can read anything else on your
-        device.
+        A cookie is a small file a site asks your browser to store. This site also uses local
+        storage, which works the same way from your point of view: a value saved on your device that
+        the page can read on the next visit. Neither is a program, and neither can read anything
+        else on your device.
       </p>
 
       <h2>What we do not use</h2>
@@ -64,9 +70,9 @@ import { SITE } from '@/config/site';
 
       <h2>How long the choice lasts</h2>
       <p>
-        The consent value stays in local storage until you clear it or switch browsers. Clearing site
-        data removes it, and the notice appears again on the next visit. Analytics cookies follow the
-        retention settings in Google Analytics, not this site.
+        The consent value stays in local storage until you clear it or switch browsers. Clearing
+        site data removes it, and the notice appears again on the next visit. Analytics cookies
+        follow the retention settings in Google Analytics, not this site.
       </p>
 
       <h2>Blocking cookies in your browser</h2>
@@ -78,8 +84,8 @@ import { SITE } from '@/config/site';
 
       <h2>Third parties</h2>
       <p>
-        Google Analytics is provided by Google. See Google's own privacy and cookie documentation for
-        how it stores and processes data. Form processing is covered in the
+        Google Analytics is provided by Google. See Google's own privacy and cookie documentation
+        for how it stores and processes data. Form processing is covered in the
         <a href="/privacy/">Privacy Policy</a>.
       </p>
 

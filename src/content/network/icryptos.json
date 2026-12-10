@@ -10,11 +10,7 @@
     "Designing a data table that works on a phone",
     "When a dashboard needs a source date"
   ],
-  "sections": [
-    "Programme tables",
-    "Rate history",
-    "Status"
-  ],
+  "sections": ["Programme tables", "Rate history", "Status"],
   "parent": "ttearncrypto",
   "type": "dashboard",
   "order": 8,

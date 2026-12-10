@@ -6,10 +6,7 @@
   "description": "A portable skill that audits source and built HTML, then writes a prioritised report with evidence and fixes.",
   "acceptsGuestPosts": false,
   "sampleTitles": [],
-  "sections": [
-    "Skill",
-    "Audit report"
-  ],
+  "sections": ["Skill", "Audit report"],
   "type": "skill",
   "order": 11,
   "capturedOn": "2026-11-26",

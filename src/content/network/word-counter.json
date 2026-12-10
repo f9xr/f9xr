@@ -6,9 +6,7 @@
   "description": "A single-purpose counter with reading time and paragraph stats. Text stays in the browser.",
   "acceptsGuestPosts": false,
   "sampleTitles": [],
-  "sections": [
-    "Counter"
-  ],
+  "sections": ["Counter"],
   "type": "tool",
   "order": 10,
   "capturedOn": "2026-11-26",

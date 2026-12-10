@@ -6,9 +6,7 @@
   "description": "A browser tool that turns a target URL into an ordered list of submission and directory links. No account and no server-side processing.",
   "acceptsGuestPosts": false,
   "sampleTitles": [],
-  "sections": [
-    "Generator"
-  ],
+  "sections": ["Generator"],
   "type": "tool",
   "order": 9,
   "capturedOn": "2026-11-26",

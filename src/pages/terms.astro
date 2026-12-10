@@ -3,11 +3,17 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumbs from '@/components/Breadcrumbs.astro';
 import { SITE } from '@/config/site';
 ---
+
 <BaseLayout
   title="Terms of Use · rules for using the F9XR Team site"
   description="The rules for using the F9XR Team site: acceptable use, content ownership, guest-post submissions, external links, liability and governing law."
 >
-  <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Terms', path: '/terms/' }]} />
+  <Breadcrumbs
+    items={[
+      { name: 'Home', path: '/' },
+      { name: 'Terms', path: '/terms/' },
+    ]}
+  />
 
   <header class="page-intro">
     <div class="container page-intro__inner">
@@ -34,10 +40,10 @@ import { SITE } from '@/config/site';
 
       <h2>Guest posts and submissions</h2>
       <p>
-        Sending a pitch does not create a contract. We may accept, edit or reject a submission. Terms,
-        pricing and link attributes are agreed in writing before publication. Paid and exchange
-        content is labelled and may carry <code>rel="sponsored"</code>. We do not guarantee rankings,
-        traffic or indexing.
+        Sending a pitch does not create a contract. We may accept, edit or reject a submission.
+        Terms, pricing and link attributes are agreed in writing before publication. Paid and
+        exchange content is labelled and may carry <code>rel="sponsored"</code>. We do not guarantee
+        rankings, traffic or indexing.
       </p>
 
       <h2>External links</h2>
@@ -60,10 +66,10 @@ import { SITE } from '@/config/site';
 
       <h2>Acceptable use</h2>
       <p>
-        Use the site as a reader, a client or a contributor. Do not attempt to gain access to systems
-        you were not given, submit content you do not have the right to publish, or use the forms to
-        send unsolicited bulk messages. Automated requests are welcome when they respect reasonable
-        rate limits and identify themselves.
+        Use the site as a reader, a client or a contributor. Do not attempt to gain access to
+        systems you were not given, submit content you do not have the right to publish, or use the
+        forms to send unsolicited bulk messages. Automated requests are welcome when they respect
+        reasonable rate limits and identify themselves.
       </p>
 
       <h2>Pitches and submissions</h2>
@@ -77,8 +83,8 @@ import { SITE } from '@/config/site';
           including any images or quotes it contains.
         </li>
         <li>
-          <strong>Sending is not an agreement.</strong> We may accept, edit or decline a pitch, and no
-          fee is owed by either side unless a quote is agreed in writing.
+          <strong>Sending is not an agreement.</strong> We may accept, edit or decline a pitch, and
+          no fee is owed by either side unless a quote is agreed in writing.
         </li>
         <li>
           <strong>Published placements stay published.</strong> We do not remove a live article on

@@ -30,8 +30,10 @@
 }
 
 :root {
-  --font-sans: 'Geist Variable', Geist, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-sans:
+    'Geist Variable', Geist, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono:
+    'Geist Mono Variable', 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --text-display-hero: clamp(2rem, 1.35rem + 2.8vw, 3rem);
   --text-display-section: clamp(1.75rem, 1.35rem + 1.7vw, 2.5rem);

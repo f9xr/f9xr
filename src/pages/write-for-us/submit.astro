@@ -58,6 +58,7 @@ const faqs = [
 
 const jsonLd = [faqJsonLd(faqs)];
 ---
+
 <BaseLayout
   title="Submit a guest post pitch · F9XR network"
   description="Send a topic, target URL and outline for a guest post on the F9XR network. What happens after you send, review times and how labelling works."
@@ -76,8 +77,8 @@ const jsonLd = [faqJsonLd(faqs)];
       <p class="label">Submit</p>
       <h1 class="display-hero">Send the pitch. We reply with fit and terms.</h1>
       <p class="muted">
-        A title, a short outline and a target URL are enough to start. If you are not sure which site
-        fits, say so and we will suggest one.
+        A title, a short outline and a target URL are enough to start. If you are not sure which
+        site fits, say so and we will suggest one.
       </p>
       <div class="meta-row">
         <span class="tag tag--ink">Decision in 5 days</span>
@@ -95,10 +96,14 @@ const jsonLd = [faqJsonLd(faqs)];
       <aside class="stack">
         <p class="label">Before you send</p>
         <ul role="list" class="checklist">
-          <li>Read the <a href="/write-for-us/guidelines/">guidelines</a>.</li>
+          <li>
+            Read the <a href="/write-for-us/guidelines/">guidelines</a>.
+          </li>
           <li>Minimum 1,000 words, original and niche-relevant.</li>
           <li>One link per article, placed where it helps the reader.</li>
-          <li>Paid and exchange posts are labelled and may carry <code>rel="sponsored"</code>.</li>
+          <li>
+            Paid and exchange posts are labelled and may carry <code>rel="sponsored"</code>.
+          </li>
           <li>No rankings, traffic or indexing guarantees.</li>
         </ul>
         <p class="label">Prefer email?</p>
@@ -108,7 +113,8 @@ const jsonLd = [faqJsonLd(faqs)];
         </p>
         <p class="label">Pick by niche</p>
         <p class="body-small muted">
-          <a href="/write-for-us/pricing/">See pricing</a> or <a href="/network/">browse the network</a>.
+          <a href="/write-for-us/pricing/">See pricing</a> or{' '}
+          <a href="/network/">browse the network</a>.
         </p>
       </aside>
     </div>
@@ -127,16 +133,14 @@ const jsonLd = [faqJsonLd(faqs)];
         </div>
       </div>
       <ol class="process-list">
-        {
-          steps.map((step) => (
-            <li>
-              <div>
-                <h3 class="list-row__title">{step.title}</h3>
-                <p class="body-small muted mt-4">{step.body}</p>
-              </div>
-            </li>
-          ))
-        }
+        {steps.map((step) => (
+          <li>
+            <div>
+              <h3 class="list-row__title">{step.title}</h3>
+              <p class="body-small muted mt-4">{step.body}</p>
+            </div>
+          </li>
+        ))}
       </ol>
     </div>
   </section>
@@ -147,7 +151,9 @@ const jsonLd = [faqJsonLd(faqs)];
         <p class="label">A pitch that gets accepted</p>
         <h2 class="display-section">Five things the reviewer looks for.</h2>
         <ul role="list" class="checklist">
-          {strong.map((item) => <li>{item}</li>)}
+          {strong.map((item) => (
+            <li>{item}</li>
+          ))}
         </ul>
         <p class="form-note">
           If the pitch is a fit but the draft is not, you get a specific edit list rather than a
@@ -157,23 +163,29 @@ const jsonLd = [faqJsonLd(faqs)];
       <div class="stack">
         <p class="label">Before you send a draft</p>
         <div class="card">
-          <h3 class="card__title"><a href="/write-for-us/guidelines/">The guidelines</a></h3>
+          <h3 class="card__title">
+            <a href="/write-for-us/guidelines/">The guidelines</a>
+          </h3>
           <p class="body-small muted">
             Word count, structure, sourcing, link rules and the labels a placement can carry. Read
             this once and most of the questions below disappear.
           </p>
           <span class="btn-link card__link" aria-hidden="true">
-            Read the guidelines<Icon name="arrow-right" size={14} />
+            Read the guidelines
+            <Icon name="arrow-right" size={14} />
           </span>
         </div>
         <div class="card">
-          <h3 class="card__title"><a href="/network/">The network</a></h3>
+          <h3 class="card__title">
+            <a href="/network/">The network</a>
+          </h3>
           <p class="body-small muted">
             Eleven sites, each with a named audience. Pick the one whose readers would already care
             about your topic before you write a word.
           </p>
           <span class="btn-link card__link" aria-hidden="true">
-            Browse sites<Icon name="arrow-right" size={14} />
+            Browse sites
+            <Icon name="arrow-right" size={14} />
           </span>
         </div>
       </div>
@@ -189,14 +201,12 @@ const jsonLd = [faqJsonLd(faqs)];
         </div>
       </div>
       <div class="faq">
-        {
-          faqs.map((faq, index) => (
-            <details open={index === 0}>
-              <summary>{faq.q}</summary>
-              <div class="faq__answer">{faq.a}</div>
-            </details>
-          ))
-        }
+        {faqs.map((faq, index) => (
+          <details open={index === 0}>
+            <summary>{faq.q}</summary>
+            <div class="faq__answer">{faq.a}</div>
+          </details>
+        ))}
       </div>
     </div>
   </section>

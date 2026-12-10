@@ -16,11 +16,17 @@ const niches = [
   { value: 'crypto', label: 'Crypto' },
 ];
 ---
+
 <BaseLayout
   title="The F9XR Team publishing network · sites by niche"
   description="Eleven owned sites across marketing, development, AI, games, tools and crypto. Each has a named audience, an editorial standard and its own guest-post status."
 >
-  <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Network', path: '/network/' }]} />
+  <Breadcrumbs
+    items={[
+      { name: 'Home', path: '/' },
+      { name: 'Network', path: '/network/' },
+    ]}
+  />
 
   <header class="page-intro">
     <div class="container page-intro__inner">
@@ -37,9 +43,13 @@ const niches = [
   <section class="section">
     <div class="container">
       <div class="niche-select">
-        <label class="label" for="niche">Find your niche</label>
+        <label class="label" for="niche">
+          Find your niche
+        </label>
         <select id="niche" data-niche-select>
-          {niches.map((niche) => <option value={niche.value}>{niche.label}</option>)}
+          {niches.map((niche) => (
+            <option value={niche.value}>{niche.label}</option>
+          ))}
         </select>
         <p class="form-note" data-niche-result role="status" aria-live="polite">
           Showing all network sites.
@@ -53,29 +63,30 @@ const niches = [
       </p>
 
       <div class="network-tree mt-12">
-        {
-          tree.map((group) => (
-            <div class="network-group">
-              <div class="network-group__head">
-                <p class="label">{group.parent.data.topic}</p>
-                <a class="btn-link" href={`/network/${group.parent.id}/`}>
-                  {group.parent.data.name}<Icon name="arrow-right" size={14} />
-                </a>
-              </div>
-              <div class="grid grid--3">
-                <NetworkCard site={group.parent} />
-              </div>
-              {group.children.length ? (
-                <div class="network-group__children">
-                  <p class="label">Part of {group.parent.data.name}</p>
-                  <div class="grid grid--2">
-                    {group.children.map((child) => <NetworkCard site={child} />)}
-                  </div>
-                </div>
-              ) : null}
+        {tree.map((group) => (
+          <div class="network-group">
+            <div class="network-group__head">
+              <p class="label">{group.parent.data.topic}</p>
+              <a class="btn-link" href={`/network/${group.parent.id}/`}>
+                {group.parent.data.name}
+                <Icon name="arrow-right" size={14} />
+              </a>
             </div>
-          ))
-        }
+            <div class="grid grid--3">
+              <NetworkCard site={group.parent} headingLevel={2} />
+            </div>
+            {group.children.length ? (
+              <div class="network-group__children">
+                <p class="label">Part of {group.parent.data.name}</p>
+                <div class="grid grid--2">
+                  {group.children.map((child) => (
+                    <NetworkCard site={child} />
+                  ))}
+                </div>
+              </div>
+            ) : null}
+          </div>
+        ))}
       </div>
       <p class="notice" data-niche-empty hidden>
         No site matches that niche yet. Browse all sites above, or read the
@@ -94,8 +105,10 @@ const niches = [
           article, labelled as a guest or sponsored post.
         </p>
       </div>
-      <a class="btn btn-primary" href="/write-for-us/">Write for us<Icon name="arrow-right" size={15} /></a>
+      <a class="btn btn-primary" href="/write-for-us/">
+        Write for us
+        <Icon name="arrow-right" size={15} />
+      </a>
     </div>
   </section>
 </BaseLayout>
-

@@ -5,7 +5,13 @@ import ServiceCard from '@/components/ServiceCard.astro';
 import PixelCard from '@/components/PixelCard.astro';
 import CardSwap from '@/components/CardSwap.astro';
 import Icon from '@/components/Icon.astro';
-import { getFeaturedProjects, getNetwork, getProjects, getServices, getGuestPostSites } from '@/lib/content';
+import {
+  getFeaturedProjects,
+  getNetwork,
+  getProjects,
+  getServices,
+  getGuestPostSites,
+} from '@/lib/content';
 import { SITE } from '@/config/site';
 
 const [services, network, projects, featured, guestSites] = await Promise.all([
@@ -26,6 +32,7 @@ const proof = [
 
 const accents = ['#0055ff', '#7c5cff', '#ff4d6d', '#14b8a6', '#f59e0b', '#4d8dff'];
 ---
+
 <BaseLayout
   title={`${SITE.name} - Web development, SEO and guest posting`}
   description={SITE.description}
@@ -42,10 +49,16 @@ const accents = ['#0055ff', '#7c5cff', '#ff4d6d', '#14b8a6', '#f59e0b', '#4d8dff
         browse the network, or pitch a guest post to the site that fits your audience.
       </p>
       <div class="hero__actions">
-        <a class="btn btn-primary" href="/projects/">{SITE.cta.work}<Icon name="arrow-right" size={15} /></a>
-        <a class="btn btn-secondary" href="/write-for-us/">{SITE.cta.write}</a>
+        <a class="btn btn-primary" href="/projects/">
+          {SITE.cta.work}
+          <Icon name="arrow-right" size={15} />
+        </a>
+        <a class="btn btn-secondary" href="/write-for-us/">
+          {SITE.cta.write}
+        </a>
         <button type="button" class="btn btn-ghost" data-search-open>
-          <Icon name="search" size={15} />Search
+          <Icon name="search" size={15} />
+          Search
           <kbd class="btn-kbd">⌘K</kbd>
         </button>
       </div>
@@ -55,14 +68,12 @@ const accents = ['#0055ff', '#7c5cff', '#ff4d6d', '#14b8a6', '#f59e0b', '#4d8dff
   <section class="proof-strip" aria-label="F9XR in numbers">
     <div class="container">
       <dl class="proof-grid">
-        {
-          proof.map((item) => (
-            <div class="proof">
-              <dt class="proof__num">{item.num}</dt>
-              <dd class="label proof__label">{item.label}</dd>
-            </div>
-          ))
-        }
+        {proof.map((item) => (
+          <div class="proof">
+            <dt class="proof__num">{item.num}</dt>
+            <dd class="label proof__label">{item.label}</dd>
+          </div>
+        ))}
       </dl>
     </div>
   </section>
@@ -77,10 +88,15 @@ const accents = ['#0055ff', '#7c5cff', '#ff4d6d', '#14b8a6', '#f59e0b', '#4d8dff
             Every build has a live link, the problem it solved and the stack behind it.
           </p>
         </div>
-        <a class="btn-link" href="/projects/">All projects<Icon name="arrow-right" size={14} /></a>
+        <a class="btn-link" href="/projects/">
+          All projects
+          <Icon name="arrow-right" size={14} />
+        </a>
       </div>
       <div class="grid grid--3 profile-grid">
-        {featured.map((project, index) => <ProfileCard project={project} index={index} />)}
+        {featured.map((project, index) => (
+          <ProfileCard project={project} index={index} />
+        ))}
       </div>
     </div>
   </section>
@@ -96,21 +112,22 @@ const accents = ['#0055ff', '#7c5cff', '#ff4d6d', '#14b8a6', '#f59e0b', '#4d8dff
             projects it relates to.
           </p>
         </div>
-        <a class="btn-link" href={`${SITE.agencyUrl}/pages/services.html`} target="_blank" rel="noopener">
-          All services on f9xr.org<Icon name="arrow-up-right" size={14} />
+        <a
+          class="btn-link"
+          href={`${SITE.agencyUrl}/pages/services.html`}
+          target="_blank"
+          rel="noopener"
+        >
+          All services on f9xr.org
+          <Icon name="arrow-up-right" size={14} />
         </a>
       </div>
       <div class="grid grid--3 pixel-grid">
-        {
-          services.map((service, index) => (
-            <PixelCard
-              class="pixel-card--service"
-              color={accents[index % accents.length]}
-            >
-              <ServiceCard service={service} index={index} />
-            </PixelCard>
-          ))
-        }
+        {services.map((service, index) => (
+          <PixelCard class="pixel-card--service" color={accents[index % accents.length]}>
+            <ServiceCard service={service} index={index} />
+          </PixelCard>
+        ))}
       </div>
     </div>
   </section>
@@ -138,12 +155,17 @@ const accents = ['#0055ff', '#7c5cff', '#ff4d6d', '#14b8a6', '#f59e0b', '#4d8dff
         <h2 class="display-section">Not every backlink is right for your brand.</h2>
         <p class="muted">
           The right placement connects your product with relevant content, the right industry and an
-          audience that matters. Pick a site that matches your business, read its guidelines and send
-          a pitch. We choose relevance over volume.
+          audience that matters. Pick a site that matches your business, read its guidelines and
+          send a pitch. We choose relevance over volume.
         </p>
         <div class="cluster">
-          <a class="btn btn-primary" href="/write-for-us/submit/">Submit a pitch</a>
-          <a class="btn-link" href="/write-for-us/">How it works<Icon name="arrow-right" size={14} /></a>
+          <a class="btn btn-primary" href="/write-for-us/submit/">
+            Submit a pitch
+          </a>
+          <a class="btn-link" href="/write-for-us/">
+            How it works
+            <Icon name="arrow-right" size={14} />
+          </a>
         </div>
       </div>
       <div>
@@ -172,7 +194,10 @@ const accents = ['#0055ff', '#7c5cff', '#ff4d6d', '#14b8a6', '#f59e0b', '#4d8dff
           credit and a link to your site.
         </p>
       </div>
-      <a class="btn btn-secondary" href="/contribute/">Send an idea<Icon name="arrow-right" size={15} /></a>
+      <a class="btn btn-secondary" href="/contribute/">
+        Send an idea
+        <Icon name="arrow-right" size={15} />
+      </a>
     </div>
   </section>
 
@@ -186,8 +211,13 @@ const accents = ['#0055ff', '#7c5cff', '#ff4d6d', '#14b8a6', '#f59e0b', '#4d8dff
         </p>
       </div>
       <div class="hero__actions">
-        <a class="btn btn-primary" href="/contact/">{SITE.cta.quote}<Icon name="arrow-right" size={15} /></a>
-        <a class="btn btn-secondary" href="/write-for-us/">Write for us</a>
+        <a class="btn btn-primary" href="/contact/">
+          {SITE.cta.quote}
+          <Icon name="arrow-right" size={15} />
+        </a>
+        <a class="btn btn-secondary" href="/write-for-us/">
+          Write for us
+        </a>
       </div>
     </div>
   </section>

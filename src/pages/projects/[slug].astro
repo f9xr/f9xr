@@ -5,7 +5,13 @@ import { render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumbs from '@/components/Breadcrumbs.astro';
 import Icon from '@/components/Icon.astro';
-import { getProjects, getNetworkSiteByUrl, screenshot, typeLabel, statusLabel } from '@/lib/content';
+import {
+  getProjects,
+  getNetworkSiteByUrl,
+  screenshot,
+  typeLabel,
+  statusLabel,
+} from '@/lib/content';
 import { getServiceBySlug } from '@/lib/content';
 import { projectJsonLd, fitDescription, pickTitle } from '@/lib/seo';
 
@@ -24,7 +30,9 @@ const { Content } = await render(project);
 const projects = await getProjects();
 const prev = projects[(index - 1 + total) % total];
 const next = projects[(index + 1) % total];
-const service = project.data.services[0] ? await getServiceBySlug(project.data.services[0]) : undefined;
+const service = project.data.services[0]
+  ? await getServiceBySlug(project.data.services[0])
+  : undefined;
 const networkSite = await getNetworkSiteByUrl(project.data.url);
 const desktop = screenshot(project.data.screenshotDesktop);
 const mobile = screenshot(project.data.screenshotMobile);
@@ -52,6 +60,7 @@ const metaDescription = fitDescription(project.data.summary, [
   'Live link and screenshots included.',
 ]);
 ---
+
 <BaseLayout
   title={metaTitle}
   description={metaDescription}
@@ -73,37 +82,39 @@ const metaDescription = fitDescription(project.data.summary, [
         <span class="tag">{typeLabel(project.data.type)}</span>
         <span class="label">Captured {project.data.capturedOn}</span>
       </div>
-      <h1 class="display-hero" transition:name={`project-${project.id}-title`}>{project.data.title}</h1>
+      <h1 class="display-hero" transition:name={`project-${project.id}-title`}>
+        {project.data.title}
+      </h1>
       <p class="hero__lede">{project.data.summary}</p>
       <div class="hero__actions">
-        <a class="btn btn-primary" href={project.data.url} rel="noopener">Visit live site<span aria-hidden="true">↗</span></a>
-        {
-          project.data.repoUrl ? (
-            <a class="btn btn-secondary" href={project.data.repoUrl} rel="noopener">Repository<span aria-hidden="true">↗</span></a>
-          ) : null
-        }
+        <a class="btn btn-primary" href={project.data.url} rel="noopener">
+          Visit live site<span aria-hidden="true">↗</span>
+        </a>
+        {project.data.repoUrl ? (
+          <a class="btn btn-secondary" href={project.data.repoUrl} rel="noopener">
+            Repository<span aria-hidden="true">↗</span>
+          </a>
+        ) : null}
       </div>
     </div>
   </header>
 
-  {
-    desktop ? (
-      <div class="container detail-media mt-10">
-        <Image
-          src={desktop}
-          alt={project.data.alt}
-          width={1440}
-          height={900}
-          widths={[720, 1080, 1440]}
-          sizes="(max-width: 1200px) 100vw, 75rem"
-          loading="eager"
-          fetchpriority="high"
-          format="webp"
-          transition:name={`project-${project.id}-image`}
-        />
-      </div>
-    ) : null
-  }
+  {desktop ? (
+    <div class="container detail-media mt-10">
+      <Image
+        src={desktop}
+        alt={project.data.alt}
+        width={1440}
+        height={900}
+        widths={[720, 1080, 1440]}
+        sizes="(max-width: 1200px) 100vw, 75rem"
+        loading="eager"
+        fetchpriority="high"
+        format="webp"
+        transition:name={`project-${project.id}-image`}
+      />
+    </div>
+  ) : null}
 
   <div class="container detail-grid">
     <div class="stack">
@@ -134,61 +145,61 @@ const metaDescription = fitDescription(project.data.summary, [
           </div>
         </dl>
       </div>
-      {
-        service ? (
-          <div class="detail-aside__row">
-            <p class="label">Related service</p>
-            <a href={service.data.url} target="_blank" rel="noopener">
-              {service.data.title}<Icon name="arrow-up-right" size={13} />
-            </a>
-          </div>
-        ) : null
-      }
-      {
-        networkSite ? (
-          <div class="detail-aside__row">
-            <p class="label">Also in the network</p>
-            <a href={`/network/${networkSite.id}/`}>
-              {networkSite.data.name}<Icon name="arrow-right" size={13} />
-            </a>
-          </div>
-        ) : null
-      }
+      {service ? (
+        <div class="detail-aside__row">
+          <p class="label">Related service</p>
+          <a href={service.data.url} target="_blank" rel="noopener">
+            {service.data.title}
+            <Icon name="arrow-up-right" size={13} />
+          </a>
+        </div>
+      ) : null}
+      {networkSite ? (
+        <div class="detail-aside__row">
+          <p class="label">Also in the network</p>
+          <a href={`/network/${networkSite.id}/`}>
+            {networkSite.data.name}
+            <Icon name="arrow-right" size={13} />
+          </a>
+        </div>
+      ) : null}
       <div class="detail-actions">
-        <a class="btn btn-primary" href="/contact/">Discuss a build</a>
-        <a class="btn btn-secondary" href="/projects/">Back to projects</a>
+        <a class="btn btn-primary" href="/contact/">
+          Discuss a build
+        </a>
+        <a class="btn btn-secondary" href="/projects/">
+          Back to projects
+        </a>
       </div>
     </aside>
   </div>
 
-  {
-    mobile ? (
-      <section class="section">
-        <div class="container split">
-          <div class="stack">
-            <p class="label">Mobile view</p>
-            <h2 class="display-section">Built down to 320px.</h2>
-            <p class="muted">
-              Screenshots are captured at two viewports. This is the {project.data.title} mobile
-              layout, captured on {project.data.capturedOn}.
-            </p>
-          </div>
-          <div class="screenshot-mobile">
-            <Image
-              src={mobile}
-              alt={`Mobile view of ${project.data.title}`}
-              width={390}
-              height={844}
-              widths={[390, 780]}
-              sizes="18rem"
-              loading="lazy"
-              format="webp"
-            />
-          </div>
+  {mobile ? (
+    <section class="section">
+      <div class="container split">
+        <div class="stack">
+          <p class="label">Mobile view</p>
+          <h2 class="display-section">Built down to 320px.</h2>
+          <p class="muted">
+            Screenshots are captured at two viewports. This is the {project.data.title} mobile
+            layout, captured on {project.data.capturedOn}.
+          </p>
         </div>
-      </section>
-    ) : null
-  }
+        <div class="screenshot-mobile">
+          <Image
+            src={mobile}
+            alt={`Mobile view of ${project.data.title}`}
+            width={390}
+            height={844}
+            widths={[390, 780]}
+            sizes="18rem"
+            loading="lazy"
+            format="webp"
+          />
+        </div>
+      </div>
+    </section>
+  ) : null}
 
   <nav class="container sibling-nav" aria-label="More projects">
     <a href={`/projects/${prev.id}/`}>

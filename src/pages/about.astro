@@ -94,7 +94,8 @@ const principles = [
 const faqs = [
   {
     q: 'Who is behind F9XR Team?',
-    a: 'A small, remote team that builds and operates its own digital properties and takes on client work through f9xr.org. We have been building since ' +
+    a:
+      'A small, remote team that builds and operates its own digital properties and takes on client work through f9xr.org. We have been building since ' +
       SITE.foundedYear +
       '. The people who write the code also write the content and answer the email, so there is no hand-off between the pitch and the delivery.',
   },
@@ -118,12 +119,18 @@ const faqs = [
 
 const jsonLd = [faqJsonLd(faqs)];
 ---
+
 <BaseLayout
   title="About F9XR Team · build, invest, publish and market"
   description="Who is behind F9XR Team, what Build, Invest, Publish and Market mean in practice, the record behind the network and the principles that guide the work."
   jsonLd={jsonLd}
 >
-  <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'About', path: '/about/' }]} />
+  <Breadcrumbs
+    items={[
+      { name: 'Home', path: '/' },
+      { name: 'About', path: '/about/' },
+    ]}
+  />
 
   <header class="page-intro about-hero">
     <div class="container page-intro__inner">
@@ -144,8 +151,13 @@ const jsonLd = [faqJsonLd(faqs)];
         <span class="tag">Remote team</span>
       </div>
       <div class="hero__actions">
-        <a class="btn btn-primary" href="/projects/">See the work<Icon name="arrow-right" size={15} /></a>
-        <a class="btn btn-secondary" href="/contact/">{SITE.cta.quote}</a>
+        <a class="btn btn-primary" href="/projects/">
+          See the work
+          <Icon name="arrow-right" size={15} />
+        </a>
+        <a class="btn btn-secondary" href="/contact/">
+          {SITE.cta.quote}
+        </a>
       </div>
     </div>
   </header>
@@ -153,14 +165,12 @@ const jsonLd = [faqJsonLd(faqs)];
   <section class="proof-strip" aria-label="F9XR Team in numbers">
     <div class="container">
       <dl class="proof-grid">
-        {
-          stats.map((item) => (
-            <div class="proof">
-              <dt class="proof__num">{item.num}</dt>
-              <dd class="label proof__label">{item.label}</dd>
-            </div>
-          ))
-        }
+        {stats.map((item) => (
+          <div class="proof">
+            <dt class="proof__num">{item.num}</dt>
+            <dd class="label proof__label">{item.label}</dd>
+          </div>
+        ))}
       </dl>
     </div>
   </section>
@@ -172,29 +182,28 @@ const jsonLd = [faqJsonLd(faqs)];
           <p class="label">The line</p>
           <h2 class="display-section">{SITE.tagline}</h2>
           <p class="muted">
-            Four disciplines, one team. Each one exists because the others are weaker without it:
-            a build without an audience is a demo, and an audience without a build is a promise.
+            Four disciplines, one team. Each one exists because the others are weaker without it: a
+            build without an audience is a demo, and an audience without a build is a promise.
           </p>
         </div>
       </div>
       <div class="grid grid--2 pillar-grid">
-        {
-          pillars.map((pillar, index) => (
-            <article class="card pillar-card" style={`--pillar-accent: ${pillar.accent};`}>
-              <div class="pillar-card__head">
-                <span class="pillar-card__icon" aria-hidden="true">
-                  <Icon name={pillar.icon} size={20} />
-                </span>
-                <span class="pillar-card__num label">{String(index + 1).padStart(2, '0')} / 04</span>
-              </div>
-              <h3 class="card__title">{pillar.title}</h3>
-              <p class="body-small muted">{pillar.body}</p>
-              <a class="btn-link card__link" href={pillar.href}>
-                {pillar.linkLabel}<Icon name="arrow-right" size={14} />
-              </a>
-            </article>
-          ))
-        }
+        {pillars.map((pillar, index) => (
+          <article class="card pillar-card" style={`--pillar-accent: ${pillar.accent};`}>
+            <div class="pillar-card__head">
+              <span class="pillar-card__icon" aria-hidden="true">
+                <Icon name={pillar.icon} size={20} />
+              </span>
+              <span class="pillar-card__num label">{String(index + 1).padStart(2, '0')} / 04</span>
+            </div>
+            <h3 class="card__title">{pillar.title}</h3>
+            <p class="body-small muted">{pillar.body}</p>
+            <a class="btn-link card__link" href={pillar.href}>
+              {pillar.linkLabel}
+              <Icon name="arrow-right" size={14} />
+            </a>
+          </article>
+        ))}
       </div>
     </div>
   </section>
@@ -205,8 +214,8 @@ const jsonLd = [faqJsonLd(faqs)];
         <p class="label">The record</p>
         <h2 class="display-section">Numbers we can show.</h2>
         <p class="muted">
-          These counts come from the same content collections that build the site. They update when a
-          project or a site is added, not when a slide is edited.
+          These counts come from the same content collections that build the site. They update when
+          a project or a site is added, not when a slide is edited.
         </p>
         <ul role="list" class="list-rows">
           <li class="list-row list-row--single">
@@ -231,7 +240,9 @@ const jsonLd = [faqJsonLd(faqs)];
       <div class="stack">
         <p class="label">Principles</p>
         <ul role="list" class="checklist">
-          {principles.map((principle) => <li>{principle}</li>)}
+          {principles.map((principle) => (
+            <li>{principle}</li>
+          ))}
         </ul>
         <p class="form-note">
           We also serve finance and professional audiences through other channels. It is part of the
@@ -255,17 +266,15 @@ const jsonLd = [faqJsonLd(faqs)];
       </div>
       <div class="about-timeline">
         <ol class="timeline">
-          {
-            timeline.map((item) => (
-              <li>
-                <span class="timeline__year">{item.year}</span>
-                <div>
-                  <h3 class="timeline__title">{item.title}</h3>
-                  <p class="timeline__body">{item.body}</p>
-                </div>
-              </li>
-            ))
-          }
+          {timeline.map((item) => (
+            <li>
+              <span class="timeline__year">{item.year}</span>
+              <div>
+                <h3 class="timeline__title">{item.title}</h3>
+                <p class="timeline__body">{item.body}</p>
+              </div>
+            </li>
+          ))}
         </ol>
         <aside class="detail-aside about-facts">
           <div class="detail-aside__row">
@@ -289,18 +298,25 @@ const jsonLd = [faqJsonLd(faqs)];
               </div>
               <div>
                 <dt>Contact</dt>
-                <dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd>
+                <dd>
+                  <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+                </dd>
               </div>
             </dl>
           </div>
           <div class="detail-actions">
-            <a class="btn btn-secondary" href="/network/">Browse the network</a>
-            <a class="btn btn-secondary" href="/write-for-us/">Write for us</a>
+            <a class="btn btn-secondary" href="/network/">
+              Browse the network
+            </a>
+            <a class="btn btn-secondary" href="/write-for-us/">
+              Write for us
+            </a>
           </div>
         </aside>
       </div>
       <p class="form-note mt-10">
-        About {years} years of building, with the record on the <a href="/projects/">projects page</a>.
+        About {years} years of building, with the record on the{' '}
+        <a href="/projects/">projects page</a>.
       </p>
     </div>
   </section>
@@ -314,14 +330,12 @@ const jsonLd = [faqJsonLd(faqs)];
         </div>
       </div>
       <div class="faq">
-        {
-          faqs.map((faq, index) => (
-            <details open={index === 0}>
-              <summary>{faq.q}</summary>
-              <div class="faq__answer">{faq.a}</div>
-            </details>
-          ))
-        }
+        {faqs.map((faq, index) => (
+          <details open={index === 0}>
+            <summary>{faq.q}</summary>
+            <div class="faq__answer">{faq.a}</div>
+          </details>
+        ))}
       </div>
     </div>
   </section>
@@ -334,8 +348,13 @@ const jsonLd = [faqJsonLd(faqs)];
         <p>Tell us the outcome. We will tell you what it takes.</p>
       </div>
       <div class="cluster">
-        <a class="btn btn-secondary" href="/contact/">Contact us<Icon name="arrow-right" size={15} /></a>
-        <a class="btn btn-secondary" href="/projects/">View work</a>
+        <a class="btn btn-secondary" href="/contact/">
+          Contact us
+          <Icon name="arrow-right" size={15} />
+        </a>
+        <a class="btn btn-secondary" href="/projects/">
+          View work
+        </a>
       </div>
     </div>
   </section>

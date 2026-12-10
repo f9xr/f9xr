@@ -44,7 +44,8 @@ function writeConsent(value: 'accepted' | 'denied'): void {
   }
   const w = window as unknown as { gtag?: (...args: unknown[]) => void };
   if (typeof w.gtag === 'function') {
-    const gpc = (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true;
+    const gpc =
+      (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true;
     w.gtag('consent', 'update', {
       analytics_storage: value === 'accepted' && !gpc ? 'granted' : 'denied',
     });
@@ -279,7 +280,8 @@ function serialise(form: FormData): string[] {
   form.forEach((value, key) => {
     if (typeof value !== 'string') return;
     if (!value.trim()) return;
-    if (['access_key', 'redirect', 'subject', 'from_name', 'botcheck', 'consent'].includes(key)) return;
+    if (['access_key', 'redirect', 'subject', 'from_name', 'botcheck', 'consent'].includes(key))
+      return;
     const label = key.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
     lines.push(`${label}: ${value}`);
   });
@@ -343,7 +345,11 @@ function initForms(): void {
             return;
           }
           setPending(submit, false, label);
-          setStatus(status, 'The form was not accepted. Please try again or email us directly.', 'error');
+          setStatus(
+            status,
+            'The form was not accepted. Please try again or email us directly.',
+            'error',
+          );
         } catch {
           setPending(submit, false, label);
           setStatus(
@@ -360,7 +366,10 @@ function initForms(): void {
       const mailto = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       window.location.href = mailto;
       setPending(submit, false, label);
-      setStatus(status, `Opening your email client. If nothing opens, email ${form.dataset.email}.`);
+      setStatus(
+        status,
+        `Opening your email client. If nothing opens, email ${form.dataset.email}.`,
+      );
     });
   });
 }
@@ -368,8 +377,9 @@ function initForms(): void {
 /* ---------- Turnstile ---------- */
 
 function renderTurnstile(containers: HTMLElement[]): void {
-  const turnstile = (window as unknown as { turnstile?: { render: (el: HTMLElement, opts: unknown) => void } })
-    .turnstile;
+  const turnstile = (
+    window as unknown as { turnstile?: { render: (el: HTMLElement, opts: unknown) => void } }
+  ).turnstile;
   if (!turnstile) return;
   containers.forEach((container) => {
     if (container.dataset.rendered === 'true') return;
@@ -508,7 +518,8 @@ function loadSearchIndex(): Promise<SearchEntry[]> {
 
 function scoreEntry(entry: SearchEntry, terms: string[]): number {
   const title = entry.title.toLowerCase();
-  const haystack = `${entry.title} ${entry.description} ${entry.keywords} ${entry.group}`.toLowerCase();
+  const haystack =
+    `${entry.title} ${entry.description} ${entry.keywords} ${entry.group}`.toLowerCase();
   let score = 0;
   for (const term of terms) {
     if (!term) continue;
@@ -697,10 +708,7 @@ function isTyping(target: EventTarget | null): boolean {
   if (!element) return false;
   const tag = element.tagName;
   return (
-    tag === 'INPUT' ||
-    tag === 'TEXTAREA' ||
-    tag === 'SELECT' ||
-    element.isContentEditable === true
+    tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || element.isContentEditable === true
   );
 }
 
@@ -748,7 +756,13 @@ interface Pixel {
 
 function hexToRgb(hex: string): [number, number, number] {
   const clean = hex.replace('#', '');
-  const value = clean.length === 3 ? clean.split('').map((c) => c + c).join('') : clean;
+  const value =
+    clean.length === 3
+      ? clean
+          .split('')
+          .map((c) => c + c)
+          .join('')
+      : clean;
   const int = Number.parseInt(value, 16);
   if (Number.isNaN(int)) return [0, 85, 255];
   return [(int >> 16) & 255, (int >> 8) & 255, int & 255];
@@ -813,8 +827,12 @@ function initPixelCards(): void {
       if (now - lastSpawn < 24) return;
       lastSpawn = now;
       for (let i = 0; i < amount; i += 1) {
-        const x = Math.floor(((pointer.clientX - rect.left) / step + (Math.random() - 0.5) * 4) * step);
-        const y = Math.floor(((pointer.clientY - rect.top) / step + (Math.random() - 0.5) * 4) * step);
+        const x = Math.floor(
+          ((pointer.clientX - rect.left) / step + (Math.random() - 0.5) * 4) * step,
+        );
+        const y = Math.floor(
+          ((pointer.clientY - rect.top) / step + (Math.random() - 0.5) * 4) * step,
+        );
         pixels.push({
           x,
           y,

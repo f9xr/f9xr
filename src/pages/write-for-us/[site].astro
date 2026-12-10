@@ -27,13 +27,10 @@ const next = position >= 0 ? open[(position + 1) % open.length] : undefined;
 const faqs = pitchFaqs(site);
 const jsonLd = site.data.acceptsGuestPosts ? [faqJsonLd(faqs)] : [];
 const metaDescription = site.data.acceptsGuestPosts
-  ? fitDescription(
-      `Pitch a guest post to ${site.data.name}: ${site.data.topic}.`,
-      [
-        `The audience is ${site.data.audience.toLowerCase()}`,
-        'Review process, link rules and labelling are explained before you send.',
-      ],
-    )
+  ? fitDescription(`Pitch a guest post to ${site.data.name}: ${site.data.topic}.`, [
+      `The audience is ${site.data.audience.toLowerCase()}`,
+      'Review process, link rules and labelling are explained before you send.',
+    ])
   : fitDescription(`${site.data.name} is not accepting guest posts right now.`, [
       'The site is still part of the F9XR network and is edited in-house.',
       'Browse the other network sites that are open to contributions.',
@@ -45,6 +42,7 @@ const metaTitle = pickTitle([
   `Write for ${site.data.name} · F9XR Team`,
 ]);
 ---
+
 <BaseLayout
   title={metaTitle}
   description={metaDescription}
@@ -66,9 +64,15 @@ const metaTitle = pickTitle([
       <h1 class="display-hero">Write for {site.data.name}.</h1>
       <p class="muted">{site.data.description}</p>
       <div class="hero__actions">
-        <a class="btn btn-secondary" href={`/network/${site.id}/`}>About this site</a>
-        <a class="btn btn-secondary" href="/write-for-us/">Back to write for us</a>
-        <a class="btn-link" href={site.data.url} rel="noopener">Visit live site<span aria-hidden="true">↗</span></a>
+        <a class="btn btn-secondary" href={`/network/${site.id}/`}>
+          About this site
+        </a>
+        <a class="btn btn-secondary" href="/write-for-us/">
+          Back to write for us
+        </a>
+        <a class="btn-link" href={site.data.url} rel="noopener">
+          Visit live site<span aria-hidden="true">↗</span>
+        </a>
       </div>
     </div>
   </header>
@@ -79,62 +83,58 @@ const metaTitle = pickTitle([
         <p class="label">Who reads this site</p>
         <p class="prose">{site.data.audience}</p>
 
-        {
-          site.data.pitch ? (
-            <div>
-              <p class="label">The pitch we are looking for</p>
-              <p class="prose">{site.data.pitch.angle}</p>
-            </div>
-          ) : null
-        }
+        {site.data.pitch ? (
+          <div>
+            <p class="label">The pitch we are looking for</p>
+            <p class="prose">{site.data.pitch.angle}</p>
+          </div>
+        ) : null}
 
-        {
-          site.data.pitch && site.data.pitch.topics.length ? (
-            <div>
-              <p class="label">Topics that land</p>
-              <ul role="list" class="checklist">
-                {site.data.pitch.topics.map((topic) => <li>{topic}</li>)}
-              </ul>
-            </div>
-          ) : null
-        }
+        {site.data.pitch && site.data.pitch.topics.length ? (
+          <div>
+            <p class="label">Topics that land</p>
+            <ul role="list" class="checklist">
+              {site.data.pitch.topics.map((topic) => (
+                <li>{topic}</li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
 
-        {
-          site.data.pitch && site.data.pitch.notFor.length ? (
-            <div>
-              <p class="label">Not a fit</p>
-              <ul role="list" class="checklist">
-                {site.data.pitch.notFor.map((item) => <li>{item}</li>)}
-              </ul>
-            </div>
-          ) : null
-        }
+        {site.data.pitch && site.data.pitch.notFor.length ? (
+          <div>
+            <p class="label">Not a fit</p>
+            <ul role="list" class="checklist">
+              {site.data.pitch.notFor.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
 
-        {
-          site.data.sampleTitles.length ? (
-            <div>
-              <p class="label">Titles that fit</p>
-              <ul role="list" class="list-rows">
-                {site.data.sampleTitles.map((title) => (
-                  <li class="list-row list-row--single">
-                    <span class="list-row__title">{title}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : null
-        }
+        {site.data.sampleTitles.length ? (
+          <div>
+            <p class="label">Titles that fit</p>
+            <ul role="list" class="list-rows">
+              {site.data.sampleTitles.map((title) => (
+                <li class="list-row list-row--single">
+                  <span class="list-row__title">{title}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
 
-        {
-          site.data.sections.length ? (
-            <div>
-              <p class="label">Sections</p>
-              <ul role="list" class="tag-list">
-                {site.data.sections.map((section) => <li class="tag">{section}</li>)}
-              </ul>
-            </div>
-          ) : null
-        }
+        {site.data.sections.length ? (
+          <div>
+            <p class="label">Sections</p>
+            <ul role="list" class="tag-list">
+              {site.data.sections.map((section) => (
+                <li class="tag">{section}</li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
 
         <p class="form-note">
           Read the <a href="/write-for-us/guidelines/">guidelines</a> before you send. Minimum 1,000
@@ -142,58 +142,52 @@ const metaTitle = pickTitle([
           <a href={`/network/${site.id}/`}>site page</a> explains what the publication covers.
         </p>
 
-        {
-          site.data.acceptsGuestPosts ? (
-            <div>
-              <p class="label">Questions</p>
-              <div class="faq">
-                {
-                  faqs.map((faq) => (
-                    <details>
-                      <summary>{faq.q}</summary>
-                      <div class="faq__answer">{faq.a}</div>
-                    </details>
-                  ))
-                }
-              </div>
+        {site.data.acceptsGuestPosts ? (
+          <div>
+            <p class="label">Questions</p>
+            <div class="faq">
+              {faqs.map((faq) => (
+                <details>
+                  <summary>{faq.q}</summary>
+                  <div class="faq__answer">{faq.a}</div>
+                </details>
+              ))}
             </div>
-          ) : null
-        }
+          </div>
+        ) : null}
       </div>
 
       <div>
-        {
-          site.data.acceptsGuestPosts ? (
-            <LeadForm kind="guest" defaultSite={site.id} />
-          ) : (
-            <div class="notice stack">
-              <p class="label">Closed</p>
-              <h2 class="display-section">{site.data.name} is not accepting pitches.</h2>
-              <p class="muted">
-                The site is still part of the network. See the other sites that accept guest posts.
-              </p>
-              <a class="btn btn-primary" href="/write-for-us/">Browse open sites</a>
-            </div>
-          )
-        }
+        {site.data.acceptsGuestPosts ? (
+          <LeadForm kind="guest" defaultSite={site.id} />
+        ) : (
+          <div class="notice stack">
+            <p class="label">Closed</p>
+            <h2 class="display-section">{site.data.name} is not accepting pitches.</h2>
+            <p class="muted">
+              The site is still part of the network. See the other sites that accept guest posts.
+            </p>
+            <a class="btn btn-primary" href="/write-for-us/">
+              Browse open sites
+            </a>
+          </div>
+        )}
       </div>
     </div>
   </section>
 
-  {
-    prev && next ? (
-      <nav class="container sibling-nav" aria-label="More guest post sites">
-        <a href={`/write-for-us/${prev.id}/`}>
-          <span class="label">Previous</span>
-          <span>{prev.data.name}</span>
-        </a>
-        <a class="sibling-nav--next" href={`/write-for-us/${next.id}/`}>
-          <span class="label">Next</span>
-          <span>{next.data.name}</span>
-        </a>
-      </nav>
-    ) : null
-  }
+  {prev && next ? (
+    <nav class="container sibling-nav" aria-label="More guest post sites">
+      <a href={`/write-for-us/${prev.id}/`}>
+        <span class="label">Previous</span>
+        <span>{prev.data.name}</span>
+      </a>
+      <a class="sibling-nav--next" href={`/write-for-us/${next.id}/`}>
+        <span class="label">Next</span>
+        <span>{next.data.name}</span>
+      </a>
+    </nav>
+  ) : null}
 
   <section class="section">
     <div class="container band__inner">
@@ -205,7 +199,10 @@ const metaTitle = pickTitle([
           AI-generic filler and no promises about rankings.
         </p>
       </div>
-      <a class="btn btn-secondary" href="/write-for-us/guidelines/">Read the guidelines<Icon name="arrow-right" size={15} /></a>
+      <a class="btn btn-secondary" href="/write-for-us/guidelines/">
+        Read the guidelines
+        <Icon name="arrow-right" size={15} />
+      </a>
     </div>
   </section>
 </BaseLayout>

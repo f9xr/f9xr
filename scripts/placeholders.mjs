@@ -131,10 +131,7 @@ function mobileSvg({ title, subtitle, domain, tag }) {
 }
 
 async function svgToPng(svg, width, height, file) {
-  await sharp(Buffer.from(svg))
-    .resize(width, height)
-    .png({ compressionLevel: 9 })
-    .toFile(file);
+  await sharp(Buffer.from(svg)).resize(width, height).png({ compressionLevel: 9 }).toFile(file);
 }
 
 async function projectShots() {
@@ -149,7 +146,9 @@ async function projectShots() {
     const status = frontmatter(source, 'status');
     const desktop = frontmatter(source, 'screenshotDesktop');
     const mobile = frontmatter(source, 'screenshotMobile');
-    const domain = (source.match(/^url:\s*'([^']*)'/m)?.[1] ?? '').replace(/^https?:\/\//, '').replace(/\/$/, '');
+    const domain = (source.match(/^url:\s*'([^']*)'/m)?.[1] ?? '')
+      .replace(/^https?:\/\//, '')
+      .replace(/\/$/, '');
     shots.push({ title, summary, type, status, desktop, mobile, domain });
   }
   return shots;

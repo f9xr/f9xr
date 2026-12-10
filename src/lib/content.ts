@@ -40,16 +40,6 @@ export async function getFeaturedProjects(limit = 6) {
   return (featured.length ? featured : all).slice(0, limit);
 }
 
-export async function getProject(id: string) {
-  const all = await getProjects();
-  return all.find((project) => project.id === id);
-}
-
-export async function getRelatedProjects(ids: string[]) {
-  const all = await getProjects();
-  return ids.map((id) => all.find((project) => project.id === id)).filter(Boolean) as CollectionEntry<'projects'>[];
-}
-
 export async function getServiceBySlug(slug: string) {
   const all = await getServices();
   return all.find((service) => service.id === slug);

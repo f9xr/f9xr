@@ -27,7 +27,9 @@ import { execFileSync } from 'node:child_process';
 
 const root = process.cwd();
 const dist = path.join(root, 'dist');
-const dumpPath = process.argv[2] ? path.resolve(process.argv[2]) : path.join(root, 'reports', 'browser-scripts.json');
+const dumpPath = process.argv[2]
+  ? path.resolve(process.argv[2])
+  : path.join(root, 'reports', 'browser-scripts.json');
 
 const sha = (s) => crypto.createHash('sha256').update(s).digest('hex').slice(0, 16);
 const norm = (s) => s.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
@@ -52,7 +54,9 @@ function extract(file) {
     const bodyStart = m.index + m[0].length;
     const closeAt = text.toLowerCase().indexOf('</script', bodyStart);
     const body = closeAt === -1 ? text.slice(bodyStart) : text.slice(bodyStart, closeAt);
-    const type = (/type\s*=\s*["']?([^"'\s>]+)/i.exec(attrs)?.[1] ?? 'text/javascript').toLowerCase();
+    const type = (
+      /type\s*=\s*["']?([^"'\s>]+)/i.exec(attrs)?.[1] ?? 'text/javascript'
+    ).toLowerCase();
     const src = /src\s*=\s*["']([^"']+)["']/i.exec(attrs)?.[1] ?? null;
     out.push({
       index: out.length,
@@ -101,7 +105,9 @@ let hashCompared = 0;
 const pairingNotes = [];
 
 if (!browser) {
-  errors.push(`browser dump missing (${path.relative(root, dumpPath)}): pairing is unverified, counts alone prove nothing`);
+  errors.push(
+    `browser dump missing (${path.relative(root, dumpPath)}): pairing is unverified, counts alone prove nothing`,
+  );
 } else {
   for (const file of pages) {
     const url = urlFor(file);
@@ -115,16 +121,22 @@ if (!browser) {
     const domInline = theirs.entries.filter((e) => !e.src);
     const myInline = mine.scripts.filter((s) => !s.src);
     if (theirs.domScripts !== mine.scripts.length) {
-      errors.push(`${url}: DOM has ${theirs.domScripts} script elements, extraction found ${mine.scripts.length}`);
+      errors.push(
+        `${url}: DOM has ${theirs.domScripts} script elements, extraction found ${mine.scripts.length}`,
+      );
     }
     if (domInline.length !== myInline.length) {
-      errors.push(`${url}: DOM has ${domInline.length} inline scripts, extraction found ${myInline.length}`);
+      errors.push(
+        `${url}: DOM has ${domInline.length} inline scripts, extraction found ${myInline.length}`,
+      );
     }
     for (const entry of domInline) {
       // entry.k is the position among inline scripts only, so match positionally
       const match = myInline[entry.k];
       if (!match) {
-        errors.push(`${url}: inline script #${entry.k} exists in the DOM but not in the extraction`);
+        errors.push(
+          `${url}: inline script #${entry.k} exists in the DOM but not in the extraction`,
+        );
         continue;
       }
       hashCompared++;
@@ -137,7 +149,9 @@ if (!browser) {
       if (match.unclosed) errors.push(`${url}: inline script #${entry.k} never closed`);
     }
     if (theirs.strayInText > 0) {
-      errors.push(`${url}: ${theirs.strayInText} literal "</script>" left as visible text in the document`);
+      errors.push(
+        `${url}: ${theirs.strayInText} literal "</script>" left as visible text in the document`,
+      );
     }
   }
   if (pairingChecked !== pages.length) {
@@ -177,7 +191,9 @@ for (const file of pages) {
       try {
         execFileSync(process.execPath, ['--check', f], { stdio: 'pipe' });
       } catch (e) {
-        errors.push(`${url}:${s.line} module script fails syntax check: ${String(e.stderr || e.message).split('\n')[0]}`);
+        errors.push(
+          `${url}:${s.line} module script fails syntax check: ${String(e.stderr || e.message).split('\n')[0]}`,
+        );
       }
       continue;
     }
@@ -202,8 +218,10 @@ for (const file of pages) {
     assetsChecked++;
     const target = path.join(dist, s.src.replace(/^\//, '').split('?')[0]);
     external.add(target);
-    if (!fs.existsSync(target)) errors.push(`${url}: <script src="${s.src}"> does not exist in dist/`);
-    else if (fs.statSync(target).size === 0) errors.push(`${url}: <script src="${s.src}"> is an empty file`);
+    if (!fs.existsSync(target))
+      errors.push(`${url}: <script src="${s.src}"> does not exist in dist/`);
+    else if (fs.statSync(target).size === 0)
+      errors.push(`${url}: <script src="${s.src}"> is an empty file`);
   }
 }
 
@@ -219,7 +237,10 @@ let externalChecked = 0;
     execFileSync(process.execPath, ['--check', copy], { stdio: 'pipe' });
     externalChecked++;
   } catch (e) {
-    const first = String(e.stderr || e.message).split(String.fromCharCode(10)).find((l) => l.trim()) || 'syntax error';
+    const first =
+      String(e.stderr || e.message)
+        .split(String.fromCharCode(10))
+        .find((l) => l.trim()) || 'syntax error';
     errors.push(`${path.relative(dist, file)} fails syntax check: ${first.trim()}`);
   }
 });
@@ -229,7 +250,9 @@ fs.rmSync(tmpDir, { recursive: true, force: true });
 console.log('\nScript pairing + validity verification');
 console.log('='.repeat(64));
 console.log(`pages                     : ${pages.length}`);
-console.log(`inline bodies hash-matched: ${hashCompared}${pairingNotes.length ? '  (vs Chrome DOMParser)' : ''}`);
+console.log(
+  `inline bodies hash-matched: ${hashCompared}${pairingNotes.length ? '  (vs Chrome DOMParser)' : ''}`,
+);
 console.log(`JSON-LD blocks parsed     : ${jsonChecked}`);
 console.log(`classic scripts compiled  : ${classicChecked}`);
 console.log(`module scripts checked    : ${moduleChecked}`);

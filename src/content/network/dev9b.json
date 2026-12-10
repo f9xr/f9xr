@@ -10,12 +10,7 @@
     "A practical guide to Astro content collections",
     "Debugging layout shifts in a component library"
   ],
-  "sections": [
-    "Tutorials",
-    "JavaScript",
-    "Static sites",
-    "Tooling"
-  ],
+  "sections": ["Tutorials", "JavaScript", "Static sites", "Tooling"],
   "type": "website",
   "order": 2,
   "capturedOn": "2026-11-26",

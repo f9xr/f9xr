@@ -21,9 +21,11 @@ const fail = (page, message) => errors.push({ page, message });
 const warn = (page, message) => warnings.push({ page, message });
 
 const walk = (dir) =>
-  fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>
-    entry.isDirectory() ? walk(path.join(dir, entry.name)) : [path.join(dir, entry.name)],
-  );
+  fs
+    .readdirSync(dir, { withFileTypes: true })
+    .flatMap((entry) =>
+      entry.isDirectory() ? walk(path.join(dir, entry.name)) : [path.join(dir, entry.name)],
+    );
 
 const readConfig = () => {
   const source = fs.readFileSync(path.join(root, 'src/config/site.ts'), 'utf8');
@@ -36,9 +38,7 @@ const siteOrigin = new URL(config.url).origin;
 const attrs = (tag) => {
   const out = {};
   for (const match of tag.matchAll(/([a-zA-Z:-]+)="([^"]*)"/g)) {
-    out[match[1].toLowerCase()] = match[2]
-      .replace(/&amp;/g, '&')
-      .replace(/&#39;|&apos;/g, "'");
+    out[match[1].toLowerCase()] = match[2].replace(/&amp;/g, '&').replace(/&#39;|&apos;/g, "'");
   }
   return out;
 };
@@ -69,7 +69,9 @@ if (!fs.existsSync(dist)) {
 const pages = walk(dist)
   .filter((file) => file.endsWith('.html'))
   .map(pageFor);
-const pagesByPath = new Map(pages.filter((page) => page.pathname).map((page) => [page.pathname, page]));
+const pagesByPath = new Map(
+  pages.filter((page) => page.pathname).map((page) => [page.pathname, page]),
+);
 
 const fileExists = (pathname) => {
   const decoded = decodeURIComponent(pathname);
@@ -149,7 +151,12 @@ const checkInternal = (page, href) => {
 for (const page of pages) {
   for (const anchor of page.anchors) {
     const href = (anchor.href || '').trim();
-    if (!href || href.startsWith('mailto:') || href.startsWith('tel:') || href.startsWith('javascript:')) {
+    if (
+      !href ||
+      href.startsWith('mailto:') ||
+      href.startsWith('tel:') ||
+      href.startsWith('javascript:')
+    ) {
       continue;
     }
     if (href.startsWith('//')) {
@@ -176,17 +183,13 @@ for (const page of pages) {
 for (const page of pages) {
   if (!page.pathname || page.noindex || page.pathname === '/') continue;
   if (page.pathname.startsWith('/dev/')) continue;
-  const sources = [...(inbound.get(page.pathname) || [])].filter((source) => source !== page.pathname);
+  const sources = [...(inbound.get(page.pathname) || [])].filter(
+    (source) => source !== page.pathname,
+  );
   if (!sources.length) fail(page.pathname, 'Orphan page: no inbound internal links.');
 }
 
-const allowlist = [
-  'linkedin.com',
-  'facebook.com',
-  'instagram.com',
-  'youtube.com',
-  'pinterest.com',
-];
+const allowlist = ['linkedin.com', 'facebook.com', 'instagram.com', 'youtube.com', 'pinterest.com'];
 const isAllowlisted = (url) => allowlist.some((host) => new URL(url).hostname.endsWith(host));
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));

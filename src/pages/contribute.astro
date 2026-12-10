@@ -44,12 +44,18 @@ const faqs = [
 
 const jsonLd = [faqJsonLd(faqs)];
 ---
+
 <BaseLayout
   title="Contribute · ideas, tools and partnerships"
   description="Suggest a service idea, tool or bug fix. What we accept, how the review works, how credits are given and what happens to your contact details."
   jsonLd={jsonLd}
 >
-  <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Contribute', path: '/contribute/' }]} />
+  <Breadcrumbs
+    items={[
+      { name: 'Home', path: '/' },
+      { name: 'Contribute', path: '/contribute/' },
+    ]}
+  />
 
   <header class="page-intro">
     <div class="container page-intro__inner">
@@ -96,21 +102,19 @@ const jsonLd = [faqJsonLd(faqs)];
           <p class="label">What lands well</p>
           <h2 class="display-section">Four kinds of contribution we act on.</h2>
           <p class="muted">
-            A specific complaint about a real task beats a broad suggestion about the brand. Name the
-            moment the current version fails and what you expected instead.
+            A specific complaint about a real task beats a broad suggestion about the brand. Name
+            the moment the current version fails and what you expected instead.
           </p>
         </div>
       </div>
       <div class="grid grid--2">
-        {
-          kinds.map((kind, index) => (
-            <article class="card">
-              <p class="label">{String(index + 1).padStart(2, '0')}</p>
-              <h3 class="card__title">{kind.title}</h3>
-              <p class="body-small muted">{kind.body}</p>
-            </article>
-          ))
-        }
+        {kinds.map((kind, index) => (
+          <article class="card">
+            <p class="label">{String(index + 1).padStart(2, '0')}</p>
+            <h3 class="card__title">{kind.title}</h3>
+            <p class="body-small muted">{kind.body}</p>
+          </article>
+        ))}
       </div>
     </div>
   </section>
@@ -129,8 +133,8 @@ const jsonLd = [faqJsonLd(faqs)];
             <div>
               <h3 class="list-row__title">Triage</h3>
               <p class="body-small muted mt-4">
-                Bugs first, then requests that unblock an existing tool, then ideas that would need a
-                new build.
+                Bugs first, then requests that unblock an existing tool, then ideas that would need
+                a new build.
               </p>
             </div>
           </li>
@@ -138,8 +142,8 @@ const jsonLd = [faqJsonLd(faqs)];
             <div>
               <h3 class="list-row__title">Judgement</h3>
               <p class="body-small muted mt-4">
-                Does it serve the people already using the site? Does it keep the thing small? Can it
-                be built and maintained without adding a dependency?
+                Does it serve the people already using the site? Does it keep the thing small? Can
+                it be built and maintained without adding a dependency?
               </p>
             </div>
           </li>
@@ -157,14 +161,12 @@ const jsonLd = [faqJsonLd(faqs)];
       <div class="stack">
         <p class="label">Questions</p>
         <div class="faq">
-          {
-            faqs.slice(0, 2).map((faq) => (
-              <details>
-                <summary>{faq.q}</summary>
-                <div class="faq__answer">{faq.a}</div>
-              </details>
-            ))
-          }
+          {faqs.slice(0, 2).map((faq) => (
+            <details>
+              <summary>{faq.q}</summary>
+              <div class="faq__answer">{faq.a}</div>
+            </details>
+          ))}
         </div>
         <p class="form-note">
           Looking for something else? A build starts on the
@@ -184,14 +186,12 @@ const jsonLd = [faqJsonLd(faqs)];
         </div>
       </div>
       <div class="faq">
-        {
-          faqs.slice(2).map((faq) => (
-            <details>
-              <summary>{faq.q}</summary>
-              <div class="faq__answer">{faq.a}</div>
-            </details>
-          ))
-        }
+        {faqs.slice(2).map((faq) => (
+          <details>
+            <summary>{faq.q}</summary>
+            <div class="faq__answer">{faq.a}</div>
+          </details>
+        ))}
       </div>
     </div>
   </section>

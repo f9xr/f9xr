@@ -29,7 +29,10 @@ const groups = [
   },
   {
     title: 'Projects',
-    links: projects.map((project) => ({ label: project.data.title, href: `/projects/${project.id}/` })),
+    links: projects.map((project) => ({
+      label: project.data.title,
+      href: `/projects/${project.id}/`,
+    })),
   },
   {
     title: 'Network',
@@ -44,7 +47,10 @@ const groups = [
       { label: 'Submit a pitch', href: '/write-for-us/submit/' },
       ...network
         .filter((site) => site.data.acceptsGuestPosts)
-        .map((site) => ({ label: `Write for ${site.data.name}`, href: `/write-for-us/${site.id}/` })),
+        .map((site) => ({
+          label: `Write for ${site.data.name}`,
+          href: `/write-for-us/${site.id}/`,
+        })),
     ],
   },
   {
@@ -54,10 +60,22 @@ const groups = [
 ];
 
 const resources = [
-  { label: 'sitemap.xml', href: '/sitemap.xml', note: 'The machine-readable list of indexable URLs.' },
-  { label: 'sitemap-index.xml', href: '/sitemap-index.xml', note: 'The index that points at the sitemap files.' },
+  {
+    label: 'sitemap.xml',
+    href: '/sitemap.xml',
+    note: 'The machine-readable list of indexable URLs.',
+  },
+  {
+    label: 'sitemap-index.xml',
+    href: '/sitemap-index.xml',
+    note: 'The index that points at the sitemap files.',
+  },
   { label: 'rss.xml', href: '/rss.xml', note: 'Projects and updates as a feed.' },
-  { label: 'llms.txt', href: '/llms.txt', note: 'A summary written for language models and their users.' },
+  {
+    label: 'llms.txt',
+    href: '/llms.txt',
+    note: 'A summary written for language models and their users.',
+  },
   { label: 'ai.txt', href: '/ai.txt', note: 'How AI systems may use this site content.' },
   { label: 'humans.txt', href: '/humans.txt', note: 'Who builds and maintains the site.' },
   { label: 'robots.txt', href: '/robots.txt', note: 'Crawler rules and sitemap location.' },
@@ -65,11 +83,17 @@ const resources = [
 
 const total = groups.reduce((sum, group) => sum + group.links.length, 0);
 ---
+
 <BaseLayout
   title="Site map · every page on f9xr.is-cool.dev"
   description="A human-readable list of every page on the F9XR Team site, grouped by hub, project, network site and policy, plus the sitemap and feeds crawlers read."
 >
-  <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Site map', path: '/sitemap/' }]} />
+  <Breadcrumbs
+    items={[
+      { name: 'Home', path: '/' },
+      { name: 'Site map', path: '/sitemap/' },
+    ]}
+  />
 
   <header class="page-intro">
     <div class="container page-intro__inner">
@@ -77,7 +101,8 @@ const total = groups.reduce((sum, group) => sum + group.links.length, 0);
       <h1 class="display-hero">Every page, in one place.</h1>
       <p class="muted">
         The machine-readable sitemap lives at <a href="/sitemap.xml">/sitemap.xml</a>
-        (index at <a href="/sitemap-index.xml">/sitemap-index.xml</a>). This page is the human backstop.
+        (index at <a href="/sitemap-index.xml">/sitemap-index.xml</a>). This page is the human
+        backstop.
       </p>
       <div class="meta-row">
         <span class="tag tag--ink">{total} links</span>
@@ -101,22 +126,20 @@ const total = groups.reduce((sum, group) => sum + group.links.length, 0);
           </p>
         </div>
         <ul role="list" class="list-rows">
-          {
-            HUBS.map((hub) => (
-              <li class="list-row list-row--single">
-                <span class="list-row__title">
-                  <a
-                    href={hub.href}
-                    target={/^https?:\/\//.test(hub.href) ? '_blank' : undefined}
-                    rel={/^https?:\/\//.test(hub.href) ? 'noopener' : undefined}
-                  >
-                    {hub.label}
-                  </a>
-                </span>
-                <span class="body-small muted">{hub.description}</span>
-              </li>
-            ))
-          }
+          {HUBS.map((hub) => (
+            <li class="list-row list-row--single">
+              <span class="list-row__title">
+                <a
+                  href={hub.href}
+                  target={/^https?:\/\//.test(hub.href) ? '_blank' : undefined}
+                  rel={/^https?:\/\//.test(hub.href) ? 'noopener' : undefined}
+                >
+                  {hub.label}
+                </a>
+              </span>
+              <span class="body-small muted">{hub.description}</span>
+            </li>
+          ))}
         </ul>
       </div>
     </div>
@@ -124,30 +147,28 @@ const total = groups.reduce((sum, group) => sum + group.links.length, 0);
 
   <section class="section">
     <div class="container">
-      {
-        groups.map((group) => (
-          <div class="sitemap-group">
-            <h2 class="heading-card">{group.title}</h2>
-            <ul role="list" class="sitemap-list">
-              {group.links.map((link) => {
-                const external = /^https?:\/\//.test(link.href);
-                return (
-                  <li>
-                    <a
-                      href={link.href}
-                      target={external ? '_blank' : undefined}
-                      rel={external ? 'noopener' : undefined}
-                    >
-                      {link.label}
-                      {external && <span aria-hidden="true"> ↗</span>}
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        ))
-      }
+      {groups.map((group) => (
+        <div class="sitemap-group">
+          <h2 class="heading-card">{group.title}</h2>
+          <ul role="list" class="sitemap-list">
+            {group.links.map((link) => {
+              const external = /^https?:\/\//.test(link.href);
+              return (
+                <li>
+                  <a
+                    href={link.href}
+                    target={external ? '_blank' : undefined}
+                    rel={external ? 'noopener' : undefined}
+                  >
+                    {link.label}
+                    {external && <span aria-hidden="true"> ↗</span>}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
     </div>
   </section>
 
@@ -167,16 +188,14 @@ const total = groups.reduce((sum, group) => sum + group.links.length, 0);
         </p>
       </div>
       <ul role="list" class="list-rows">
-        {
-          resources.map((resource) => (
-            <li class="list-row list-row--single">
-              <span class="list-row__title">
-                <a href={resource.href}>{resource.label}</a>
-              </span>
-              <span class="body-small muted">{resource.note}</span>
-            </li>
-          ))
-        }
+        {resources.map((resource) => (
+          <li class="list-row list-row--single">
+            <span class="list-row__title">
+              <a href={resource.href}>{resource.label}</a>
+            </span>
+            <span class="body-small muted">{resource.note}</span>
+          </li>
+        ))}
       </ul>
     </div>
   </section>
@@ -191,7 +210,10 @@ const total = groups.reduce((sum, group) => sum + group.links.length, 0);
           internal links are a bug, not a preference.
         </p>
       </div>
-      <a class="btn btn-secondary" href="/contact/">Report a link<Icon name="arrow-right" size={15} /></a>
+      <a class="btn btn-secondary" href="/contact/">
+        Report a link
+        <Icon name="arrow-right" size={15} />
+      </a>
     </div>
   </section>
 </BaseLayout>

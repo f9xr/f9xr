@@ -28,6 +28,7 @@ const typeScale = [
   { cls: 'label', label: 'label' },
 ];
 ---
+
 <BaseLayout
   title="Style guide · F9XR Team design system tokens"
   description="Component and token reference for the F9XR Team site. Excluded from the sitemap and search indexes."
@@ -49,56 +50,62 @@ const typeScale = [
       <div class="styleguide-block">
         <h2 class="heading-card">Color tokens</h2>
         <div class="swatches mt-4">
-          {
-            colors.map((color) => (
-              <div class="swatch">
-                <div class="swatch__chip" style={`background: var(${color.token});`}></div>
-                <p class="label">{color.name}</p>
-              </div>
-            ))
-          }
+          {colors.map((color) => (
+            <div class="swatch">
+              <div class="swatch__chip" style={`background: var(${color.token});`}></div>
+              <p class="label">{color.name}</p>
+            </div>
+          ))}
         </div>
       </div>
 
       <div class="styleguide-block">
-        <h2 class="heading-card" id="type-scale">Type scale</h2>
+        <h2 class="heading-card" id="type-scale">
+          Type scale
+        </h2>
         <div class="stack mt-4">
-          {
-            typeScale.map((item) => (
-              <div>
-                <p class="label">{item.label}</p>
-                <p class={item.cls}>Build, invest, publish, market.</p>
-              </div>
-            ))
-          }
+          {typeScale.map((item) => (
+            <div>
+              <p class="label">{item.label}</p>
+              <p class={item.cls}>Build, invest, publish, market.</p>
+            </div>
+          ))}
         </div>
       </div>
 
       <div class="styleguide-block">
-        <h2 class="heading-card" id="radius-scale">Radius scale</h2>
+        <h2 class="heading-card" id="radius-scale">
+          Radius scale
+        </h2>
         <div class="swatches mt-4">
-          {
-            radiusScale.map((item) => (
-              <div class="swatch">
-                <div
-                  class="swatch__chip"
-                  style={`border-radius: var(${item.token}); background: var(--color-surface);`}
-                />
-                <p class="label">{item.name}</p>
-                <p class="body-small muted">{item.value}</p>
-              </div>
-            ))
-          }
+          {radiusScale.map((item) => (
+            <div class="swatch">
+              <div
+                class="swatch__chip"
+                style={`border-radius: var(${item.token}); background: var(--color-surface);`}
+              />
+              <p class="label">{item.name}</p>
+              <p class="body-small muted">{item.value}</p>
+            </div>
+          ))}
         </div>
       </div>
 
       <div class="styleguide-block">
         <h2 class="heading-card">Buttons</h2>
         <div class="cluster mt-4">
-          <button class="btn btn-primary" type="button">Primary action</button>
-          <button class="btn btn-secondary" type="button">Secondary</button>
-          <a class="btn-link" href="#type-scale">Text link<span aria-hidden="true">→</span></a>
-          <button class="btn btn-primary" type="button" aria-disabled="true" disabled>Disabled</button>
+          <button class="btn btn-primary" type="button">
+            Primary action
+          </button>
+          <button class="btn btn-secondary" type="button">
+            Secondary
+          </button>
+          <a class="btn-link" href="#type-scale">
+            Text link<span aria-hidden="true">→</span>
+          </a>
+          <button class="btn btn-primary" type="button" aria-disabled="true" disabled>
+            Disabled
+          </button>
         </div>
       </div>
 
@@ -122,7 +129,9 @@ const typeScale = [
             <div class="field field--error">
               <label for="sg-error">Error state</label>
               <input id="sg-error" type="text" value="Bad value" aria-describedby="sg-error-msg" />
-              <span class="field-error" id="sg-error-msg">ERROR: This is the error text.</span>
+              <span class="field-error" id="sg-error-msg">
+                ERROR: This is the error text.
+              </span>
             </div>
           </div>
           <div class="field">
@@ -140,7 +149,9 @@ const typeScale = [
             <input id="sg-consent" type="checkbox" />
             <span>I agree to the privacy policy.</span>
           </label>
-          <div class="form-status" data-state="error">This is a status message.</div>
+          <div class="form-status" data-state="error">
+            This is a status message.
+          </div>
         </form>
       </div>
 
@@ -149,15 +160,23 @@ const typeScale = [
         <div class="grid grid--2 mt-4">
           <article class="card">
             <p class="label">Type / status</p>
-            <h3 class="card__title"><a href="#type-scale">Card title</a></h3>
+            <h3 class="card__title">
+              <a href="#type-scale">Card title</a>
+            </h3>
             <p class="body-small muted">A card description that explains the item in one line.</p>
-            <span class="btn-link card__link" aria-hidden="true">Action<span aria-hidden="true">→</span></span>
+            <span class="btn-link card__link" aria-hidden="true">
+              Action<span aria-hidden="true">→</span>
+            </span>
           </article>
           <article class="card">
             <p class="label">Type / status</p>
-            <h3 class="card__title"><a href="#type-scale">Second card</a></h3>
+            <h3 class="card__title">
+              <a href="#type-scale">Second card</a>
+            </h3>
             <p class="body-small muted">Cards share a hairline border and a 16px radius.</p>
-            <span class="btn-link card__link" aria-hidden="true">Action<span aria-hidden="true">→</span></span>
+            <span class="btn-link card__link" aria-hidden="true">
+              Action<span aria-hidden="true">→</span>
+            </span>
           </article>
         </div>
       </div>
@@ -167,7 +186,9 @@ const typeScale = [
         <div class="faq mt-4">
           <details open>
             <summary>An open question</summary>
-            <div class="faq__answer">The answer sits below the question in the muted ink token.</div>
+            <div class="faq__answer">
+              The answer sits below the question in the muted ink token.
+            </div>
           </details>
           <details>
             <summary>A closed question</summary>

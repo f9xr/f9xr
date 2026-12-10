@@ -10,11 +10,7 @@
     "How to read a token unlock announcement",
     "A checklist for verifying a crypto news claim"
   ],
-  "sections": [
-    "Briefs",
-    "Explainers",
-    "Regulation"
-  ],
+  "sections": ["Briefs", "Explainers", "Regulation"],
   "parent": "ttearncrypto",
   "type": "website",
   "order": 7,
@@ -41,10 +37,6 @@
       "How to verify a crypto claim",
       "An explainer with a primary source"
     ],
-    "notFor": [
-      "Price commentary",
-      "Unverified rumours",
-      "Press releases dressed as news"
-    ]
+    "notFor": ["Price commentary", "Unverified rumours", "Press releases dressed as news"]
   }
 }

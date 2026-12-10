@@ -10,11 +10,7 @@
     "Reading a payout schedule correctly",
     "Risk questions to ask before joining a programme"
   ],
-  "sections": [
-    "Guides",
-    "News",
-    "Dashboards"
-  ],
+  "sections": ["Guides", "News", "Dashboards"],
   "type": "website",
   "order": 6,
   "capturedOn": "2026-11-26",

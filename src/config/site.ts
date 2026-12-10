@@ -29,12 +29,32 @@ export const SITE = {
     submit: 'Submit a pitch',
   },
   socials: [
-    { key: 'linkedin', label: 'LinkedIn', handle: 'f9xrteam', url: 'https://linkedin.com/company/f9xrteam' },
+    {
+      key: 'linkedin',
+      label: 'LinkedIn',
+      handle: 'f9xrteam',
+      url: 'https://linkedin.com/company/f9xrteam',
+    },
     { key: 'github', label: 'GitHub', handle: 'f9xr', url: 'https://github.com/f9xr' },
     { key: 'pinterest', label: 'Pinterest', handle: 'f9xr', url: 'https://pinterest.com/f9xr' },
-    { key: 'facebook', label: 'Facebook', handle: 'F9XR Team', url: 'https://facebook.com/profile.php?id=61586225441401' },
-    { key: 'youtube', label: 'YouTube', handle: '@QuarterlyLIV', url: 'https://youtube.com/@QuarterlyLIV' },
-    { key: 'instagram', label: 'Instagram', handle: 'f9xrteam', url: 'https://instagram.com/f9xrteam' },
+    {
+      key: 'facebook',
+      label: 'Facebook',
+      handle: 'F9XR Team',
+      url: 'https://facebook.com/profile.php?id=61586225441401',
+    },
+    {
+      key: 'youtube',
+      label: 'YouTube',
+      handle: '@QuarterlyLIV',
+      url: 'https://youtube.com/@QuarterlyLIV',
+    },
+    {
+      key: 'instagram',
+      label: 'Instagram',
+      handle: 'f9xrteam',
+      url: 'https://instagram.com/f9xrteam',
+    },
   ],
   forms: {
     web3formsKey: import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '',
@@ -56,10 +76,22 @@ export const HUBS = [
     description: 'Agency services for web, SEO and operations, hosted on f9xr.org.',
     external: true,
   },
-  { label: 'Projects', href: '/projects/', description: 'Screenshots and write-ups of what we have built.' },
+  {
+    label: 'Projects',
+    href: '/projects/',
+    description: 'Screenshots and write-ups of what we have built.',
+  },
   { label: 'Network', href: '/network/', description: 'The owned publishing network, by niche.' },
-  { label: 'Write for Us', href: '/write-for-us/', description: 'Guest-post standards and submission.' },
-  { label: 'Contribute', href: '/contribute/', description: 'Suggest an improvement to our services.' },
+  {
+    label: 'Write for Us',
+    href: '/write-for-us/',
+    description: 'Guest-post standards and submission.',
+  },
+  {
+    label: 'Contribute',
+    href: '/contribute/',
+    description: 'Suggest an improvement to our services.',
+  },
   { label: 'About', href: '/about/', description: 'Who is behind F9XR Team.' },
   { label: 'Contact', href: '/contact/', description: 'Talk to the team.' },
 ] as const;

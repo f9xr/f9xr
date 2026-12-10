@@ -10,11 +10,7 @@
     "Touch controls that do not fight the player",
     "Why small games work better without an account"
   ],
-  "sections": [
-    "Arcade",
-    "Puzzle",
-    "Word games"
-  ],
+  "sections": ["Arcade", "Puzzle", "Word games"],
   "type": "game",
   "order": 4,
   "capturedOn": "2026-11-26",

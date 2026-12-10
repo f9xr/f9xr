@@ -20,12 +20,16 @@ export const GET: APIRoute = async () => {
     '',
     '## Hubs',
     '',
-    ...HUBS.map((hub) => `- [${hub.label}](${new URL(hub.href, SITE.url).href}): ${hub.description}`),
+    ...HUBS.map(
+      (hub) => `- [${hub.label}](${new URL(hub.href, SITE.url).href}): ${hub.description}`,
+    ),
     '',
     '## Services',
     '',
     `- [All agency services](${SITE.agencyUrl}/pages/services.html): the full service catalogue lives on the main agency site.`,
-    ...services.map((service) => `- [${service.data.title}](${service.data.url}): ${service.data.summary}`),
+    ...services.map(
+      (service) => `- [${service.data.title}](${service.data.url}): ${service.data.summary}`,
+    ),
     '',
     '## Projects',
     '',

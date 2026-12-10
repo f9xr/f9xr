@@ -33,10 +33,6 @@
       "a": "Technical fixes can be indexed in days. Content and authority work usually needs a full quarter before the trend is readable. We report leading indicators monthly rather than promising a date."
     }
   ],
-  "relatedProjects": [
-    "seo-codebase-auditor",
-    "f9xr-articles",
-    "backlink-generator"
-  ],
+  "relatedProjects": ["seo-codebase-auditor", "f9xr-articles", "backlink-generator"],
   "order": 2
 }

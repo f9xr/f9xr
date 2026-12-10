@@ -96,6 +96,7 @@ const faqs = [
 
 const jsonLd = [faqJsonLd(faqs)];
 ---
+
 <BaseLayout
   title="Guest post pricing · quote-only placements"
   description="Quote-only pricing for guest posts and sponsored articles across the F9XR network: what changes a quote, what is included and how payment works."
@@ -128,21 +129,22 @@ const jsonLd = [faqJsonLd(faqs)];
   <section class="section">
     <div class="container">
       <div class="grid grid--3">
-        {
-          tiers.map((tier) => (
-            <article class="card">
-              <p class="label">{tier.price}</p>
-              <h2 class="card__title">{tier.name}</h2>
-              <p class="body-small muted">{tier.summary}</p>
-              <ul role="list" class="checklist">
-                {tier.points.map((point) => <li>{point}</li>)}
-              </ul>
-              <a class="btn-link card__link" href="/write-for-us/submit/">
-                Request a quote<Icon name="arrow-right" size={14} />
-              </a>
-            </article>
-          ))
-        }
+        {tiers.map((tier) => (
+          <article class="card">
+            <p class="label">{tier.price}</p>
+            <h2 class="card__title">{tier.name}</h2>
+            <p class="body-small muted">{tier.summary}</p>
+            <ul role="list" class="checklist">
+              {tier.points.map((point) => (
+                <li>{point}</li>
+              ))}
+            </ul>
+            <a class="btn-link card__link" href="/write-for-us/submit/">
+              Request a quote
+              <Icon name="arrow-right" size={14} />
+            </a>
+          </article>
+        ))}
       </div>
       <p class="form-note mt-10">
         Paid and exchange links follow the
@@ -165,15 +167,13 @@ const jsonLd = [faqJsonLd(faqs)];
         </div>
       </div>
       <div class="grid grid--2">
-        {
-          factors.map((factor, index) => (
-            <article class="card">
-              <p class="label">{String(index + 1).padStart(2, '0')}</p>
-              <h3 class="card__title">{factor.title}</h3>
-              <p class="body-small muted">{factor.body}</p>
-            </article>
-          ))
-        }
+        {factors.map((factor, index) => (
+          <article class="card">
+            <p class="label">{String(index + 1).padStart(2, '0')}</p>
+            <h3 class="card__title">{factor.title}</h3>
+            <p class="body-small muted">{factor.body}</p>
+          </article>
+        ))}
       </div>
     </div>
   </section>
@@ -184,7 +184,9 @@ const jsonLd = [faqJsonLd(faqs)];
         <p class="label">Always included</p>
         <h2 class="display-section">What the quote covers.</h2>
         <ul role="list" class="checklist">
-          {included.map((item) => <li>{item}</li>)}
+          {included.map((item) => (
+            <li>{item}</li>
+          ))}
         </ul>
         <p class="form-note">
           A quote covers one placement on one site. It does not cover writing for a different site,
@@ -195,7 +197,9 @@ const jsonLd = [faqJsonLd(faqs)];
         <p class="label">Never included</p>
         <h2 class="display-section">What no quote will buy.</h2>
         <ul role="list" class="checklist">
-          {excluded.map((item) => <li>{item}</li>)}
+          {excluded.map((item) => (
+            <li>{item}</li>
+          ))}
         </ul>
         <p class="form-note">
           If a brief depends on anything in this list, it is not a fit, whatever the budget. That is
@@ -214,18 +218,16 @@ const jsonLd = [faqJsonLd(faqs)];
         </div>
       </div>
       <div class="faq">
-        {
-          faqs.map((faq, index) => (
-            <details open={index === 0}>
-              <summary>{faq.q}</summary>
-              <div class="faq__answer">{faq.a}</div>
-            </details>
-          ))
-        }
+        {faqs.map((faq, index) => (
+          <details open={index === 0}>
+            <summary>{faq.q}</summary>
+            <div class="faq__answer">{faq.a}</div>
+          </details>
+        ))}
       </div>
       <p class="form-note mt-10">
-        Still unsure? Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> with the site, the topic
-        and the target URL, and you get a quote or a clear no.
+        Still unsure? Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> with the site, the
+        topic and the target URL, and you get a quote or a clear no.
       </p>
     </div>
   </section>
@@ -237,7 +239,10 @@ const jsonLd = [faqJsonLd(faqs)];
         <h2 class="display-section">Send the site, topic and target URL.</h2>
         <p>We reply with fit, a quote and the next step.</p>
       </div>
-      <a class="btn btn-secondary" href="/write-for-us/submit/">Submit a pitch<Icon name="arrow-right" size={15} /></a>
+      <a class="btn btn-secondary" href="/write-for-us/submit/">
+        Submit a pitch
+        <Icon name="arrow-right" size={15} />
+      </a>
     </div>
   </section>
 </BaseLayout>

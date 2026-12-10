@@ -10,14 +10,20 @@ interface Props {
 const { service, index } = Astro.props;
 const icon = service.data.icon ?? 'sparkles';
 ---
+
 <article class="card service-card">
   <p class="label service-card__num">{String(index + 1).padStart(2, '0')}</p>
-  <span class="service-card__icon" aria-hidden="true"><Icon name={icon} size={22} /></span>
+  <span class="service-card__icon" aria-hidden="true">
+    <Icon name={icon} size={22} />
+  </span>
   <h3 class="card__title">
-    <a href={service.data.url} target="_blank" rel="noopener">{service.data.title}</a>
+    <a href={service.data.url} target="_blank" rel="noopener">
+      {service.data.title}
+    </a>
   </h3>
   <p class="body-small muted">{service.data.summary}</p>
   <a class="btn-link card__link" href={service.data.url} target="_blank" rel="noopener">
-    View on f9xr.org<Icon name="arrow-up-right" size={14} />
+    View on f9xr.org
+    <Icon name="arrow-up-right" size={14} />
   </a>
 </article>

@@ -1,24 +1,34 @@
 ---
 import { SITE } from '@/config/site';
 ---
+
 <div class="cookie-notice" data-cookie-notice hidden>
   <div class="container cookie-notice__inner">
     <p class="body-small">
-      We use cookies for anonymous analytics. Read the <a href="/cookie-policy/">Cookie Policy</a> and <a href="/privacy/">Privacy Policy</a>.
+      We use cookies for anonymous analytics. Read the <a href="/cookie-policy/">Cookie Policy</a>{' '}
+      and <a href="/privacy/">Privacy Policy</a>.
     </p>
     <div class="cluster">
-      <button type="button" class="btn btn-secondary" data-consent="denied">Decline</button>
-      <button type="button" class="btn btn-primary" data-consent="accepted">Accept</button>
+      <button type="button" class="btn btn-secondary" data-consent="denied">
+        Decline
+      </button>
+      <button type="button" class="btn btn-primary" data-consent="accepted">
+        Accept
+      </button>
     </div>
   </div>
   <script is:inline define:vars={{ consentCookie: SITE.analytics.consentCookie }}>
     (function () {
       try {
-        var gpc = navigator.globalPrivacyControl === true;
+        const gpc = navigator.globalPrivacyControl === true;
         if (gpc || !localStorage.getItem(consentCookie)) {
           document.currentScript.parentElement.removeAttribute('hidden');
         }
-      } catch (error) {}
+      } catch {
+        // Storage can be blocked; show the notice so the choice is still offered.
+        const notice = document.querySelector('[data-cookie-notice]');
+        if (notice) notice.removeAttribute('hidden');
+      }
     })();
   </script>
 </div>

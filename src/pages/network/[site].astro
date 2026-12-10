@@ -5,7 +5,13 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumbs from '@/components/Breadcrumbs.astro';
 import NetworkCard from '@/components/NetworkCard.astro';
 import Icon from '@/components/Icon.astro';
-import { getNetwork, getNetworkSite, getProjectByUrl, networkFaqs, screenshot } from '@/lib/content';
+import {
+  getNetwork,
+  getNetworkSite,
+  getProjectByUrl,
+  networkFaqs,
+  screenshot,
+} from '@/lib/content';
 import { faqJsonLd, fitDescription, pickTitle } from '@/lib/seo';
 import { absoluteUrl } from '@/config/site';
 
@@ -29,7 +35,10 @@ const project = await getProjectByUrl(site.data.url);
 const shot = screenshot(site.data.screenshotDesktop);
 const path = `/network/${site.id}/`;
 
-const crumbs = [{ name: 'Home', path: '/' }, { name: 'Network', path: '/network/' }];
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Network', path: '/network/' },
+];
 if (parent) crumbs.push({ name: parent.data.name, path: `/network/${parent.id}/` });
 crumbs.push({ name: site.data.name, path });
 
@@ -59,6 +68,7 @@ const metaDescription = fitDescription(site.data.description, [
   'Audience, coverage and guest-post details are below.',
 ]);
 ---
+
 <BaseLayout
   title={metaTitle}
   description={metaDescription}
@@ -73,33 +83,33 @@ const metaDescription = fitDescription(site.data.description, [
       <h1 class="display-hero">{site.data.name}</h1>
       <p class="hero__lede">{site.data.description}</p>
       <div class="hero__actions">
-        <a class="btn btn-primary" href={site.data.url} rel="noopener">Visit site<span aria-hidden="true">↗</span></a>
-        {
-          site.data.acceptsGuestPosts ? (
-            <a class="btn btn-secondary" href={`/write-for-us/${site.id}/`}>Guest posts here</a>
-          ) : null
-        }
+        <a class="btn btn-primary" href={site.data.url} rel="noopener">
+          Visit site<span aria-hidden="true">↗</span>
+        </a>
+        {site.data.acceptsGuestPosts ? (
+          <a class="btn btn-secondary" href={`/write-for-us/${site.id}/`}>
+            Guest posts here
+          </a>
+        ) : null}
       </div>
     </div>
   </header>
 
-  {
-    shot ? (
-      <div class="container detail-media mt-10">
-        <Image
-          src={shot}
-          alt={site.data.alt}
-          width={1440}
-          height={900}
-          widths={[720, 1080, 1440]}
-          sizes="(max-width: 1200px) 100vw, 75rem"
-          loading="eager"
-          fetchpriority="high"
-          format="webp"
-        />
-      </div>
-    ) : null
-  }
+  {shot ? (
+    <div class="container detail-media mt-10">
+      <Image
+        src={shot}
+        alt={site.data.alt}
+        width={1440}
+        height={900}
+        widths={[720, 1080, 1440]}
+        sizes="(max-width: 1200px) 100vw, 75rem"
+        loading="eager"
+        fetchpriority="high"
+        format="webp"
+      />
+    </div>
+  ) : null}
 
   <div class="container detail-grid">
     <div class="stack">
@@ -108,96 +118,90 @@ const metaDescription = fitDescription(site.data.description, [
         <p class="prose">{site.data.audience}</p>
       </section>
 
-      {
-        site.data.overview.length ? (
-          <section>
-            <p class="label">About the site</p>
-            <div class="prose">
-              {site.data.overview.map((paragraph) => <p>{paragraph}</p>)}
-            </div>
-          </section>
-        ) : null
-      }
+      {site.data.overview.length ? (
+        <section>
+          <p class="label">About the site</p>
+          <div class="prose">
+            {site.data.overview.map((paragraph) => (
+              <p>{paragraph}</p>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
-      {
-        site.data.coverage.length ? (
-          <section>
-            <p class="label">What is covered</p>
-            <ul role="list" class="checklist">
-              {site.data.coverage.map((item) => <li>{item}</li>)}
-            </ul>
-          </section>
-        ) : null
-      }
+      {site.data.coverage.length ? (
+        <section>
+          <p class="label">What is covered</p>
+          <ul role="list" class="checklist">
+            {site.data.coverage.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
-      {
-        site.data.sections.length ? (
-          <section>
-            <p class="label">Sections</p>
-            <ul role="list" class="tag-list">
-              {site.data.sections.map((section) => <li class="tag">{section}</li>)}
-            </ul>
-          </section>
-        ) : null
-      }
+      {site.data.sections.length ? (
+        <section>
+          <p class="label">Sections</p>
+          <ul role="list" class="tag-list">
+            {site.data.sections.map((section) => (
+              <li class="tag">{section}</li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
-      {
-        site.data.sampleTitles.length ? (
-          <section>
-            <p class="label">Sample accepted titles</p>
-            <ul role="list" class="list-rows">
-              {site.data.sampleTitles.map((title) => (
-                <li class="list-row list-row--single">
-                  <span class="list-row__title">{title}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ) : null
-      }
+      {site.data.sampleTitles.length ? (
+        <section>
+          <p class="label">Sample accepted titles</p>
+          <ul role="list" class="list-rows">
+            {site.data.sampleTitles.map((title) => (
+              <li class="list-row list-row--single">
+                <span class="list-row__title">{title}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
-      {
-        site.data.acceptsGuestPosts ? (
-          <section>
-            <p class="label">What fits here</p>
-            <ul role="list" class="checklist">
-              <li>Original, practical articles aimed at {site.data.audience.toLowerCase()}</li>
-              <li>A single link to your target URL, subject to the link policy</li>
-              <li>A clear title, meta description, headings and an author bio</li>
-              <li>1,000 words minimum, with no AI-generic filler</li>
-            </ul>
-            <p class="form-note">
-              Read the <a href="/write-for-us/guidelines/">guidelines</a> or
-              <a href={`/write-for-us/${site.id}/`}> pitch this site</a>.
-            </p>
-          </section>
-        ) : (
-          <p class="notice">This site is not accepting guest posts right now.</p>
-        )
-      }
+      {site.data.acceptsGuestPosts ? (
+        <section>
+          <p class="label">What fits here</p>
+          <ul role="list" class="checklist">
+            <li>Original, practical articles aimed at {site.data.audience.toLowerCase()}</li>
+            <li>A single link to your target URL, subject to the link policy</li>
+            <li>A clear title, meta description, headings and an author bio</li>
+            <li>1,000 words minimum, with no AI-generic filler</li>
+          </ul>
+          <p class="form-note">
+            Read the <a href="/write-for-us/guidelines/">guidelines</a> or
+            <a href={`/write-for-us/${site.id}/`}> pitch this site</a>.
+          </p>
+        </section>
+      ) : (
+        <p class="notice">This site is not accepting guest posts right now.</p>
+      )}
 
-      {
-        children.length ? (
-          <section>
-            <p class="label">Part of this brand</p>
-            <div class="grid grid--2">
-              {children.map((child) => <NetworkCard site={child} showTopic={false} />)}
-            </div>
-          </section>
-        ) : null
-      }
+      {children.length ? (
+        <section>
+          <p class="label">Part of this brand</p>
+          <div class="grid grid--2">
+            {children.map((child) => (
+              <NetworkCard site={child} showTopic={false} headingLevel={2} />
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       <section>
         <p class="label">Questions</p>
         <div class="faq">
-          {
-            faqs.map((faq) => (
-              <details>
-                <summary>{faq.q}</summary>
-                <div class="faq__answer">{faq.a}</div>
-              </details>
-            ))
-          }
+          {faqs.map((faq) => (
+            <details>
+              <summary>{faq.q}</summary>
+              <div class="faq__answer">{faq.a}</div>
+            </details>
+          ))}
         </div>
       </section>
     </div>
@@ -214,37 +218,42 @@ const metaDescription = fitDescription(site.data.description, [
             <dt>Guest posts</dt>
             <dd>{site.data.acceptsGuestPosts ? 'Open' : 'Closed'}</dd>
           </div>
-          {
-            parent ? (
-              <div>
-                <dt>Parent brand</dt>
-                <dd><a href={`/network/${parent.id}/`}>{parent.data.name}</a></dd>
-              </div>
-            ) : null
-          }
+          {parent ? (
+            <div>
+              <dt>Parent brand</dt>
+              <dd>
+                <a href={`/network/${parent.id}/`}>{parent.data.name}</a>
+              </dd>
+            </div>
+          ) : null}
           <div>
             <dt>Live site</dt>
-            <dd><a href={site.data.url} rel="noopener">Open<span aria-hidden="true"> ↗</span></a></dd>
+            <dd>
+              <a href={site.data.url} rel="noopener">
+                Open<span aria-hidden="true"> ↗</span>
+              </a>
+            </dd>
           </div>
         </dl>
       </div>
-      {
-        project ? (
-          <div class="detail-aside__row">
-            <p class="label">Build case study</p>
-            <a href={`/projects/${project.id}/`}>
-              {project.data.title}<Icon name="arrow-right" size={13} />
-            </a>
-          </div>
-        ) : null
-      }
+      {project ? (
+        <div class="detail-aside__row">
+          <p class="label">Build case study</p>
+          <a href={`/projects/${project.id}/`}>
+            {project.data.title}
+            <Icon name="arrow-right" size={13} />
+          </a>
+        </div>
+      ) : null}
       <div class="detail-actions">
-        {
-          site.data.acceptsGuestPosts ? (
-            <a class="btn btn-primary" href={`/write-for-us/${site.id}/`}>Pitch this site</a>
-          ) : null
-        }
-        <a class="btn btn-secondary" href="/network/">Back to network</a>
+        {site.data.acceptsGuestPosts ? (
+          <a class="btn btn-primary" href={`/write-for-us/${site.id}/`}>
+            Pitch this site
+          </a>
+        ) : null}
+        <a class="btn btn-secondary" href="/network/">
+          Back to network
+        </a>
       </div>
     </aside>
   </div>

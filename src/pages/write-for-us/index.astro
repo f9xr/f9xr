@@ -5,12 +5,16 @@ import { getNetwork } from '@/lib/content';
 
 const sites = await getNetwork();
 ---
+
 <BaseLayout
   title="Write for us · guest post standards and pricing"
   description="Guest-post standards for the F9XR network: what fits, what gets rejected, how review and pricing work, and how paid placements are labelled."
 >
   <Breadcrumbs
-    items={[{ name: 'Home', path: '/' }, { name: 'Write for Us', path: '/write-for-us/' }]}
+    items={[
+      { name: 'Home', path: '/' },
+      { name: 'Write for Us', path: '/write-for-us/' },
+    ]}
   />
 
   <header class="page-intro">
@@ -23,8 +27,12 @@ const sites = await getNetwork();
         pitch.
       </p>
       <div class="hero__actions">
-        <a class="btn btn-primary" href="/write-for-us/submit/">Submit a pitch<span aria-hidden="true">→</span></a>
-        <a class="btn btn-secondary" href="/write-for-us/guidelines/">Read the guidelines</a>
+        <a class="btn btn-primary" href="/write-for-us/submit/">
+          Submit a pitch<span aria-hidden="true">→</span>
+        </a>
+        <a class="btn btn-secondary" href="/write-for-us/guidelines/">
+          Read the guidelines
+        </a>
       </div>
     </div>
   </header>
@@ -34,7 +42,9 @@ const sites = await getNetwork();
       <div class="stack">
         <p class="label">What you get</p>
         <ul role="list" class="checklist">
-          <li>One link to your target URL inside an original article that fits the site's niche.</li>
+          <li>
+            One link to your target URL inside an original article that fits the site's niche.
+          </li>
           <li>An editorial review for originality, relevance, readability and link safety.</li>
           <li>A visible guest or sponsored label, as the policy requires.</li>
           <li>Submission for indexing through the site's sitemap and search console.</li>
@@ -63,10 +73,20 @@ const sites = await getNetwork();
         </div>
       </div>
       <ol class="process-list">
-        <li><strong>Pick a site.</strong> Compare the network by niche and read the site's page.</li>
-        <li><strong>Submit a pitch.</strong> Send a title, outline, target URL and the type of contribution.</li>
-        <li><strong>Editorial review.</strong> We reply with fit, terms and any changes needed.</li>
-        <li><strong>Publish and report.</strong> The post goes live with its label, link and index submission.</li>
+        <li>
+          <strong>Pick a site.</strong> Compare the network by niche and read the site's page.
+        </li>
+        <li>
+          <strong>Submit a pitch.</strong> Send a title, outline, target URL and the type of
+          contribution.
+        </li>
+        <li>
+          <strong>Editorial review.</strong> We reply with fit, terms and any changes needed.
+        </li>
+        <li>
+          <strong>Publish and report.</strong> The post goes live with its label, link and index
+          submission.
+        </li>
       </ol>
     </div>
   </section>
@@ -82,29 +102,27 @@ const sites = await getNetwork();
             to its own submission page.
           </p>
         </div>
-        <a class="btn-link" href="/network/">The full network<span aria-hidden="true">→</span></a>
+        <a class="btn-link" href="/network/">
+          The full network<span aria-hidden="true">→</span>
+        </a>
       </div>
       <div class="list-rows">
-        {
-          sites.map((site) => (
-            <div class="list-row">
-              <span class="list-row__num">{String(site.data.order).padStart(2, '0')}</span>
-              <div>
-                <p class="list-row__title">
-                  {site.data.acceptsGuestPosts ? (
-                    <a href={`/write-for-us/${site.id}/`}>{site.data.name}</a>
-                  ) : (
-                    <span>{site.data.name}</span>
-                  )}
-                </p>
-                <p class="body-small muted">{site.data.topic} · English</p>
-              </div>
-              <span class="list-row__meta">
-                {site.data.acceptsGuestPosts ? 'Open' : 'Closed'}
-              </span>
+        {sites.map((site) => (
+          <div class="list-row">
+            <span class="list-row__num">{String(site.data.order).padStart(2, '0')}</span>
+            <div>
+              <p class="list-row__title">
+                {site.data.acceptsGuestPosts ? (
+                  <a href={`/write-for-us/${site.id}/`}>{site.data.name}</a>
+                ) : (
+                  <span>{site.data.name}</span>
+                )}
+              </p>
+              <p class="body-small muted">{site.data.topic} · English</p>
             </div>
-          ))
-        }
+            <span class="list-row__meta">{site.data.acceptsGuestPosts ? 'Open' : 'Closed'}</span>
+          </div>
+        ))}
       </div>
     </div>
   </section>
@@ -120,8 +138,12 @@ const sites = await getNetwork();
         </p>
       </div>
       <div class="cluster">
-        <a class="btn btn-primary" href="/write-for-us/submit/">Submit a pitch</a>
-        <a class="btn btn-secondary" href="/write-for-us/pricing/">Pricing</a>
+        <a class="btn btn-primary" href="/write-for-us/submit/">
+          Submit a pitch
+        </a>
+        <a class="btn btn-secondary" href="/write-for-us/pricing/">
+          Pricing
+        </a>
       </div>
     </div>
   </section>

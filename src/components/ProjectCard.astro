@@ -8,39 +8,49 @@ import Icon from '@/components/Icon.astro';
 interface Props {
   project: CollectionEntry<'projects'>;
   transitionName?: boolean;
+  /** Title level. Use 2 when the grid sits straight under the page h1. */
+  headingLevel?: 2 | 3;
 }
 
-const { project, transitionName = false } = Astro.props;
+const { project, transitionName = false, headingLevel = 3 } = Astro.props;
+const Heading = `h${headingLevel}` as 'h2' | 'h3';
 const shot = screenshot(project.data.screenshotDesktop);
 const href = `/projects/${project.id}/`;
 ---
-<article class="card project-card" data-filter-item data-type={project.data.type} data-status={project.data.status}>
-  {
-    shot ? (
-      <div class="card__media">
-        <Image
-          src={shot}
-          alt={project.data.alt}
-          width={1440}
-          height={900}
-          widths={[480, 720, 1080]}
-          sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
-          loading="lazy"
-          format="webp"
-          transition:name={transitionName ? `project-${project.id}-image` : undefined}
-        />
-      </div>
-    ) : null
-  }
+
+<article
+  class="card project-card"
+  data-filter-item
+  data-type={project.data.type}
+  data-status={project.data.status}
+>
+  {shot ? (
+    <div class="card__media">
+      <Image
+        src={shot}
+        alt={project.data.alt}
+        width={1440}
+        height={900}
+        widths={[480, 720, 1080]}
+        sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+        loading="lazy"
+        format="webp"
+        transition:name={transitionName ? `project-${project.id}-image` : undefined}
+      />
+    </div>
+  ) : null}
   <ul role="list" class="tag-list project-card__tags">
     <li class="tag tag--ink">{statusLabel(project.data.status)}</li>
     <li class="tag">{typeLabel(project.data.type)}</li>
   </ul>
-  <h3 class="card__title">
+  <Heading class="card__title">
     <a href={href} transition:name={transitionName ? `project-${project.id}-title` : undefined}>
       {project.data.title}
     </a>
-  </h3>
+  </Heading>
   <p class="body-small muted">{project.data.summary}</p>
-  <span class="btn-link card__link" aria-hidden="true">View project<Icon name="arrow-right" size={14} /></span>
+  <span class="btn-link card__link" aria-hidden="true">
+    View project
+    <Icon name="arrow-right" size={14} />
+  </span>
 </article>

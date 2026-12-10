@@ -6,11 +6,14 @@ import Icon from '@/components/Icon.astro';
  * so the markup stays tiny and the index stays in sync with content at build.
  */
 ---
+
 <dialog class="palette" data-palette aria-labelledby="palette-title">
   <div class="palette__panel">
     <div class="palette__head">
       <Icon name="search" size={18} />
-      <label class="palette__sr" for="palette-input">Search the site</label>
+      <label class="palette__sr" for="palette-input">
+        Search the site
+      </label>
       <input
         id="palette-input"
         class="palette__input"
@@ -29,22 +32,43 @@ import Icon from '@/components/Icon.astro';
       <p class="palette__hint" id="palette-title" data-palette-hint>
         Type to search. Try “screenshot”, “seo”, “pitch” or a site name.
       </p>
-      <ul role="listbox" id="palette-results" class="palette__results" data-palette-results aria-label="Search results"></ul>
+      <ul
+        role="listbox"
+        id="palette-results"
+        class="palette__results"
+        data-palette-results
+        aria-label="Search results"
+      ></ul>
       <div class="palette__empty" data-palette-empty hidden>
         <p class="body-small muted">No match. Try a shorter word, or browse the hubs below.</p>
         <div class="palette__hubs">
-          <a class="btn btn-secondary" href="/projects/">Projects</a>
-          <a class="btn btn-secondary" href="/network/">Network</a>
-          <a class="btn btn-secondary" href="/sitemap/">Site map</a>
+          <a class="btn btn-secondary" href="/projects/">
+            Projects
+          </a>
+          <a class="btn btn-secondary" href="/network/">
+            Network
+          </a>
+          <a class="btn btn-secondary" href="/sitemap/">
+            Site map
+          </a>
         </div>
       </div>
     </div>
 
     <div class="palette__foot">
-      <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
-      <span><kbd>↵</kbd> open</span>
-      <span><kbd>esc</kbd> close</span>
-      <span class="palette__foot-end"><kbd>g</kbd> then <kbd>p</kbd> projects</span>
+      <span>
+        <kbd>↑</kbd>
+        <kbd>↓</kbd> navigate
+      </span>
+      <span>
+        <kbd>↵</kbd> open
+      </span>
+      <span>
+        <kbd>esc</kbd> close
+      </span>
+      <span class="palette__foot-end">
+        <kbd>g</kbd> then <kbd>p</kbd> projects
+      </span>
     </div>
   </div>
 </dialog>
@@ -52,21 +76,74 @@ import Icon from '@/components/Icon.astro';
 <dialog class="shortcuts" data-shortcuts aria-labelledby="shortcuts-title">
   <div class="shortcuts__panel">
     <div class="shortcuts__head">
-      <h2 class="label" id="shortcuts-title">Keyboard shortcuts</h2>
+      <h2 class="label" id="shortcuts-title">
+        Keyboard shortcuts
+      </h2>
       <button type="button" class="icon-button" data-shortcuts-close aria-label="Close shortcuts">
         <Icon name="x" size={18} />
       </button>
     </div>
     <dl class="shortcuts__list">
-      <div><dt><kbd>⌘</kbd><kbd>K</kbd></dt><dd>Open search</dd></div>
-      <div><dt><kbd>/</kbd></dt><dd>Open search</dd></div>
-      <div><dt><kbd>g</kbd><kbd>h</kbd></dt><dd>Go home</dd></div>
-      <div><dt><kbd>g</kbd><kbd>p</kbd></dt><dd>Go to projects</dd></div>
-      <div><dt><kbd>g</kbd><kbd>n</kbd></dt><dd>Go to network</dd></div>
-      <div><dt><kbd>g</kbd><kbd>w</kbd></dt><dd>Go to write for us</dd></div>
-      <div><dt><kbd>g</kbd><kbd>c</kbd></dt><dd>Go to contact</dd></div>
-      <div><dt><kbd>?</kbd></dt><dd>This panel</dd></div>
-      <div><dt><kbd>esc</kbd></dt><dd>Close any panel</dd></div>
+      <div>
+        <dt>
+          <kbd>⌘</kbd>
+          <kbd>K</kbd>
+        </dt>
+        <dd>Open search</dd>
+      </div>
+      <div>
+        <dt>
+          <kbd>/</kbd>
+        </dt>
+        <dd>Open search</dd>
+      </div>
+      <div>
+        <dt>
+          <kbd>g</kbd>
+          <kbd>h</kbd>
+        </dt>
+        <dd>Go home</dd>
+      </div>
+      <div>
+        <dt>
+          <kbd>g</kbd>
+          <kbd>p</kbd>
+        </dt>
+        <dd>Go to projects</dd>
+      </div>
+      <div>
+        <dt>
+          <kbd>g</kbd>
+          <kbd>n</kbd>
+        </dt>
+        <dd>Go to network</dd>
+      </div>
+      <div>
+        <dt>
+          <kbd>g</kbd>
+          <kbd>w</kbd>
+        </dt>
+        <dd>Go to write for us</dd>
+      </div>
+      <div>
+        <dt>
+          <kbd>g</kbd>
+          <kbd>c</kbd>
+        </dt>
+        <dd>Go to contact</dd>
+      </div>
+      <div>
+        <dt>
+          <kbd>?</kbd>
+        </dt>
+        <dd>This panel</dd>
+      </div>
+      <div>
+        <dt>
+          <kbd>esc</kbd>
+        </dt>
+        <dd>Close any panel</dd>
+      </div>
     </dl>
   </div>
 </dialog>

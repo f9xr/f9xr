@@ -10,11 +10,7 @@
     "Text utilities that should not need an upload",
     "Writing help text for a single-purpose tool"
   ],
-  "sections": [
-    "Text tools",
-    "Converters",
-    "Image tools"
-  ],
+  "sections": ["Text tools", "Converters", "Image tools"],
   "type": "website",
   "order": 5,
   "capturedOn": "2026-11-26",

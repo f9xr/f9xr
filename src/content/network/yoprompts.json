@@ -10,12 +10,7 @@
     "Prompt patterns for structured research summaries",
     "Choosing between a prompt, a skill and an MCP server"
   ],
-  "sections": [
-    "Prompts",
-    "Skills",
-    "MCP servers",
-    "Workflows"
-  ],
+  "sections": ["Prompts", "Skills", "MCP servers", "Workflows"],
   "type": "website",
   "order": 3,
   "capturedOn": "2026-11-26",

@@ -27,9 +27,11 @@ const decode = (value = '') =>
     .replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)));
 
 const walk = (dir) =>
-  fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>
-    entry.isDirectory() ? walk(path.join(dir, entry.name)) : [path.join(dir, entry.name)],
-  );
+  fs
+    .readdirSync(dir, { withFileTypes: true })
+    .flatMap((entry) =>
+      entry.isDirectory() ? walk(path.join(dir, entry.name)) : [path.join(dir, entry.name)],
+    );
 
 const readConfig = () => {
   const source = fs.readFileSync(path.join(root, 'src/config/site.ts'), 'utf8');
@@ -89,7 +91,7 @@ const parsePage = (file) => {
       (m) => m[1],
     ),
     images: [...html.matchAll(/<img\b[^>]*>/g)].map((m) => attrs(m[0])),
-    emails: [...new Set((html.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g) || []))],
+    emails: [...new Set(html.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g) || [])],
     tels: [...new Set([...html.matchAll(/href="tel:([^"]+)"/g)].map((m) => m[1]))],
     isNoindex: /noindex/i.test(findMeta('robots')?.content || ''),
     htmlText: html,
@@ -199,7 +201,8 @@ const checkPage = (page) => {
   }
 
   for (const email of page.emails) {
-    if (email !== config.email) fail(where, `Hard-coded email "${email}" (expected ${config.email}).`);
+    if (email !== config.email)
+      fail(where, `Hard-coded email "${email}" (expected ${config.email}).`);
   }
   for (const tel of page.tels) {
     if (tel.replace(/[\s-]/g, '') !== config.phoneHref.replace(/[\s-]/g, '')) {
@@ -231,8 +234,10 @@ const checkPage = (page) => {
         continue;
       }
       if (node['@type'] === 'Organization') {
-        if (node.name !== config.name) fail(where, 'JSON-LD Organization name differs from config.');
-        if (node.email !== config.email) fail(where, 'JSON-LD Organization email differs from config.');
+        if (node.name !== config.name)
+          fail(where, 'JSON-LD Organization name differs from config.');
+        if (node.email !== config.email)
+          fail(where, 'JSON-LD Organization email differs from config.');
         if (node.telephone !== config.phoneHref && node.telephone !== config.phoneDisplay) {
           fail(where, 'JSON-LD Organization telephone differs from config.');
         }
@@ -333,7 +338,9 @@ if (warnings.length) {
 }
 fs.writeFileSync(path.join(reportDir, 'seo-audit.md'), lines.join('\n'));
 
-console.log(`SEO audit: ${pages.length} pages, ${errors.length} errors, ${warnings.length} warnings.`);
+console.log(
+  `SEO audit: ${pages.length} pages, ${errors.length} errors, ${warnings.length} warnings.`,
+);
 for (const item of errors) console.error(`  ERROR ${item.page}: ${item.message}`);
 for (const item of warnings) console.warn(`  WARN  ${item.page}: ${item.message}`);
 console.log(`Report: reports/seo-audit.md`);

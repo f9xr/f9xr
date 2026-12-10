@@ -33,9 +33,6 @@
       "a": "In the system you already use where possible. If we introduce a store, it is documented and exportable, not locked to us."
     }
   ],
-  "relatedProjects": [
-    "icryptos",
-    "skylimit-dashboard"
-  ],
+  "relatedProjects": ["icryptos", "skylimit-dashboard"],
   "order": 6
 }

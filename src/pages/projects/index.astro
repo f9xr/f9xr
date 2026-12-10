@@ -17,11 +17,17 @@ const criteria = [
   'The stack is still maintained, so the build can be operated.',
 ];
 ---
+
 <BaseLayout
   title="Projects · websites, tools, games and AI"
   description="Screenshots, live links and write-ups for every site, tool, game, dashboard and AI skill built by F9XR Team, with the stack and the problem behind each build."
 >
-  <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Projects', path: '/projects/' }]} />
+  <Breadcrumbs
+    items={[
+      { name: 'Home', path: '/' },
+      { name: 'Projects', path: '/projects/' },
+    ]}
+  />
 
   <header class="page-intro">
     <div class="container page-intro__inner">
@@ -42,33 +48,49 @@ const criteria = [
 
   <section class="section">
     <div class="container">
-      <div class="filter-bar" data-filter-bar data-target="[data-filter-item]" aria-label="Filter projects">
-        <button type="button" data-filter-group="type" data-filter="all" aria-pressed="true">All types</button>
-        {
-          projectTypes.map((type) => (
-            <button type="button" data-filter-group="type" data-filter={type} aria-pressed="false">
-              {typeLabel(type)}
-            </button>
-          ))
-        }
-        <span class="sr-only" aria-hidden="true">Status</span>
-        <button type="button" data-filter-group="status" data-filter="all" aria-pressed="true">All status</button>
-        {
-          projectStatuses.map((status) => (
-            <button type="button" data-filter-group="status" data-filter={status} aria-pressed="false">
-              {statusLabel(status)}
-            </button>
-          ))
-        }
+      <div
+        class="filter-bar"
+        data-filter-bar
+        data-target="[data-filter-item]"
+        aria-label="Filter projects"
+      >
+        <button type="button" data-filter-group="type" data-filter="all" aria-pressed="true">
+          All types
+        </button>
+        {projectTypes.map((type) => (
+          <button type="button" data-filter-group="type" data-filter={type} aria-pressed="false">
+            {typeLabel(type)}
+          </button>
+        ))}
+        <span class="sr-only" aria-hidden="true">
+          Status
+        </span>
+        <button type="button" data-filter-group="status" data-filter="all" aria-pressed="true">
+          All status
+        </button>
+        {projectStatuses.map((status) => (
+          <button
+            type="button"
+            data-filter-group="status"
+            data-filter={status}
+            aria-pressed="false"
+          >
+            {statusLabel(status)}
+          </button>
+        ))}
       </div>
 
       <div class="grid grid--3">
-        {projects.map((project) => <ProjectCard project={project} />)}
+        {projects.map((project) => (
+          <ProjectCard project={project} headingLevel={2} />
+        ))}
       </div>
-      <p class="notice" data-filter-empty hidden>No projects match that combination yet.</p>
+      <p class="notice" data-filter-empty hidden>
+        No projects match that combination yet.
+      </p>
       <p class="form-note mt-10">
-        {projects.length} builds shown, filtered live in the browser. Each card links to a case study
-        with a desktop and a mobile screenshot captured in the same pass.
+        {projects.length} builds shown, filtered live in the browser. Each card links to a case
+        study with a desktop and a mobile screenshot captured in the same pass.
       </p>
     </div>
   </section>
@@ -80,8 +102,8 @@ const criteria = [
         <h2 class="display-section">A portfolio is a list of things that still work.</h2>
         <p class="muted">
           Plenty of sites have a wall of logos and no trace of the actual work. This page only lists
-          builds that are still online and still used, so every screenshot can be checked against the
-          live version.
+          builds that are still online and still used, so every screenshot can be checked against
+          the live version.
         </p>
         <p class="muted">
           The projects cover three shapes: single-purpose tools, content sites with an editorial
@@ -90,7 +112,9 @@ const criteria = [
           suite that does ten things badly.
         </p>
         <ul role="list" class="checklist">
-          {criteria.map((item) => <li>{item}</li>)}
+          {criteria.map((item) => (
+            <li>{item}</li>
+          ))}
         </ul>
       </div>
       <div class="stack">
@@ -130,7 +154,10 @@ const criteria = [
           deck.
         </p>
       </div>
-      <a class="btn btn-primary" href="/contact/">{SITE.cta.quote}<Icon name="arrow-right" size={15} /></a>
+      <a class="btn btn-primary" href="/contact/">
+        {SITE.cta.quote}
+        <Icon name="arrow-right" size={15} />
+      </a>
     </div>
   </section>
 </BaseLayout>

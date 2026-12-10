@@ -1,0 +1,22 @@
+# Build output and caches
+node_modules/
+dist/
+.astro/
+.lighthouseci/
+reports/
+shots/
+
+# Vendored legacy static assets, not part of the Astro build
+assets/
+public/
+skills/
+
+# Generated and hand-maintained data files
+package-lock.json
+urls.txt
+urls-noindex.txt
+all-urls.txt
+sites-list.txt
+
+# Long-form hand-written documentation
+*.md
